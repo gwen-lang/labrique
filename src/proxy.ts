@@ -27,5 +27,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Skip Next internals, static files and the Netlify forms detection page.
-  matcher: ["/((?!_next|__forms\\.html|.*\\..*).*)"],
+  matcher: ["/((?!_next|api/|__forms\\.html|.*\\..*).*)"],
 };

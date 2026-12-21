@@ -3,50 +3,106 @@
     "title": "La Brique — Your idea, in bricks",
     "description": "Describe an idea or upload a photo: La Brique designs a one-of-a-kind brick model with building instructions, and ships the kit to your door."
   },
-  "nav": { "how": "How it works", "ideas": "Ideas", "pricing": "Pricing", "faq": "FAQ", "cta": "Join the waitlist" },
+  "nav": {
+    "how": "How it works",
+    "ideas": "Ideas",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "cta": "Join the waitlist"
+  },
   "hero": {
     "badge": "Coming soon",
     "title1": "Your idea,",
     "title2": "in bricks.",
     "subtitle": "One sentence or one photo is all it takes. La Brique designs a unique model, you spin it in 3D, then we ship you the kit with its building instructions.",
     "promptLabel": "Try imagining…",
-    "prompts": ["Our holiday cottage by the sea", "My ginger cat asleep on the sofa", "Grandpa's old blue car", "A lighthouse at sunset"],
+    "prompts": [
+      "Our holiday cottage by the sea",
+      "My ginger cat asleep on the sofa",
+      "Grandpa's old blue car",
+      "A lighthouse at sunset"
+    ],
     "cta": "Get notified at launch",
     "note": "First model free for everyone on the list."
   },
   "how": {
     "title": "From idea to kit in three steps",
     "steps": [
-      { "title": "Describe or snap", "text": "Type a sentence, or upload a photo of your home, your pet, a travel memory." },
-      { "title": "Tweak it in 3D", "text": "Spin the model, take it apart layer by layer, and ask for changes in plain words." },
-      { "title": "Get your kit", "text": "Every piece plus the instructions, delivered to you or to whoever you're gifting it to." }
+      {
+        "title": "Describe or snap",
+        "text": "Type a sentence, or upload a photo of your home, your pet, a travel memory."
+      },
+      {
+        "title": "Tweak it in 3D",
+        "text": "Spin the model, take it apart layer by layer, and ask for changes in plain words."
+      },
+      {
+        "title": "Get your kit",
+        "text": "Every piece plus the instructions, delivered to you or to whoever you're gifting it to."
+      }
     ]
   },
   "ideas": {
     "title": "Gifts that look like nothing else",
     "items": [
-      { "title": "Homes", "text": "The family house, a first flat, the grandparents' farm." },
-      { "title": "Pets", "text": "Your dog, cat or rabbit, captured forever." },
-      { "title": "Travels", "text": "A landmark, a beach, the city of a honeymoon." },
-      { "title": "Favourite things", "text": "A car, a bike, a guitar, a trophy." }
+      {
+        "title": "Homes",
+        "text": "The family house, a first flat, the grandparents' farm."
+      },
+      {
+        "title": "Pets",
+        "text": "Your dog, cat or rabbit, captured forever."
+      },
+      {
+        "title": "Travels",
+        "text": "A landmark, a beach, the city of a honeymoon."
+      },
+      {
+        "title": "Favourite things",
+        "text": "A car, a bike, a guitar, a trophy."
+      }
     ]
   },
   "pricing": {
     "title": "Simple pricing",
     "subtitle": "Final prices announced at launch.",
     "plans": [
-      { "name": "Starter", "price": "Free", "text": "Your first 3D model, with its parts list and building instructions." },
-      { "name": "Credits", "price": "Pay as you go", "text": "Create and tweak as many models as you like. Credits never expire." },
-      { "name": "Physical kit", "price": "Based on part count", "text": "Price shown before you pay, shipping included, to 60+ countries." }
+      {
+        "name": "Starter",
+        "price": "Free",
+        "text": "Your first 3D model, with its parts list and building instructions."
+      },
+      {
+        "name": "Credits",
+        "price": "Pay as you go",
+        "text": "Create and tweak as many models as you like. Credits never expire."
+      },
+      {
+        "name": "Physical kit",
+        "price": "Based on part count",
+        "text": "Price shown before you pay, shipping included, to 60+ countries."
+      }
     ]
   },
   "faq": {
     "title": "Questions",
     "items": [
-      { "q": "What bricks do you use?", "a": "Premium bricks compatible with the major brands. La Brique is an independent brand, not affiliated with the LEGO Group." },
-      { "q": "How many pieces can a model have?", "a": "From a few dozen up to around 1,000 pieces, depending on the level of detail you pick." },
-      { "q": "How long does delivery take?", "a": "Allow 2 to 4 weeks from order to delivery." },
-      { "q": "What if a piece is missing?", "a": "We'll send it to you for free." }
+      {
+        "q": "What bricks do you use?",
+        "a": "Premium bricks compatible with the major brands. La Brique is an independent brand, not affiliated with the LEGO Group."
+      },
+      {
+        "q": "How many pieces can a model have?",
+        "a": "From a few dozen up to around 1,000 pieces, depending on the level of detail you pick."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Allow 2 to 4 weeks from order to delivery."
+      },
+      {
+        "q": "What if a piece is missing?",
+        "a": "We'll send it to you for free."
+      }
     ]
   },
   "waitlist": {
@@ -64,5 +120,30 @@
     "tagline": "Your idea, in bricks.",
     "legal": "La Brique is an independent brand, not affiliated with the LEGO Group. LEGO® is a trademark of the LEGO Group.",
     "switch": "Français"
+  },
+  "create": {
+    "title": "Create your model",
+    "subtitle": "Describe an idea or add a photo. We build it using only parts that are in stock.",
+    "placeholder": "E.g. our holiday cottage, with a red roof and a garden",
+    "photo": "Add a photo",
+    "removePhoto": "Remove photo",
+    "generate": "Build my model",
+    "generating": "Building… (up to a minute)",
+    "rotate": "Rotate",
+    "pieces": "pieces",
+    "price": "Kit price",
+    "estimate": "Estimated price, shipping included",
+    "buy": "Buy this kit",
+    "buySoon": "Checkout coming soon",
+    "partsTitle": "Parts list",
+    "prototype": "Prototype",
+    "errors": {
+      "empty": "Write an idea or add a photo.",
+      "image_too_large": "Photo too large (5 MB max).",
+      "bad_image": "Unsupported photo format (JPEG, PNG or WebP).",
+      "busy": "Lots of requests right now, please try again shortly.",
+      "refused": "We can't build this one. Try another idea.",
+      "failed": "The build failed. Please try again."
+    }
   }
 }
