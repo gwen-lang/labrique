@@ -1,5 +1,5 @@
-// The La Brique signature: "Le Tenon" — a 2×1 plate seen from above,
-// ultramarine with two stud-yellow studs, beside a serif wordmark.
+// The Brique Brique signature: "Le Tenon" — a 2×1 plate seen from above,
+// ultramarine with two stud-yellow studs (one per "brique"), beside a serif wordmark.
 
 export function LogoMark({ className = "h-6 w-10" }: { className?: string }) {
   return (
@@ -15,23 +15,14 @@ export function LogoMark({ className = "h-6 w-10" }: { className?: string }) {
 
 export default function Logo({
   className = "",
-  suffix = false,
-  suffixClass = "text-outremer",
 }: {
   className?: string;
-  suffix?: boolean;
-  suffixClass?: string;
 }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark />
       <span className="font-display text-[26px] leading-none tracking-[-0.01em]">
-        <em className="italic">la</em> brique
-        {suffix && (
-          <span className={`ml-0.5 align-super font-mono text-[10px] tracking-normal ${suffixClass}`}>
-            .ai
-          </span>
-        )}
+        <em className="italic">brique</em> brique
       </span>
     </span>
   );

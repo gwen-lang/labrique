@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "La Brique · One of a kind, in bricks",
-    "description": "One sentence or one photo is all it takes: La Brique designs a one-of-a-kind brick model with its parts list and building instructions, then ships you the kit."
+    "title": "Brique Brique · One of a kind, in bricks",
+    "description": "One sentence or one photo is all it takes: Brique Brique designs a one-of-a-kind brick model with its parts list and building instructions, then ships you the kit."
   },
   "nav": {
     "ideas": "Gift ideas",
@@ -9,13 +9,14 @@
     "pricing": "Pricing",
     "faq": "Questions",
     "example": "See a model",
-    "cta": "Join the waitlist"
+    "cta": "Join the waitlist",
+    "menu": "Menu"
   },
   "hero": {
     "badge": "Coming soon · waitlist open",
     "title1": "The things you love,",
     "title2": "in bricks.",
-    "subtitle": "Their home, their dog, grandpa's old boat. Describe it in one sentence or add a photo: La Brique designs a model that exists nowhere else, with every part and every building step, then ships you the kit.",
+    "subtitle": "Their home, their dog, grandpa's old boat. Describe it in one sentence or add a photo: Brique Brique designs a model that exists nowhere else, with every part and every building step, then ships you the kit.",
     "fromPhoto": "From a photo",
     "fromSentence": "From a sentence",
     "parts": "parts",
@@ -87,7 +88,7 @@
     "kicker": "A real model, not a picture",
     "title1": "Every part placed.",
     "title2": "Every part checked.",
-    "text": "La Brique doesn't just draw a pretty picture: it assembles a model that actually stands, using only parts that are in stock. You get the 3D model, the exact parts list and step-by-step instructions.",
+    "text": "Brique Brique doesn't just draw a pretty picture: it assembles a model that actually stands, using only parts that are in stock. You get the 3D model, the exact parts list and step-by-step instructions.",
     "cta": "Create my model",
     "secondary": "See a real model",
     "checks": [
@@ -218,7 +219,7 @@
     "title": "Questions, answered.",
     "items": [
       {
-        "q": "What is La Brique?",
+        "q": "What is Brique Brique?",
         "a": "An online studio that turns a sentence or a photo into a custom brick model: a 3D model, the exact parts list, step-by-step instructions, and the kit delivered to your door if you want it."
       },
       {
@@ -271,7 +272,7 @@
       },
       {
         "q": "Which bricks do you use?",
-        "a": "Quality bricks compatible with the major brands. La Brique is an independent brand, not affiliated with the LEGO Group."
+        "a": "Quality bricks compatible with the major brands. Brique Brique is an independent brand, not affiliated with the LEGO Group."
       }
     ]
   },
@@ -297,7 +298,7 @@
     "pitch": "Brick models designed for one person only: yours.",
     "product": "Product",
     "guides": "Guides",
-    "company": "La Brique",
+    "company": "Brique Brique",
     "links": {
       "how": "How it works",
       "ideas": "Gift ideas",
@@ -309,12 +310,12 @@
       "contact": "Contact"
     },
     "soon": "Legal notice, terms and privacy policy published at launch.",
-    "legal": "La Brique is an independent brand, not affiliated with the LEGO Group. LEGO® is a trademark of the LEGO Group.",
+    "legal": "Brique Brique is an independent brand, not affiliated with the LEGO Group. LEGO® is a trademark of the LEGO Group.",
     "switch": "Français"
   },
   "example": {
-    "metaTitle": "A real La Brique model: what one sentence gets you",
-    "metaDescription": "A real example: the sentence, the 3D model, the parts list and the building instructions of a La Brique model.",
+    "metaTitle": "A real Brique Brique model: what one sentence gets you",
+    "metaDescription": "A real example: the sentence, the 3D model, the parts list and the building instructions of a Brique Brique model.",
     "kicker": "Sample model · No. 0002",
     "title1": "One sentence in.",
     "title2": "A real model out.",
@@ -368,7 +369,7 @@
   },
   "guide": {
     "metaTitle": "How much does a custom brick model cost?",
-    "metaDescription": "What drives the price of a custom brick model: part count, colours, rare parts, shipping. And how La Brique sets its prices.",
+    "metaDescription": "What drives the price of a custom brick model: part count, colours, rare parts, shipping. And how Brique Brique sets its prices.",
     "kicker": "Pricing guide",
     "title": "How much does a custom brick model cost?",
     "intro": "A custom model doesn't get the economics of a box made a hundred thousand times. Here's what goes into the price, and how to keep it in check.",
@@ -377,7 +378,7 @@
         "h": "Why custom costs more than a boxed set",
         "p": [
           "A boxed set spreads its design and packaging over hundreds of thousands of copies. Your model exists only once: it has to be designed, each part picked one by one, and packed just for you.",
-          "La Brique automates the design, which removes the most expensive part of a custom model: a designer's hours."
+          "Brique Brique automates the design, which removes the most expensive part of a custom model: a designer's hours."
         ]
       },
       {
@@ -390,7 +391,7 @@
         ]
       },
       {
-        "h": "How La Brique sets its prices",
+        "h": "How Brique Brique sets its prices",
         "p": [
           "Design is paid in credits: a change costs a fraction of a credit, a new model a few credits. Your first model is free for waitlist members.",
           "The physical kit is optional and paid separately: a flat fee per kit plus a price per part, shipping included. The exact total is always shown before you pay."

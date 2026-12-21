@@ -26,9 +26,10 @@ export async function generateMetadata({
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    metadataBase: new URL("https://labrique.ai"),
+    metadataBase: new URL("https://la-brique.netlify.app"),
     alternates: { languages: { fr: "/fr", en: "/en" } },
-    openGraph: { title: dict.meta.title, description: dict.meta.description, siteName: "La Brique" },
+    openGraph: { title: dict.meta.title, description: dict.meta.description, siteName: "Brique Brique", locale: lang === "fr" ? "fr_FR" : "en_GB", type: "website" },
+    twitter: { card: "summary_large_image", title: dict.meta.title, description: dict.meta.description },
   };
 }
 

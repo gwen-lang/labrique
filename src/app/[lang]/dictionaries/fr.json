@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "La Brique · Pièce unique, en briques",
-    "description": "Une phrase ou une photo suffit : La Brique conçoit un modèle en briques unique au monde, avec sa liste de pièces et sa notice, puis vous livre le kit."
+    "title": "Brique Brique · Pièce unique, en briques",
+    "description": "Une phrase ou une photo suffit : Brique Brique conçoit un modèle en briques unique au monde, avec sa liste de pièces et sa notice, puis vous livre le kit."
   },
   "nav": {
     "ideas": "Idées cadeaux",
@@ -9,13 +9,14 @@
     "pricing": "Tarifs",
     "faq": "Questions",
     "example": "Voir un modèle",
-    "cta": "Rejoindre la liste"
+    "cta": "Rejoindre la liste",
+    "menu": "Menu"
   },
   "hero": {
     "badge": "Bientôt · liste d'attente ouverte",
     "title1": "Ce qui compte pour vous,",
     "title2": "en briques.",
-    "subtitle": "Leur maison, leur chien, le bateau de grand-père. Décrivez-le en une phrase ou ajoutez une photo : La Brique dessine un modèle unique au monde, avec chaque pièce et chaque étape de montage, puis vous livre le kit.",
+    "subtitle": "Leur maison, leur chien, le bateau de grand-père. Décrivez-le en une phrase ou ajoutez une photo : Brique Brique dessine un modèle unique au monde, avec chaque pièce et chaque étape de montage, puis vous livre le kit.",
     "fromPhoto": "D'après une photo",
     "fromSentence": "D'après une phrase",
     "parts": "pièces",
@@ -87,7 +88,7 @@
     "kicker": "Un vrai modèle, pas une image",
     "title1": "Chaque pièce placée.",
     "title2": "Chaque pièce vérifiée.",
-    "text": "La Brique ne dessine pas une jolie image : elle assemble un modèle qui tient debout, uniquement avec des pièces disponibles en stock. Vous recevez la maquette 3D, la liste exacte des pièces et une notice pas à pas.",
+    "text": "Brique Brique ne dessine pas une jolie image : elle assemble un modèle qui tient debout, uniquement avec des pièces disponibles en stock. Vous recevez la maquette 3D, la liste exacte des pièces et une notice pas à pas.",
     "cta": "Créer mon modèle",
     "secondary": "Voir un modèle réel",
     "checks": [
@@ -160,7 +161,7 @@
     ]
   },
   "plan": {
-    "kicker": "Du plan à la brique",
+    "kicker": "Du plan aux briques",
     "title": "D'abord le plan. Puis le vrai modèle.",
     "left": {
       "label": "01 · Le plan",
@@ -218,7 +219,7 @@
     "title": "Vos questions, nos réponses.",
     "items": [
       {
-        "q": "Qu'est-ce que La Brique ?",
+        "q": "Qu'est-ce que Brique Brique ?",
         "a": "Un atelier en ligne qui transforme une phrase ou une photo en modèle de briques sur mesure : une maquette 3D, la liste exacte des pièces, une notice pas à pas, et le kit livré chez vous si vous le souhaitez."
       },
       {
@@ -271,7 +272,7 @@
       },
       {
         "q": "Quelles briques utilisez-vous ?",
-        "a": "Des briques de qualité, compatibles avec les grandes marques. La Brique est une marque indépendante, non affiliée au groupe LEGO."
+        "a": "Des briques de qualité, compatibles avec les grandes marques. Brique Brique est une marque indépendante, non affiliée au groupe LEGO."
       }
     ]
   },
@@ -297,7 +298,7 @@
     "pitch": "Des modèles en briques conçus pour une seule personne : la vôtre.",
     "product": "Produit",
     "guides": "Guides",
-    "company": "La Brique",
+    "company": "Brique Brique",
     "links": {
       "how": "Comment ça marche",
       "ideas": "Idées cadeaux",
@@ -309,12 +310,12 @@
       "contact": "Contact"
     },
     "soon": "Mentions légales, CGV et confidentialité publiées à l'ouverture.",
-    "legal": "La Brique est une marque indépendante, non affiliée au groupe LEGO. LEGO® est une marque déposée du groupe LEGO.",
+    "legal": "Brique Brique est une marque indépendante, non affiliée au groupe LEGO. LEGO® est une marque déposée du groupe LEGO.",
     "switch": "English"
   },
   "example": {
-    "metaTitle": "Un vrai modèle La Brique : ce qu'on reçoit avec une phrase",
-    "metaDescription": "Exemple réel : la phrase, la maquette 3D, la liste des pièces et la notice de montage d'un modèle La Brique.",
+    "metaTitle": "Un vrai modèle Brique Brique : ce qu'on reçoit avec une phrase",
+    "metaDescription": "Exemple réel : la phrase, la maquette 3D, la liste des pièces et la notice de montage d'un modèle Brique Brique.",
     "kicker": "Modèle d'exemple · N° 0002",
     "title1": "Une phrase en entrée.",
     "title2": "Un vrai modèle en sortie.",
@@ -368,7 +369,7 @@
   },
   "guide": {
     "metaTitle": "Combien coûte un modèle en briques sur mesure ?",
-    "metaDescription": "Ce qui fait le prix d'un modèle en briques sur mesure : nombre de pièces, couleurs, pièces rares, livraison. Et comment La Brique fixe ses prix.",
+    "metaDescription": "Ce qui fait le prix d'un modèle en briques sur mesure : nombre de pièces, couleurs, pièces rares, livraison. Et comment Brique Brique fixe ses prix.",
     "kicker": "Guide des prix",
     "title": "Combien coûte un modèle en briques sur mesure ?",
     "intro": "Un modèle sur mesure n'a pas l'économie d'une boîte produite à cent mille exemplaires. Voici ce qui entre dans le prix, et comment le garder sous contrôle.",
@@ -377,7 +378,7 @@
         "h": "Pourquoi le sur-mesure coûte plus cher qu'une boîte",
         "p": [
           "Une boîte du commerce amortit sa conception et son emballage sur des centaines de milliers d'exemplaires. Votre modèle, lui, n'existe qu'une fois : il faut le concevoir, prélever chaque pièce à l'unité et l'emballer pour vous seul.",
-          "La Brique automatise la conception, ce qui supprime la partie la plus chère d'un modèle sur mesure : les heures d'un designer."
+          "Brique Brique automatise la conception, ce qui supprime la partie la plus chère d'un modèle sur mesure : les heures d'un designer."
         ]
       },
       {
@@ -390,7 +391,7 @@
         ]
       },
       {
-        "h": "Comment La Brique fixe ses prix",
+        "h": "Comment Brique Brique fixe ses prix",
         "p": [
           "La conception se paie en crédits : une retouche coûte une fraction de crédit, un nouveau modèle quelques crédits. Votre premier modèle est offert aux inscrits de la liste d'attente.",
           "Le kit physique, facultatif, se paie à part : un forfait par kit plus un prix par pièce, livraison incluse. Le total exact s'affiche toujours avant le paiement."

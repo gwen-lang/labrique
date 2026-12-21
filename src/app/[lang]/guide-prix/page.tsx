@@ -23,7 +23,7 @@ export default async function PriceGuide({ params }: PageProps<"/[lang]/guide-pr
 
   return (
     <>
-      <SiteHeader t={t} lang={lang} home={false} />
+      <SiteHeader t={t} lang={lang} home={false} path="/guide-prix" />
       <main>
         <article className="mx-auto max-w-3xl px-5 pb-24 pt-14 md:px-8">
           <p className="label text-outremer">{g.kicker}</p>
@@ -62,7 +62,7 @@ export default async function PriceGuide({ params }: PageProps<"/[lang]/guide-pr
           </div>
         </article>
       </main>
-      <SiteFooter t={t} lang={lang} home={false} />
+      <SiteFooter t={t} lang={lang} home={false} path="/guide-prix" />
     </>
   );
 }

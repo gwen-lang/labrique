@@ -47,7 +47,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const house = models.house;
   const eiffel = models.eiffel;
   const q: [string, string] = lang === "fr" ? ["« ", " »"] : ["“", "”"];
-  const stampText = lang === "fr" ? "PIÈCE UNIQUE · LA BRIQUE · N° 0001 · " : "ONE OF A KIND · LA BRIQUE · NO. 0001 · ";
+  const stampText = lang === "fr" ? "PIÈCE UNIQUE · BRIQUE BRIQUE · N° 0001 · " : "ONE OF A KIND · BRIQUE BRIQUE · NO. 0001 · ";
 
   return (
     <>

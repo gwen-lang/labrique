@@ -52,6 +52,10 @@ export default function Composer({ labels, id }: { labels: Labels; id?: string }
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (!text.trim() && !photo) {
+      area.current?.focus();
+      return;
+    }
     const sizeInfo = labels.sizes.find((s) => s.id === size);
     const idea = [tab === "photo" ? `[${labels.tabPhoto}]` : "", text.trim(), sizeInfo ? `(${sizeInfo.id}, ${sizeInfo.parts})` : ""]
       .filter(Boolean)

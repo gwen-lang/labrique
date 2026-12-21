@@ -27,11 +27,11 @@ export default async function Example({ params }: PageProps<"/[lang]/exemple">) 
   const dog = models.dog;
   const parts = dog.partsList;
   const q = lang === "fr" ? ["« ", " »"] : ["“", "”"];
-  const stampText = lang === "fr" ? "PIÈCE UNIQUE · LA BRIQUE · N° 0002 · " : "ONE OF A KIND · LA BRIQUE · NO. 0002 · ";
+  const stampText = lang === "fr" ? "PIÈCE UNIQUE · BRIQUE BRIQUE · N° 0002 · " : "ONE OF A KIND · BRIQUE BRIQUE · NO. 0002 · ";
 
   return (
     <>
-      <SiteHeader t={t} lang={lang} home={false} />
+      <SiteHeader t={t} lang={lang} home={false} path="/exemple" />
       <main>
         <section className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 pb-20 pt-14 md:px-8 lg:grid-cols-2">
           <div>
@@ -138,7 +138,7 @@ export default async function Example({ params }: PageProps<"/[lang]/exemple">) 
           </div>
         </section>
       </main>
-      <SiteFooter t={t} lang={lang} home={false} />
+      <SiteFooter t={t} lang={lang} home={false} path="/exemple" />
     </>
   );
 }
