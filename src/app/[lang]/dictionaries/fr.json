@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "La Brique — Votre idée, en briques",
+    "description": "Décrivez une idée ou envoyez une photo : La Brique crée un modèle en briques unique, avec plan de montage, et vous livre le kit chez vous."
+  },
+  "nav": { "how": "Comment ça marche", "ideas": "Idées", "pricing": "Tarifs", "faq": "FAQ", "cta": "Rejoindre la liste" },
+  "hero": {
+    "badge": "Bientôt disponible",
+    "title1": "Votre idée,",
+    "title2": "en briques.",
+    "subtitle": "Une phrase ou une photo suffit. La Brique dessine un modèle unique, vous le faites pivoter en 3D, puis on vous livre le kit avec son plan de montage.",
+    "promptLabel": "Essayez d'imaginer…",
+    "prompts": ["Notre maison de vacances en Bretagne", "Mon chat roux endormi sur le canapé", "La 2CV bleue de mon grand-père", "Un phare au coucher du soleil"],
+    "cta": "Être prévenu du lancement",
+    "note": "Premier modèle offert aux inscrits."
+  },
+  "how": {
+    "title": "De l'idée au kit, en trois étapes",
+    "steps": [
+      { "title": "Décrivez ou photographiez", "text": "Tapez une phrase, ou envoyez une photo de votre maison, de votre animal, d'un souvenir de voyage." },
+      { "title": "Ajustez en 3D", "text": "Faites tourner le modèle, démontez-le couche par couche, et demandez des retouches en quelques mots." },
+      { "title": "Recevez votre kit", "text": "Toutes les pièces et le plan de montage, livrés chez vous ou chez la personne à qui vous l'offrez." }
+    ]
+  },
+  "ideas": {
+    "title": "Des cadeaux qui ne ressemblent à aucun autre",
+    "items": [
+      { "title": "Maisons", "text": "La maison de famille, le premier appartement, la ferme des grands-parents." },
+      { "title": "Animaux", "text": "Votre chien, votre chat, votre lapin, figés pour toujours." },
+      { "title": "Voyages", "text": "Un monument, une plage, la ville d'une lune de miel." },
+      { "title": "Objets fétiches", "text": "Une voiture, un vélo, une guitare, un trophée." }
+    ]
+  },
+  "pricing": {
+    "title": "Des tarifs simples",
+    "subtitle": "Tarifs définitifs annoncés au lancement.",
+    "plans": [
+      { "name": "Découverte", "price": "Offert", "text": "Votre premier modèle 3D, avec la liste des pièces et le plan de montage." },
+      { "name": "Crédits", "price": "À la carte", "text": "Créez et retouchez autant de modèles que vous voulez. Les crédits n'expirent jamais." },
+      { "name": "Kit physique", "price": "Selon le nombre de pièces", "text": "Prix affiché avant de payer, livraison incluse, dans plus de 60 pays." }
+    ]
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "items": [
+      { "q": "Quelles briques utilisez-vous ?", "a": "Des briques compatibles avec les grandes marques du marché, de qualité premium. La Brique est une marque indépendante, non affiliée au groupe LEGO." },
+      { "q": "Combien de pièces peut compter un modèle ?", "a": "De quelques dizaines à environ 1 000 pièces, selon le niveau de détail que vous choisissez." },
+      { "q": "Quels sont les délais de livraison ?", "a": "Comptez 2 à 4 semaines entre la commande et la réception du kit." },
+      { "q": "Et s'il manque une pièce ?", "a": "On vous la renvoie gratuitement." }
+    ]
+  },
+  "waitlist": {
+    "title": "Soyez parmi les premiers",
+    "subtitle": "Inscrivez-vous pour être prévenu du lancement et recevoir votre premier modèle offert.",
+    "email": "Votre e-mail",
+    "idea": "Que construiriez-vous ? (facultatif)",
+    "submit": "Je m'inscris",
+    "sending": "Envoi…",
+    "success": "Merci ! Vous êtes sur la liste. On vous écrit dès le lancement.",
+    "error": "Oups, l'inscription n'a pas fonctionné. Réessayez dans un instant.",
+    "privacy": "Pas de spam. Désinscription en un clic."
+  },
+  "footer": {
+    "tagline": "Votre idée, en briques.",
+    "legal": "La Brique est une marque indépendante, non affiliée au groupe LEGO. LEGO® est une marque déposée du groupe LEGO.",
+    "switch": "English"
+  }
+}
