@@ -99,8 +99,8 @@
     "card": {
       "kicker": "One of a kind",
       "ref": "No. 0001",
-      "title": "The cottage",
-      "prompt": "our country house, slate roof, blue front door",
+      "title": "The garden house",
+      "prompt": "our house, blue shutters, a flower garden and a white fence",
       "parts": "parts",
       "size": "size",
       "colors": "colours"
@@ -114,25 +114,25 @@
         "for": "For the homebody",
         "title1": "Their home,",
         "title2": "in bricks.",
-        "text": "The door, the roof, the shutters, the bike against the wall. The kind of detail you'd recognise from the pavement.",
-        "prompt": "our first house, yellow door, bike out front",
-        "model": "cottage"
+        "text": "The shutters, the slate roof, the white fence, the flowers under the window. The kind of detail you'd recognise from the pavement.",
+        "prompt": "our house, blue shutters, a flower garden and a white fence",
+        "model": "house"
       },
       {
         "for": "For the pet lover",
         "title1": "Their companion,",
         "title2": "in bricks.",
         "text": "The ears, the scarf, that look at dinner time. Small enough to live on a desk.",
-        "prompt": "my dog Caramel in his blue scarf",
+        "prompt": "my dog Caramel, sitting, with his blue scarf and his ball",
         "model": "dog"
       },
       {
         "for": "For your other half",
-        "title1": "Your place,",
+        "title1": "Your trip,",
         "title2": "in bricks.",
-        "text": "The lighthouse from your first holiday, the boat from one summer, the spot you always go back to.",
-        "prompt": "the red and white lighthouse from our holiday in Brittany",
-        "model": "lighthouse"
+        "text": "The Eiffel Tower from your honeymoon, the lighthouse from your first holiday, the city where it all began.",
+        "prompt": "the Eiffel Tower from our honeymoon, in spring",
+        "model": "eiffel"
       }
     ],
     "cta": "Start from this idea"
@@ -170,7 +170,7 @@
       "label": "02 · The model",
       "text": "Then we build it in 3D with parts that really connect. Every one is in your parts list."
     },
-    "caption": "Sample model designed from the sentence “a blue fishing boat with its cabin”. Compatible bricks."
+    "caption": "Sample model designed from the sentence “the Eiffel Tower in spring, with the Champ-de-Mars”. Compatible bricks."
   },
   "pricing": {
     "kicker": "Pricing",
@@ -315,10 +315,10 @@
   "example": {
     "metaTitle": "A real La Brique model: what one sentence gets you",
     "metaDescription": "A real example: the sentence, the 3D model, the parts list and the building instructions of a La Brique model.",
-    "kicker": "Sample model · No. 0003",
+    "kicker": "Sample model · No. 0002",
     "title1": "One sentence in.",
     "title2": "A real model out.",
-    "prompt": "a blue fishing boat with its cabin and a mast",
+    "prompt": "my dog Caramel, sitting, with his blue scarf and his ball",
     "promptLabel": "The sentence",
     "specs": {
       "parts": "Parts",
@@ -327,27 +327,44 @@
       "steps": "Building steps"
     },
     "stepsTitle": "The instructions",
-    "stepsText": "The model goes together layer by layer. Each step shows the parts to add.",
+    "stepsText": "The model goes together layer by layer, in 8 steps. Each step shows what you've just added.",
     "step": "Step",
     "partsTitle": "The parts list",
     "partsText": "Every part, its colour and its quantity. Exactly what's in the kit.",
-    "partName": "Brick 1×1",
+    "partName": "Brick",
     "qty": "Qty",
     "color": "Colour",
     "colorNames": {
+      "craie": "Chalk white",
+      "blanc": "White",
       "brique": "Brick red",
       "outremer": "Ultramarine",
       "tenon": "Yellow",
-      "sauge": "Sage green",
+      "herbe": "Grass green",
+      "herbefonce": "Dark green",
+      "feuille": "Leaf green",
       "ciel": "Sky blue",
-      "craie": "Chalk white",
-      "nuit": "Night blue",
+      "ardoise": "Slate grey",
       "caramel": "Caramel",
-      "pierre": "Stone grey"
+      "brun": "Brown",
+      "bronze": "Bronze",
+      "bronzeclair": "Light bronze",
+      "sable": "Sand",
+      "rose": "Pink",
+      "noir": "Black",
+      "gris": "Grey",
+      "grisclair": "Light grey",
+      "terre": "Earth"
     },
     "makeYours": "Make yours",
     "makeYoursText": "Your first model is free for waitlist members.",
-    "note": "Simplified model for illustration: real models combine bricks of several sizes."
+    "note": "Renders computed from the real model: every visible brick is in the parts list.",
+    "partTypes": {
+      "brick": "Brick",
+      "plate": "Plate",
+      "tile": "Smooth tile",
+      "baseplate": "Baseplate"
+    }
   },
   "guide": {
     "metaTitle": "How much does a custom brick model cost?",

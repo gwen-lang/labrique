@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get("w") || 1400), H = +(q.get("h") || 1400);
+const scene = await (await fetch(q.get("scene"))).json();
+const yaw = +(q.get("yaw") ?? 38) * Math.PI / 180, pitch = +(q.get("pitch") ?? 30) * Math.PI / 180;
+const fitTo = q.get("fit"); // optional scene for framing (step renders keep the full model's frame)
+const frameScene = fitTo ? await (await fetch(fitTo)).json() : scene;
+
+const BH = 1.2, PH = 0.4, GAP = 0.03;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.92;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0x000000, 0);
+document.body.appendChild(renderer.domElement);
+const s3 = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+s3.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+s3.environmentIntensity = 0.55;
+
+const col = (n) => new THREE.Color(scene.colors[n]).convertSRGBToLinear ? new THREE.Color(scene.colors[n]) : new THREE.Color(scene.colors[n]);
+const mat = new THREE.MeshPhysicalMaterial({ roughness: 0.34, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.25, vertexColors: false });
+
+function instanced(geo, items, place) {
+  const m = new THREE.InstancedMesh(geo, mat, items.length);
+  const o = new THREE.Object3D();
+  items.forEach((it, i) => { place(o, it); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, new THREE.Color(scene.colors[it.c])); });
+  m.castShadow = true; m.receiveShadow = true; s3.add(m); return m;
+}
+const baseTop = PH;
+// bricks grouped by footprint
+const groups = new Map();
+for (const b of scene.bricks) { const k = `${b.w}x${b.d}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b); }
+for (const [k, items] of groups) {
+  const [w, d] = k.split("x").map(Number);
+  const geo = new RoundedBoxGeometry(w - GAP, BH - GAP, d - GAP, 2, 0.05);
+  instanced(geo, items, (o, b) => o.position.set(b.x + w / 2, baseTop + b.y * BH + BH / 2, b.z + d / 2));
+}
+// studs
+const studGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.2, 24);
+const studBevel = studGeo; 
+instanced(studGeo, scene.studs, (o, s) => o.position.set(s.x + 0.5, baseTop + (s.y + 1) * BH + 0.1, s.z + 0.5));
+// baseplate
+const bp = scene.base;
+const baseGeo = new RoundedBoxGeometry(bp.w, PH, bp.d, 2, 0.06);
+const baseMesh = new THREE.Mesh(baseGeo, mat.clone()); baseMesh.material.color = new THREE.Color(scene.colors[bp.c]);
+baseMesh.position.set(bp.x0 + bp.w / 2, PH / 2, bp.z0 + bp.d / 2); baseMesh.receiveShadow = true; baseMesh.castShadow = true; s3.add(baseMesh);
+// tiles (flat, on paths) and coloured 1x1 plates
+const tileGeo = new RoundedBoxGeometry(1 - GAP, 0.4 - GAP, 1 - GAP, 2, 0.04);
+if (scene.tiles.length) instanced(tileGeo, scene.tiles, (o, t) => o.position.set(t.x + 0.5, PH + 0.2, t.z + 0.5));
+const bstuds = scene.baseStuds;
+if (bstuds.length) instanced(studGeo, bstuds, (o, s) => o.position.set(s.x + 0.5, PH + (s.tile ? 0.4 : 0) + 0.1, s.z + 0.5));
+
+// shadow-catching floor
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.22 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s3.add(floor);
+
+// framing from the full model
+const box = new THREE.Box3();
+box.expandByPoint(new THREE.Vector3(frameScene.base.x0, 0, frameScene.base.z0));
+box.expandByPoint(new THREE.Vector3(frameScene.base.x0 + frameScene.base.w, 0, frameScene.base.z0 + frameScene.base.d));
+for (const b of frameScene.bricks) { box.expandByPoint(new THREE.Vector3(b.x, PH + (b.y + 1) * BH + 0.2, b.z)); box.expandByPoint(new THREE.Vector3(b.x + b.w, 0, b.z + b.d)); }
+const center = box.getCenter(new THREE.Vector3());
+const size = box.getSize(new THREE.Vector3());
+const radius = size.length() / 2;
+
+// lights
+const hemi = new THREE.HemisphereLight(0xffffff, 0xd8cfc0, 1.1); s3.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff4e6, 3.2);
+sun.position.set(center.x - radius * 0.9, center.y + radius * 1.6, center.z + radius * 0.5);
+sun.target.position.copy(center); s3.add(sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 4;
+const sc = sun.shadow.camera; sc.left = -radius * 1.3; sc.right = radius * 1.3; sc.top = radius * 1.3; sc.bottom = -radius * 1.3; sc.near = 0.1; sc.far = radius * 6;
+s3.add(sun);
+const fill = new THREE.DirectionalLight(0xdfe6ff, 0.9); fill.position.set(center.x + radius, center.y + radius * 0.4, center.z + radius); s3.add(fill);
+
+// camera
+const fov = 22;
+const cam = new THREE.PerspectiveCamera(fov, W / H, 0.1, 2000);
+const dist = radius / Math.sin((fov * Math.PI / 180) / 2) * (+(q.get("zoom") || 1.02));
+cam.position.set(center.x + dist * Math.cos(pitch) * Math.sin(yaw), center.y + dist * Math.sin(pitch), center.z + dist * Math.cos(pitch) * Math.cos(yaw));
+cam.lookAt(center);
+renderer.render(s3, cam);
+window.__done = true;
+</script></body></html>

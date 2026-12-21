@@ -99,8 +99,8 @@
     "card": {
       "kicker": "Pièce unique",
       "ref": "N° 0001",
-      "title": "Le cottage",
-      "prompt": "notre maison de campagne, toit d'ardoise, porte bleue",
+      "title": "La maison au jardin",
+      "prompt": "notre maison, volets bleus, jardin fleuri et barrière blanche",
       "parts": "pièces",
       "size": "dimensions",
       "colors": "couleurs"
@@ -114,25 +114,25 @@
         "for": "Pour les attachés à leur maison",
         "title1": "Leur maison,",
         "title2": "en briques.",
-        "text": "La porte, le toit, les volets, le vélo contre le mur. Le genre de détail qu'on reconnaît depuis le trottoir.",
-        "prompt": "notre première maison, porte jaune, vélo devant",
-        "model": "cottage"
+        "text": "Les volets, le toit d'ardoise, la barrière blanche, les fleurs devant la fenêtre. Le genre de détail qu'on reconnaît depuis le trottoir.",
+        "prompt": "notre maison, volets bleus, jardin fleuri et barrière blanche",
+        "model": "house"
       },
       {
         "for": "Pour les fous d'animaux",
         "title1": "Leur compagnon,",
         "title2": "en briques.",
         "text": "Les oreilles, le foulard, le regard à l'heure de la gamelle. Assez petit pour vivre sur un bureau.",
-        "prompt": "mon chien Caramel avec son foulard bleu",
+        "prompt": "mon chien Caramel, assis, avec son foulard bleu et sa balle",
         "model": "dog"
       },
       {
         "for": "Pour votre moitié",
-        "title1": "Votre endroit,",
+        "title1": "Votre voyage,",
         "title2": "en briques.",
-        "text": "Le phare de vos premières vacances, le bateau d'un été, le coin où l'on revient toujours.",
-        "prompt": "le phare rouge et blanc de nos vacances en Bretagne",
-        "model": "lighthouse"
+        "text": "La tour Eiffel de votre voyage de noces, le phare de vos premières vacances, la ville où tout a commencé.",
+        "prompt": "la tour Eiffel de notre voyage de noces, au printemps",
+        "model": "eiffel"
       }
     ],
     "cta": "Partir de cette idée"
@@ -170,7 +170,7 @@
       "label": "02 · Le modèle",
       "text": "Puis on la construit en volume, avec des pièces qui s'emboîtent vraiment. Chacune figure dans votre liste."
     },
-    "caption": "Modèle d'exemple conçu à partir de la phrase « un bateau de pêche bleu avec sa cabine ». Briques compatibles."
+    "caption": "Modèle d'exemple conçu à partir de la phrase « la tour Eiffel au printemps, avec le Champ-de-Mars ». Briques compatibles."
   },
   "pricing": {
     "kicker": "Tarifs",
@@ -315,10 +315,10 @@
   "example": {
     "metaTitle": "Un vrai modèle La Brique : ce qu'on reçoit avec une phrase",
     "metaDescription": "Exemple réel : la phrase, la maquette 3D, la liste des pièces et la notice de montage d'un modèle La Brique.",
-    "kicker": "Modèle d'exemple · N° 0003",
+    "kicker": "Modèle d'exemple · N° 0002",
     "title1": "Une phrase en entrée.",
     "title2": "Un vrai modèle en sortie.",
-    "prompt": "un bateau de pêche bleu avec sa cabine et un mât",
+    "prompt": "mon chien Caramel, assis, avec son foulard bleu et sa balle",
     "promptLabel": "La phrase",
     "specs": {
       "parts": "Pièces",
@@ -327,27 +327,44 @@
       "steps": "Étapes de montage"
     },
     "stepsTitle": "La notice",
-    "stepsText": "Le modèle se monte couche par couche. Chaque étape montre les pièces à ajouter.",
+    "stepsText": "Le modèle se monte couche par couche, en 8 étapes. Chaque étape montre ce que vous venez d'ajouter.",
     "step": "Étape",
     "partsTitle": "La liste des pièces",
     "partsText": "Chaque pièce, sa couleur et sa quantité. C'est exactement ce que contient le kit.",
-    "partName": "Brique 1×1",
+    "partName": "Brique",
     "qty": "Qté",
     "color": "Couleur",
     "colorNames": {
+      "craie": "Blanc craie",
+      "blanc": "Blanc",
       "brique": "Rouge brique",
       "outremer": "Bleu outremer",
       "tenon": "Jaune",
-      "sauge": "Vert sauge",
+      "herbe": "Vert herbe",
+      "herbefonce": "Vert foncé",
+      "feuille": "Vert feuille",
       "ciel": "Bleu ciel",
-      "craie": "Blanc craie",
-      "nuit": "Bleu nuit",
+      "ardoise": "Gris ardoise",
       "caramel": "Caramel",
-      "pierre": "Gris pierre"
+      "brun": "Brun",
+      "bronze": "Bronze",
+      "bronzeclair": "Bronze clair",
+      "sable": "Sable",
+      "rose": "Rose",
+      "noir": "Noir",
+      "gris": "Gris",
+      "grisclair": "Gris clair",
+      "terre": "Terre"
     },
     "makeYours": "Faire le vôtre",
     "makeYoursText": "Votre premier modèle est offert aux inscrits de la liste d'attente.",
-    "note": "Modèle simplifié à des fins d'illustration : les vrais modèles combinent des briques de plusieurs tailles."
+    "note": "Rendus calculés à partir du modèle réel : chaque brique visible figure dans la liste des pièces.",
+    "partTypes": {
+      "brick": "Brique",
+      "plate": "Plaque",
+      "tile": "Tuile lisse",
+      "baseplate": "Plaque de base"
+    }
   },
   "guide": {
     "metaTitle": "Combien coûte un modèle en briques sur mesure ?",

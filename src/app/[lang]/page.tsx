@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BrickModel, { BlueprintModel, modelPalette, modelStats, type ModelName } from "@/components/BrickModel";
+import ModelShot, { Blueprint } from "@/components/ModelShot";
+import { models, type ModelName } from "@/data/models";
 import Composer from "@/components/Composer";
 import PrefillButton from "@/components/PrefillButton";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -29,15 +30,11 @@ function Check() {
   );
 }
 
-function Swatches({ colors }: { colors: string[] }) {
+function Swatches({ colors }: { colors: readonly { id: string; hex: string }[] }) {
   return (
-    <span className="inline-flex -space-x-1">
-      {colors.map((c) => (
-        <span
-          key={c}
-          className="h-4 w-4 rounded-full ring-2 ring-paper-raised"
-          style={{ background: modelPalette[c as keyof typeof modelPalette][1] }}
-        />
+    <span className="inline-flex flex-wrap -space-x-1">
+      {colors.slice(0, 8).map((c) => (
+        <span key={c.id} className="h-4 w-4 rounded-full ring-2 ring-paper-raised" style={{ background: c.hex }} />
       ))}
     </span>
   );
@@ -47,10 +44,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
-  const cottage = modelStats("cottage");
-  const dog = modelStats("dog");
-  const lighthouse = modelStats("lighthouse");
-  const boat = modelStats("boat");
+  const house = models.house;
+  const eiffel = models.eiffel;
   const q: [string, string] = lang === "fr" ? ["« ", " »"] : ["“", "”"];
   const stampText = lang === "fr" ? "PIÈCE UNIQUE · LA BRIQUE · N° 0001 · " : "ONE OF A KIND · LA BRIQUE · NO. 0001 · ";
 
@@ -84,25 +79,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   <span className="label">{t.value.card.ref} · {t.value.card.title}</span>
                 </div>
                 <div className="relative flex-1">
-                  <BrickModel model="cottage" label={t.value.card.title} className="absolute inset-0 h-full w-full drop-shadow-[0_24px_24px_rgb(15_20_48/0.18)]" />
+                  <ModelShot model="house" priority alt={t.value.card.title} className="absolute inset-0 h-full w-full" />
                 </div>
                 <div className="mx-[6%] text-outremer">
                   <div className="cote" />
                   <p className="label mt-2.5 flex justify-between">
-                    <span>{cottage.width} × {cottage.depth} × {cottage.height} cm</span>
-                    <span>{cottage.parts} {t.hero.parts}</span>
+                    <span>{house.widthCm} × {house.depthCm} × {house.heightCm} cm</span>
+                    <span>{house.parts} {t.hero.parts}</span>
                   </p>
                 </div>
               </div>
               <Stamp text={stampText} className="absolute -right-1 -top-6 h-24 w-24 sm:-right-4 sm:h-28 sm:w-28" />
               <div className="mt-4 grid grid-cols-2 gap-4">
                 {([
-                  ["dog", t.hero.fromPhoto, dog.parts],
-                  ["lighthouse", t.hero.fromSentence, lighthouse.parts],
+                  ["dog", t.hero.fromPhoto, models.dog.parts],
+                  ["eiffel", t.hero.fromSentence, eiffel.parts],
                 ] as [ModelName, string, number][]).map(([m, label, parts]) => (
                   <div key={m} className="flex items-center gap-3 rounded-[22px] bg-paper-raised p-3 ring-1 ring-line">
-                    <span className="plate flex h-16 w-16 shrink-0 items-center justify-center rounded-[14px] bg-paper-sunk">
-                      <BrickModel model={m} animate={false} label={label} className="h-14 w-14" />
+                    <span className="plate flex h-16 w-16 shrink-0 items-center justify-center rounded-[14px] bg-paper-sunk p-1">
+                      <ModelShot model={m} thumb alt="" sizes="64px" className="h-full w-full" />
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold">{label}</span>
@@ -184,8 +179,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <span className="label text-outremer">{t.value.card.kicker}</span>
               <span className="label text-muted">{t.value.card.ref}</span>
             </div>
-            <div className="plate relative rounded-[22px] bg-outremer-tint/60 px-10 pb-6 pt-8">
-              <BrickModel model="cottage" animate={false} label={t.value.card.title} className="mx-auto w-full max-w-sm" />
+            <div className="plate relative rounded-[22px] bg-outremer-tint/60 px-6 pb-4 pt-6">
+              <ModelShot model="house" alt={t.value.card.title} className="mx-auto w-full max-w-md" />
             </div>
             <div className="px-4 pb-3 pt-5">
               <h3 className="font-display text-4xl leading-none">{t.value.card.title}</h3>
@@ -195,15 +190,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <dl className="mt-5 grid grid-cols-3 divide-x divide-line border-t border-line pt-4">
                 <div className="pr-3">
                   <dt className="label text-muted">{t.value.card.parts}</dt>
-                  <dd className="mt-1 font-mono text-xl">{cottage.parts}</dd>
+                  <dd className="mt-1 font-mono text-xl">{house.parts}</dd>
                 </div>
                 <div className="px-3">
                   <dt className="label text-muted">{t.value.card.size}</dt>
-                  <dd className="mt-1 font-mono text-xl">{cottage.width}×{cottage.depth} cm</dd>
+                  <dd className="mt-1 font-mono text-xl">{house.widthCm}×{house.depthCm} cm</dd>
                 </div>
                 <div className="pl-3">
                   <dt className="label text-muted">{t.value.card.colors}</dt>
-                  <dd className="mt-2"><Swatches colors={cottage.colors} /></dd>
+                  <dd className="mt-2"><Swatches colors={house.colors} /></dd>
                 </div>
               </dl>
             </div>
@@ -218,8 +213,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="mt-12 grid gap-6 md:grid-cols-3">
               {t.ideas.items.map((item) => (
                 <article key={item.for} className="group flex flex-col rounded-[32px] bg-paper-raised p-3 ring-1 ring-line transition hover:-translate-y-1 hover:shadow-[0_32px_64px_-32px_rgb(15_20_48/0.4)]">
-                  <div className="plate relative aspect-[4/3] rounded-[22px] bg-paper-sunk">
-                    <BrickModel model={item.model as ModelName} animate={false} label={item.title1} className="absolute inset-6 h-[calc(100%-48px)] w-[calc(100%-48px)]" />
+                  <div className="plate relative aspect-square rounded-[22px] bg-paper-sunk">
+                    <ModelShot model={item.model as ModelName} alt={`${item.title1} ${item.title2}`} sizes="(min-width: 768px) 360px, 100vw" className="absolute inset-4 h-[calc(100%-32px)] w-[calc(100%-32px)]" />
                   </div>
                   <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
                     <p className="label text-outremer">{item.for}</p>
@@ -270,8 +265,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h2 className="mt-4 max-w-3xl font-display text-5xl leading-[0.98] tracking-[-0.015em] md:text-[64px]">{t.plan.title}</h2>
             <div className="mt-12 grid items-stretch gap-6 md:grid-cols-[1fr_auto_1fr]">
               <figure className="flex flex-col rounded-[32px] bg-paper p-3 text-ink">
-                <div className="plate relative aspect-[4/3] rounded-[22px] bg-outremer-tint/50">
-                  <BlueprintModel model="boat" label={t.plan.left.label} className="absolute inset-8 h-[calc(100%-64px)] w-[calc(100%-64px)]" />
+                <div className="plate relative aspect-[4/5] rounded-[22px] bg-outremer-tint/50">
+                  <Blueprint model="eiffel" label={t.plan.left.label} className="absolute inset-6 h-[calc(100%-48px)] w-[calc(100%-48px)]" />
                 </div>
                 <figcaption className="px-4 pb-3 pt-5">
                   <p className="label text-outremer">{t.plan.left.label}</p>
@@ -282,13 +277,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-tenon rotate-90 text-2xl text-ink md:rotate-0">→</span>
               </div>
               <figure className="flex flex-col rounded-[32px] bg-paper p-3 text-ink">
-                <div className="plate relative aspect-[4/3] rounded-[22px] bg-paper-sunk">
-                  <BrickModel model="boat" animate={false} label={t.plan.right.label} className="absolute inset-6 h-[calc(100%-48px)] w-[calc(100%-48px)]" />
+                <div className="plate relative aspect-[4/5] rounded-[22px] bg-paper-sunk">
+                  <ModelShot model="eiffel" alt={t.plan.right.label} sizes="(min-width: 768px) 520px, 100vw" className="absolute inset-4 h-[calc(100%-32px)] w-[calc(100%-32px)]" />
                 </div>
                 <figcaption className="px-4 pb-3 pt-5">
                   <p className="label flex justify-between text-outremer">
                     <span>{t.plan.right.label}</span>
-                    <span className="text-muted">{boat.parts} {t.hero.parts}</span>
+                    <span className="text-muted">{eiffel.parts} {t.hero.parts}</span>
                   </p>
                   <p className="mt-2 leading-relaxed text-muted">{t.plan.right.text}</p>
                 </figcaption>

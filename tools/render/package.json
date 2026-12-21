@@ -1,0 +1,7 @@
+{
+  "name": "la-brique-render",
+  "private": true,
+  "type": "module",
+  "scripts": { "serve": "node serve.mjs", "gen": "node gen.mjs" },
+  "dependencies": { "three": "0.170.0" }
+}

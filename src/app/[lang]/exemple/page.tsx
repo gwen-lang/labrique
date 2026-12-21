@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BrickModel, { modelParts, modelStats } from "@/components/BrickModel";
+import Image from "next/image";
+import ModelShot from "@/components/ModelShot";
+import { models } from "@/data/models";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import Stamp from "@/components/Stamp";
 import { getDictionary, hasLocale } from "../dictionaries";
@@ -22,11 +24,10 @@ export default async function Example({ params }: PageProps<"/[lang]/exemple">) 
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
   const e = t.example;
-  const stats = modelStats("boat");
-  const { layers, parts } = modelParts("boat");
+  const dog = models.dog;
+  const parts = dog.partsList;
   const q = lang === "fr" ? ["« ", " »"] : ["“", "”"];
-  const steps = Array.from({ length: layers }, (_, i) => i);
-  const stampText = lang === "fr" ? "PIÈCE UNIQUE · LA BRIQUE · N° 0003 · " : "ONE OF A KIND · LA BRIQUE · NO. 0003 · ";
+  const stampText = lang === "fr" ? "PIÈCE UNIQUE · LA BRIQUE · N° 0002 · " : "ONE OF A KIND · LA BRIQUE · NO. 0002 · ";
 
   return (
     <>
@@ -44,10 +45,10 @@ export default async function Example({ params }: PageProps<"/[lang]/exemple">) 
             </div>
             <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] bg-line ring-1 ring-line sm:grid-cols-4">
               {[
-                [e.specs.parts, String(stats.parts)],
-                [e.specs.colors, String(stats.colors.length)],
-                [e.specs.size, `${stats.width}×${stats.depth}×${stats.height} cm`],
-                [e.specs.steps, String(layers)],
+                [e.specs.parts, String(dog.parts)],
+                [e.specs.colors, String(dog.colors.length)],
+                [e.specs.size, `${dog.widthCm}×${dog.depthCm}×${dog.heightCm} cm`],
+                [e.specs.steps, String(dog.steps)],
               ].map(([k, v]) => (
                 <div key={k} className="bg-paper-raised p-4">
                   <dt className="label text-muted">{k}</dt>
@@ -57,8 +58,8 @@ export default async function Example({ params }: PageProps<"/[lang]/exemple">) 
             </dl>
           </div>
           <div className="relative">
-            <div className="plate rounded-[32px] bg-paper-raised p-10 ring-1 ring-line">
-              <BrickModel model="boat" label={e.prompt} className="mx-auto w-full max-w-md drop-shadow-[0_24px_24px_rgb(15_20_48/0.18)]" />
+            <div className="plate rounded-[32px] bg-paper-raised p-6 ring-1 ring-line">
+              <ModelShot model="dog" priority alt={e.prompt} className="mx-auto w-full max-w-lg" />
             </div>
             <Stamp text={stampText} className="absolute -right-4 -top-5 h-24 w-24" />
           </div>
@@ -68,14 +69,14 @@ export default async function Example({ params }: PageProps<"/[lang]/exemple">) 
           <div className="mx-auto max-w-[1200px] px-5 md:px-8">
             <h2 className="font-display text-5xl leading-none md:text-6xl">{e.stepsTitle}</h2>
             <p className="mt-3 max-w-xl text-muted">{e.stepsText}</p>
-            <ol className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-              {steps.map((z) => (
-                <li key={z} className="rounded-[22px] bg-paper-raised p-3 ring-1 ring-line">
+            <ol className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {dog.stepImages.map((img, i) => (
+                <li key={img.src} className="rounded-[22px] bg-paper-raised p-3 ring-1 ring-line">
                   <div className="plate rounded-[14px] bg-paper p-2">
-                    <BrickModel model="boat" upTo={z} animate={false} label={`${e.step} ${z + 1}`} className="w-full" />
+                    <Image src={img.src} width={img.width} height={img.height} alt={`${e.step} ${i + 1}`} sizes="(min-width: 640px) 280px, 50vw" className="w-full" />
                   </div>
                   <p className="label mt-3 px-1 text-outremer">
-                    {e.step} {String(z + 1).padStart(2, "0")}
+                    {e.step} {String(i + 1).padStart(2, "0")}
                   </p>
                 </li>
               ))}
@@ -98,23 +99,26 @@ export default async function Example({ params }: PageProps<"/[lang]/exemple">) 
                 </tr>
               </thead>
               <tbody>
-                {parts.map((p) => (
-                  <tr key={p.color} className="border-b border-line">
+                {parts.map((p) => {
+                  const [kind, dims] = p.part.split(" ");
+                  return (
+                  <tr key={`${p.part}-${p.color}`} className="border-b border-line">
                     <td className="py-3">
                       <span className="flex items-center gap-3">
                         <span className="h-5 w-8 rounded-[4px] ring-1 ring-ink/10" style={{ background: p.hex }} />
                         <span>
-                          {e.partName} · {e.colorNames[p.color]}
+                          {e.partTypes[kind as keyof typeof e.partTypes]} {dims.replace("x", "×")} · {e.colorNames[p.color as keyof typeof e.colorNames]}
                         </span>
                       </span>
                     </td>
-                    <td className="py-3 font-mono text-sm text-muted">LB-3005-{p.color.slice(0, 3).toUpperCase()}</td>
+                    <td className="py-3 font-mono text-sm text-muted">LB-{kind.slice(0, 2).toUpperCase()}{dims.replace("x", "")}-{p.color.slice(0, 3).toUpperCase()}</td>
                     <td className="py-3 text-right font-mono">{p.qty}</td>
                   </tr>
-                ))}
+                  );
+                })}
                 <tr>
                   <td className="pt-4 font-semibold" colSpan={2}>Total</td>
-                  <td className="pt-4 text-right font-mono font-semibold">{stats.parts}</td>
+                  <td className="pt-4 text-right font-mono font-semibold">{dog.parts}</td>
                 </tr>
               </tbody>
             </table>
