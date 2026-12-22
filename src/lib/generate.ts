@@ -25,13 +25,14 @@ export type GeneratedModel = VoxelModel & { title: string; stats?: GenerationSta
 
 // Part targets set by Gwen on 2026-12-22: S 500, M 1000, L 2500, XL 5000.
 // Footprint in studs, and how many cells above the base to aim for. Measured
-// on the preview (holiday house): big walls merge into 2x4 bricks, so cells
-// per part grows with size, from about 3.5 (S) to 6 (XL).
+// on the preview (holiday house, one-stud walls): S 1647 cells -> 651 parts,
+// M 4038 -> 1007, L 11777 -> 2168, XL 24687 -> 4157. AI cost $0.70-1.11 and
+// 5-8 minutes per model.
 export const SIZES = {
-  S: { parts: 500, max: 16, min: 1400, target: "1600 to 2000" },
+  S: { parts: 500, max: 16, min: 1100, target: "1200 to 1500" },
   M: { parts: 1000, max: 22, min: 3500, target: "4000 to 5000" },
-  L: { parts: 2500, max: 32, min: 9000, target: "11000 to 13000" },
-  XL: { parts: 5000, max: 44, min: 19000, target: "24000 to 28000" },
+  L: { parts: 2500, max: 32, min: 11000, target: "13000 to 15000" },
+  XL: { parts: 5000, max: 44, min: 23000, target: "28000 to 32000" },
 } as const;
 export type SizeId = keyof typeof SIZES;
 
