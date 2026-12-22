@@ -35,23 +35,23 @@
     "sizes": [
       {
         "id": "S",
-        "parts": "≈ 100 parts",
-        "size": "≈ 3 in"
+        "parts": "≈ 500 parts",
+        "size": "≈ 13 cm"
       },
       {
         "id": "M",
-        "parts": "≈ 250 parts",
-        "size": "≈ 5 in"
+        "parts": "≈ 1,000 parts",
+        "size": "≈ 18 cm"
       },
       {
         "id": "L",
-        "parts": "≈ 500 parts",
-        "size": "≈ 6 in"
+        "parts": "≈ 2,500 parts",
+        "size": "≈ 26 cm"
       },
       {
         "id": "XL",
-        "parts": "≈ 1,000 parts",
-        "size": "≈ 9 in"
+        "parts": "≈ 5,000 parts",
+        "size": "≈ 35 cm"
       }
     ],
     "submit": "Reserve my model",
@@ -400,7 +400,7 @@
       {
         "h": "Keeping the price in check",
         "list": [
-          "Pick the size before the design starts: ≈ 100, 250, 500 or 1,000 parts.",
+          "Pick the size before the design starts: ≈ 500, 1,000, 2,500 or 5,000 parts.",
           "Ask for fewer colours: “in two tones” is often enough.",
           "Group several kits in one order to share shipping."
         ]
@@ -416,7 +416,7 @@
     "photo": "Add a photo",
     "removePhoto": "Remove photo",
     "generate": "Build my model",
-    "generating": "Building… (up to a minute)",
+    "generating": "Building… (1 to 10 minutes depending on size)",
     "rotate": "Drag to turn",
     "pieces": "pieces",
     "price": "Kit price",

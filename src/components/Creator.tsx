@@ -69,8 +69,9 @@ export default function Creator({
         setError((data.error as ErrorKey) in t.errors ? data.error : "failed");
         return;
       }
-      // Generation runs in the background; poll for up to five minutes.
-      const deadline = Date.now() + 5 * 60 * 1000;
+      // Generation runs in the background (big kits take several minutes);
+      // the background function stops at 15 minutes.
+      const deadline = Date.now() + 16 * 60 * 1000;
       while (Date.now() < deadline) {
         await new Promise((r) => setTimeout(r, 3000));
         const poll = await fetch(`/api/generate?job=${data.jobId}`);

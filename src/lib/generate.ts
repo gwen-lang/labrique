@@ -21,25 +21,27 @@ const ModelSchema = z.object({
     .describe("Bottom layer first. Each layer is a list of rows of equal length. '.' = empty cell."),
 });
 
-export type GeneratedModel = VoxelModel & { title: string };
+export type GeneratedModel = VoxelModel & { title: string; stats?: GenerationStats };
 
-// Footprint and height in studs/bricks, and how many cells above the base to aim for.
+// Part targets set by Gwen on 2026-12-22: S 500, M 1000, L 2500, XL 5000.
+// Footprint and height in studs/bricks, and how many cells above the base to
+// aim for. Measured: about 3 cells per part after merging, plus the base plates.
 export const SIZES = {
-  S: { max: 8, min: 100, target: "100 to 200" },
-  M: { max: 14, min: 350, target: "350 to 650" },
-  L: { max: 20, min: 900, target: "900 to 1500" },
-  XL: { max: 28, min: 1900, target: "1900 to 3000" },
+  S: { parts: 500, max: 16, min: 1200, target: "1300 to 1700" },
+  M: { parts: 1000, max: 22, min: 2500, target: "2700 to 3300" },
+  L: { parts: 2500, max: 32, min: 6000, target: "7000 to 8500" },
+  XL: { parts: 5000, max: 44, min: 12000, target: "14000 to 17000" },
 } as const;
 export type SizeId = keyof typeof SIZES;
 
 function systemPrompt(colours: Colour[], size: SizeId) {
-  const { max, target } = SIZES[size];
+  const { max, target, parts } = SIZES[size];
   return `You design buildable brick models as a voxel grid. Each cell is one 1x1 brick; an optimiser later merges cells into real parts.
 
 Grid:
-- Footprint at most ${max}x${max} studs; at most ${max + 1} layers including the base. All layers have the same rows, all rows the same length.
+- Footprint at most ${max}x${max} studs; at most ${max + 1} layers including the base. Rows line up by index across layers. You may leave out trailing "." at the end of a row and empty rows at the end of a layer.
 - Layer 0 is the base: it is built from thin plates. Fill it under the whole model, coloured as the ground (grass, sand, water, road, floor...).
-- Layers 1 and up are bricks. Put ${target} filled cells in layers 1 and up. This size is the customer's choice: use the space. Bigger means more detail (windows, doors, trims, textures, accessories, secondary objects), not just a scaled-up blob.
+- Layers 1 and up are bricks. Put ${target} filled cells in layers 1 and up (the kit will have about ${parts} parts). This size is the customer's choice: use the space. Bigger means more detail and variety, not a scaled-up blob: finer features (window frames, sills, doors with steps, roof tiles in two tones, textures, patterns), and at the larger sizes a scene around the subject (garden, path, fence, trees, figures' accessories, vehicles, water...). Use many colours and the round and slope kinds wherever they fit.
 - Every cell above the base rests on the cell below it, or is joined sideways to cells that do. No floating parts.
 
 Palette (entries are {colour, kind}; the same colour may appear with several kinds):
@@ -80,19 +82,24 @@ export async function generateModel(input: {
   const started = Date.now();
   const messages: Anthropic.MessageParam[] = [{ role: "user", content }];
   let best: GeneratedModel | null = null;
+  const usage: Anthropic.Usage[] = [];
 
   // One retry if the model came out much smaller than the size asked for.
   for (let attempt = 0; attempt < 2; attempt++) {
-    const response = await client.messages.parse(
+    // Streaming: the largest models need tens of thousands of output tokens.
+    const stream = client.messages.stream(
       {
         model: "claude-opus-5-5",
-        max_tokens: 64000,
+        max_tokens: 128000,
         output_config: { effort: "medium", format: zodOutputFormat(ModelSchema) },
         system: systemPrompt(input.colours, input.size),
         messages,
       },
-      { timeout: 420_000, maxRetries: 0 },
+      // The background function stops at 15 minutes.
+      { timeout: 13 * 60_000, maxRetries: 0 },
     );
+    const response = await stream.finalMessage();
+    usage.push(response.usage);
     if (response.stop_reason === "refusal") throw new Error("refused");
     const parsed = response.parsed_output;
     if (!parsed) throw new Error("no model returned");
@@ -100,7 +107,8 @@ export async function generateModel(input: {
     const model = clean(parsed, input.colours, MAX);
     const cells = countCells(model);
     if (!best || cells > countCells(best)) best = model;
-    if (cells >= min * 0.7 || Date.now() - started > 5 * 60_000) break;
+    // Retry only if there is time left for a second full answer.
+    if (cells >= min * 0.7 || Date.now() - started > 4 * 60_000) break;
 
     messages.push(
       { role: "assistant", content: response.content },
@@ -110,8 +118,17 @@ export async function generateModel(input: {
       },
     );
   }
-  return best!;
+  const outputTokens = usage.reduce((n, u) => n + u.output_tokens, 0);
+  const inputTokens = usage.reduce((n, u) => n + u.input_tokens, 0);
+  // Opus 5.5: $4 / $20 per million input / output tokens.
+  const costUsd = (inputTokens * 4 + outputTokens * 20) / 1e6;
+  console.log(
+    JSON.stringify({ event: "generation", size: input.size, attempts: usage.length, inputTokens, outputTokens, costUsd, seconds: (Date.now() - started) / 1000, cells: countCells(best!) }),
+  );
+  return { ...best!, stats: { attempts: usage.length, inputTokens, outputTokens, costUsd, seconds: Math.round((Date.now() - started) / 1000) } };
 }
+
+export type GenerationStats = { attempts: number; inputTokens: number; outputTokens: number; costUsd: number; seconds: number };
 
 function clean(parsed: z.infer<typeof ModelSchema>, colours: Colour[], max: number): GeneratedModel {
   const allowed = new Set(colours.map((c) => c.id));

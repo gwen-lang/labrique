@@ -172,8 +172,10 @@ function buildModel(bricks: PlacedBrick[], colours: Record<string, string>, high
     if (!g) cache.set(key, (g = make()));
     return g;
   };
+  // Big kits (thousands of parts) get simpler studs and edges to stay smooth.
+  const big = bricks.length > 1500;
   const studGeo = shared("stud", () => {
-    const g = new THREE.CylinderGeometry(STUD_R, STUD_R, STUD_H, 20);
+    const g = new THREE.CylinderGeometry(STUD_R, STUD_R, STUD_H, big ? 10 : 20);
     g.translate(0, STUD_H / 2, 0);
     return g;
   });
@@ -237,7 +239,9 @@ function buildModel(bricks: PlacedBrick[], colours: Record<string, string>, high
     }
 
     const geo = shared(`box-${b.w}-${b.l}-${b.h}`, () => {
-      const g = new RoundedBoxGeometry(b.w - GAP, h - GAP / 2, b.l - GAP, 2, 0.035);
+      const g = big
+        ? new THREE.BoxGeometry(b.w - GAP, h - GAP / 2, b.l - GAP)
+        : new RoundedBoxGeometry(b.w - GAP, h - GAP / 2, b.l - GAP, 2, 0.035);
       g.translate(0, (h - GAP / 2) / 2, 0);
       return g;
     });

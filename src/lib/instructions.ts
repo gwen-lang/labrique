@@ -1,10 +1,11 @@
 // Building instructions: the parts in build order, cut into small steps.
 // Bottom layer first; within a layer, back to front and left to right, with
-// at most MAX_PER_STEP parts per step so each step is easy to follow.
+// a bounded number of parts per step so each step is easy to follow.
 
 import type { PlacedBrick } from "./bricks";
 
-const MAX_PER_STEP = 10;
+/** About 10 parts per step for small kits, up to 30 for a 5,000-part kit. */
+export const maxPerStep = (parts: number) => Math.min(30, Math.max(10, Math.round(parts / 150)));
 
 export type Step = {
   /** Index of the first part of this step in the ordered list. */
@@ -20,6 +21,7 @@ export function buildOrder(bricks: PlacedBrick[]) {
 }
 
 export function buildSteps(ordered: PlacedBrick[]): Step[] {
+  const MAX_PER_STEP = maxPerStep(ordered.length);
   const steps: Step[] = [];
   let i = 0;
   while (i < ordered.length) {

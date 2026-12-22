@@ -35,23 +35,23 @@
     "sizes": [
       {
         "id": "S",
-        "parts": "≈ 100 pièces",
-        "size": "≈ 8 cm"
+        "parts": "≈ 500 pièces",
+        "size": "≈ 13 cm"
       },
       {
         "id": "M",
-        "parts": "≈ 250 pièces",
-        "size": "≈ 12 cm"
+        "parts": "≈ 1 000 pièces",
+        "size": "≈ 18 cm"
       },
       {
         "id": "L",
-        "parts": "≈ 500 pièces",
-        "size": "≈ 16 cm"
+        "parts": "≈ 2 500 pièces",
+        "size": "≈ 26 cm"
       },
       {
         "id": "XL",
-        "parts": "≈ 1 000 pièces",
-        "size": "≈ 22 cm"
+        "parts": "≈ 5 000 pièces",
+        "size": "≈ 35 cm"
       }
     ],
     "submit": "Réserver mon modèle",
@@ -400,7 +400,7 @@
       {
         "h": "Garder le prix sous contrôle",
         "list": [
-          "Choisissez la taille avant de lancer la conception : ≈ 100, 250, 500 ou 1 000 pièces.",
+          "Choisissez la taille avant de lancer la conception : ≈ 500, 1 000, 2 500 ou 5 000 pièces.",
           "Demandez moins de couleurs : « en deux tons » suffit souvent.",
           "Regroupez plusieurs kits dans une seule commande pour partager les frais d'envoi."
         ]
