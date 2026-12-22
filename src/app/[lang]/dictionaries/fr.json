@@ -486,7 +486,8 @@
       "not_shippable": "Nous ne livrons pas encore ce kit à cette adresse.",
       "parts_unavailable": "Certaines pièces viennent de passer en rupture. Recréez le modèle pour qu'il utilise des pièces disponibles.",
       "failed": "La vérification a échoué. Réessayez dans un instant."
-    }
+    },
+    "recreate": "Recréer le modèle"
   },
   "order": {
     "title": "Votre commande",

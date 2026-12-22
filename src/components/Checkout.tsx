@@ -23,6 +23,7 @@ export default function Checkout({
   const [country, setCountry] = useState<string>("FR");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [badFields, setBadFields] = useState<string[]>([]);
   const [quote, setQuote] = useState<Quote | null>(null);
   const money = (n: number) =>
@@ -47,6 +48,7 @@ export default function Checkout({
       const data = await res.json();
       if (!res.ok) {
         setBadFields(data.fields ?? []);
+        setErrorCode(data.error ?? null);
         setError((t.errors as Record<string, string>)[data.error] ?? t.errors.failed);
         return;
       }
@@ -106,6 +108,11 @@ export default function Checkout({
         {error && (
           <p role="alert" className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200">
             {error}
+            {errorCode === "parts_unavailable" && (
+              <a href={`/${lang}/create`} className="ml-2 font-semibold underline">
+                {t.recreate}
+              </a>
+            )}
           </p>
         )}
         {!quote && (

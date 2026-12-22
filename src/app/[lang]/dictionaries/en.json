@@ -486,7 +486,8 @@
       "not_shippable": "We don't deliver this kit to this address yet.",
       "parts_unavailable": "Some parts just went out of stock. Create the model again so it uses parts in stock.",
       "failed": "The check failed. Try again in a moment."
-    }
+    },
+    "recreate": "Create it again"
   },
   "order": {
     "title": "Your order",
