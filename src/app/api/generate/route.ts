@@ -2,28 +2,15 @@ import { NextResponse } from "next/server";
 import { SIZES, type SizeId } from "@/lib/generate";
 import { jobStore, JOB_ID, type Job } from "@/lib/jobs";
 import type { GenerateInput } from "@/lib/pipeline";
+import { takeQuota } from "@/lib/quota";
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 type ImageType = (typeof IMAGE_TYPES)[number];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-// Basic per-instance rate limit while the generator is an unlisted prototype.
-const hits = new Map<string, number[]>();
-const LIMIT = 6;
-const WINDOW_MS = 60 * 60 * 1000;
-function limited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > LIMIT;
-}
-
 /** Start a generation job. The work runs in the generate-background function. */
 export async function POST(request: Request) {
   const ip = request.headers.get("x-nf-client-connection-ip") ?? request.headers.get("x-forwarded-for") ?? "unknown";
-  if (limited(ip)) return NextResponse.json({ error: "busy" }, { status: 429 });
-
   let body: { prompt?: string; image?: string; lang?: string; size?: string };
   try {
     body = await request.json();
@@ -44,6 +31,10 @@ export async function POST(request: Request) {
     image = { mediaType: match[1] as ImageType, data: match[2] };
   }
   if (!prompt && !image) return NextResponse.json({ error: "empty" }, { status: 400 });
+
+  // Checked last so a malformed request does not use up the visitor's quota.
+  const over = await takeQuota(ip);
+  if (over) return NextResponse.json({ error: over === "visitor" ? "limit_visitor" : "limit_daily" }, { status: 429 });
 
   const jobId = crypto.randomUUID();
   const job: Job = { status: "pending", createdAt: Date.now(), input: { prompt, image, lang, size } };

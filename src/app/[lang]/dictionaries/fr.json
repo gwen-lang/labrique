@@ -431,7 +431,9 @@
       "bad_image": "Format de photo non pris en charge (JPEG, PNG ou WebP).",
       "busy": "Beaucoup de demandes en ce moment, réessayez dans un instant.",
       "refused": "Nous ne pouvons pas construire ce modèle. Essayez une autre idée.",
-      "failed": "La construction a échoué. Réessayez."
+      "failed": "La construction a échoué. Réessayez.",
+      "limit_visitor": "Vous avez atteint la limite de modèles pour aujourd'hui. Revenez demain !",
+      "limit_daily": "Le générateur a atteint sa limite du jour pendant la bêta. Revenez demain, ou rejoignez la liste pour être prévenu."
     }
   }
 }

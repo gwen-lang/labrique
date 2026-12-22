@@ -431,7 +431,9 @@
       "bad_image": "Unsupported photo format (JPEG, PNG or WebP).",
       "busy": "Lots of requests right now, please try again shortly.",
       "refused": "We can't build this one. Try another idea.",
-      "failed": "The build failed. Please try again."
+      "failed": "The build failed. Please try again.",
+      "limit_visitor": "You've reached today's model limit. Come back tomorrow!",
+      "limit_daily": "The generator has hit its daily limit during the beta. Come back tomorrow, or join the list to hear first."
     }
   }
 }
