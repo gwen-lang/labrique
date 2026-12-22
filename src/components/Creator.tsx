@@ -13,6 +13,7 @@ type Result = {
   partCount: number;
   priceEur: number;
   priceSource: "api" | "estimate";
+  inStock?: boolean;
 };
 
 const testKey = () => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("test"));
@@ -37,6 +38,7 @@ export default function Creator({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ErrorKey | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  const [jobId, setJobId] = useState<string | null>(null);
   const [size, setSize] = useState(sizes[1]?.id ?? "M");
 
   function onFile(file: File | undefined) {
@@ -67,14 +69,16 @@ export default function Creator({
         setError((data.error as ErrorKey) in t.errors ? data.error : "failed");
         return;
       }
-      // Generation runs in the background; poll for up to five minutes.
-      const deadline = Date.now() + 5 * 60 * 1000;
+      // Generation runs in the background (big kits take several minutes);
+      // the background function stops at 15 minutes.
+      const deadline = Date.now() + 16 * 60 * 1000;
       while (Date.now() < deadline) {
         await new Promise((r) => setTimeout(r, 3000));
         const poll = await fetch(`/api/generate?job=${data.jobId}`);
         const job = await poll.json();
         if (job.status === "done") {
           setResult(job.result);
+          setJobId(data.jobId);
           return;
         }
         if (job.status === "error" || !poll.ok) {
@@ -166,10 +170,24 @@ export default function Creator({
                 <p className="font-mono text-3xl font-medium">{price}</p>
                 <p className="text-xs text-muted">{t.estimate}</p>
               </div>
-              <button type="button" disabled title={t.buySoon} className="rounded-full bg-ink px-6 py-3 font-semibold text-paper opacity-60">
-                {t.buy}
-              </button>
+              {jobId && result.inStock !== false ? (
+                <a href={`/${lang}/create/order?job=${jobId}`} className="rounded-full bg-ink px-6 py-3 font-semibold text-paper hover:bg-outremer">
+                  {t.buy} →
+                </a>
+              ) : (
+                <button type="button" disabled title={t.buySoon} className="rounded-full bg-ink px-6 py-3 font-semibold text-paper opacity-60">
+                  {t.buy}
+                </button>
+              )}
             </div>
+            {jobId && (
+              <a
+                href={`/${lang}/create/instructions?job=${jobId}`}
+                className="mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-outremer ring-1 ring-outremer/40 hover:ring-outremer"
+              >
+                📘 {t.instructions}
+              </a>
+            )}
             <details className="mt-5" open>
               <summary className="cursor-pointer text-sm font-medium">
                 {t.partsTitle} · {result.parts.length} {t.references}

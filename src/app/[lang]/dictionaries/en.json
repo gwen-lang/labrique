@@ -35,23 +35,23 @@
     "sizes": [
       {
         "id": "S",
-        "parts": "≈ 100 parts",
-        "size": "≈ 3 in"
+        "parts": "≈ 500 parts",
+        "size": "≈ 13 cm"
       },
       {
         "id": "M",
-        "parts": "≈ 250 parts",
-        "size": "≈ 5 in"
+        "parts": "≈ 1,000 parts",
+        "size": "≈ 18 cm"
       },
       {
         "id": "L",
-        "parts": "≈ 500 parts",
-        "size": "≈ 6 in"
+        "parts": "≈ 2,500 parts",
+        "size": "≈ 26 cm"
       },
       {
         "id": "XL",
-        "parts": "≈ 1,000 parts",
-        "size": "≈ 9 in"
+        "parts": "≈ 5,000 parts",
+        "size": "≈ 35 cm"
       }
     ],
     "submit": "Reserve my model",
@@ -400,7 +400,7 @@
       {
         "h": "Keeping the price in check",
         "list": [
-          "Pick the size before the design starts: ≈ 100, 250, 500 or 1,000 parts.",
+          "Pick the size before the design starts: ≈ 500, 1,000, 2,500 or 5,000 parts.",
           "Ask for fewer colours: “in two tones” is often enough.",
           "Group several kits in one order to share shipping."
         ]
@@ -416,7 +416,7 @@
     "photo": "Add a photo",
     "removePhoto": "Remove photo",
     "generate": "Build my model",
-    "generating": "Building… (up to a minute)",
+    "generating": "Building… (1 to 10 minutes depending on size)",
     "rotate": "Drag to turn",
     "pieces": "pieces",
     "price": "Kit price",
@@ -435,6 +435,79 @@
       "limit_visitor": "You've reached today's model limit. Come back tomorrow!",
       "limit_daily": "The generator has hit its daily limit during the beta. Come back tomorrow, or join the list to hear first."
     },
-    "references": "references"
+    "references": "references",
+    "instructions": "See the building instructions"
+  },
+  "instructions": {
+    "title": "Building instructions",
+    "pieces": "parts",
+    "steps": "steps",
+    "step": "Step",
+    "add": "Add",
+    "previous": "Previous",
+    "next": "Next",
+    "done": "Well done, your model is finished!",
+    "hint": "Drag the model to turn it. Use the ← → keys to change steps.",
+    "notFound": "This model can't be found or isn't ready yet.",
+    "open": "See the building instructions"
+  },
+  "checkout": {
+    "title": "Order",
+    "heading": "Where should we send your kit?",
+    "delivery": "Delivery address",
+    "optional": "optional",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "line1": "Address",
+      "line2": "Address line 2",
+      "postalCode": "Postcode",
+      "city": "City",
+      "state": "State / province",
+      "country": "Country"
+    },
+    "phoneHint": "The carrier may call you about the delivery.",
+    "check": "Check stock and price",
+    "checking": "Checking…",
+    "summary": "Your kit",
+    "pieces": "parts",
+    "indicativePrice": "Indicative price",
+    "finalPrice": "Final price, delivery included",
+    "included": "VAT and delivery included",
+    "inStock": "Every part is in stock for this address.",
+    "pay": "Pay",
+    "paySoon": "Payment coming soon",
+    "orderLink": "See this order's tracking",
+    "notFound": "This model can't be found or isn't ready yet.",
+    "errors": {
+      "invalid": "Check the fields in red.",
+      "not_found": "This model can't be found.",
+      "not_shippable": "We don't deliver this kit to this address yet.",
+      "parts_unavailable": "Some parts just went out of stock. Create the model again so it uses parts in stock.",
+      "failed": "The check failed. Try again in a moment."
+    },
+    "recreate": "Create it again"
+  },
+  "order": {
+    "title": "Your order",
+    "number": "No.",
+    "pieces": "parts",
+    "tracking": "Parcel tracking",
+    "follow": "Track the parcel",
+    "deliverTo": "Delivering to",
+    "total": "Total paid",
+    "instructions": "Building instructions",
+    "keepLink": "Keep this link: it's how you follow your order.",
+    "notFound": "Order not found. Check the link you received.",
+    "status": {
+      "awaiting_payment": "Awaiting payment",
+      "paid": "Paid",
+      "submitted": "Paid",
+      "processing": "Being prepared",
+      "shipped": "Shipped",
+      "cancelled": "This order was cancelled.",
+      "needs_attention": "We're checking your order and will email you."
+    }
   }
 }

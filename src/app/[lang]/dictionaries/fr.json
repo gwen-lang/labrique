@@ -35,23 +35,23 @@
     "sizes": [
       {
         "id": "S",
-        "parts": "≈ 100 pièces",
-        "size": "≈ 8 cm"
+        "parts": "≈ 500 pièces",
+        "size": "≈ 13 cm"
       },
       {
         "id": "M",
-        "parts": "≈ 250 pièces",
-        "size": "≈ 12 cm"
+        "parts": "≈ 1 000 pièces",
+        "size": "≈ 18 cm"
       },
       {
         "id": "L",
-        "parts": "≈ 500 pièces",
-        "size": "≈ 16 cm"
+        "parts": "≈ 2 500 pièces",
+        "size": "≈ 26 cm"
       },
       {
         "id": "XL",
-        "parts": "≈ 1 000 pièces",
-        "size": "≈ 22 cm"
+        "parts": "≈ 5 000 pièces",
+        "size": "≈ 35 cm"
       }
     ],
     "submit": "Réserver mon modèle",
@@ -400,7 +400,7 @@
       {
         "h": "Garder le prix sous contrôle",
         "list": [
-          "Choisissez la taille avant de lancer la conception : ≈ 100, 250, 500 ou 1 000 pièces.",
+          "Choisissez la taille avant de lancer la conception : ≈ 500, 1 000, 2 500 ou 5 000 pièces.",
           "Demandez moins de couleurs : « en deux tons » suffit souvent.",
           "Regroupez plusieurs kits dans une seule commande pour partager les frais d'envoi."
         ]
@@ -435,6 +435,79 @@
       "limit_visitor": "Vous avez atteint la limite de modèles pour aujourd'hui. Revenez demain !",
       "limit_daily": "Le générateur a atteint sa limite du jour pendant la bêta. Revenez demain, ou rejoignez la liste pour être prévenu."
     },
-    "references": "références"
+    "references": "références",
+    "instructions": "Voir la notice de montage"
+  },
+  "instructions": {
+    "title": "Notice de montage",
+    "pieces": "pièces",
+    "steps": "étapes",
+    "step": "Étape",
+    "add": "Ajoutez",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "done": "Bravo, votre modèle est terminé !",
+    "hint": "Faites glisser le modèle pour le tourner. Flèches ← → du clavier pour changer d'étape.",
+    "notFound": "Ce modèle est introuvable ou n'est pas encore prêt.",
+    "open": "Voir la notice de montage"
+  },
+  "checkout": {
+    "title": "Commande",
+    "heading": "Où livrer votre kit ?",
+    "delivery": "Adresse de livraison",
+    "optional": "facultatif",
+    "fields": {
+      "name": "Nom complet",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "line1": "Adresse",
+      "line2": "Complément d'adresse",
+      "postalCode": "Code postal",
+      "city": "Ville",
+      "state": "État / province",
+      "country": "Pays"
+    },
+    "phoneHint": "Le transporteur peut vous appeler pour la livraison.",
+    "check": "Vérifier le stock et le prix",
+    "checking": "Vérification…",
+    "summary": "Votre kit",
+    "pieces": "pièces",
+    "indicativePrice": "Prix indicatif",
+    "finalPrice": "Prix final, livraison comprise",
+    "included": "TVA et livraison incluses",
+    "inStock": "Toutes les pièces sont en stock pour cette adresse.",
+    "pay": "Payer",
+    "paySoon": "Paiement bientôt disponible",
+    "orderLink": "Voir le suivi de cette commande",
+    "notFound": "Ce modèle est introuvable ou n'est pas encore prêt.",
+    "errors": {
+      "invalid": "Vérifiez les champs en rouge.",
+      "not_found": "Ce modèle est introuvable.",
+      "not_shippable": "Nous ne livrons pas encore ce kit à cette adresse.",
+      "parts_unavailable": "Certaines pièces viennent de passer en rupture. Recréez le modèle pour qu'il utilise des pièces disponibles.",
+      "failed": "La vérification a échoué. Réessayez dans un instant."
+    },
+    "recreate": "Recréer le modèle"
+  },
+  "order": {
+    "title": "Votre commande",
+    "number": "N°",
+    "pieces": "pièces",
+    "tracking": "Suivi du colis",
+    "follow": "Suivre le colis",
+    "deliverTo": "Livraison à",
+    "total": "Total payé",
+    "instructions": "Notice de montage",
+    "keepLink": "Gardez ce lien : c'est votre accès au suivi de la commande.",
+    "notFound": "Commande introuvable. Vérifiez le lien reçu.",
+    "status": {
+      "awaiting_payment": "En attente de paiement",
+      "paid": "Payée",
+      "submitted": "Payée",
+      "processing": "En préparation",
+      "shipped": "Expédiée",
+      "cancelled": "Cette commande a été annulée.",
+      "needs_attention": "Nous vérifions votre commande et revenons vers vous par e-mail."
+    }
   }
 }

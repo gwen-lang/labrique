@@ -5,7 +5,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { placeBricks, partsList, type PlacedBrick } from "./bricks";
 import { colours as allColours, shapeLabel, usableColours } from "./catalog";
 import { checkKit, loadAvailability, retailPriceEur } from "./buymebricks";
-import { generateModel, type SizeId } from "./generate";
+import { generateModel, type GenerationStats, type SizeId } from "./generate";
 
 export type GenerateInput = {
   prompt?: string;
@@ -23,6 +23,10 @@ export type GenerateResult = {
   priceEur: number;
   priceSource: "api" | "estimate";
   inStock: boolean;
+  /** Size asked for, kit cost from BuyMeBricks and AI cost/time, for pricing. */
+  size?: SizeId;
+  costEur?: number;
+  stats?: GenerationStats;
 };
 
 export type GenerateError = "refused" | "busy" | "failed";
@@ -57,6 +61,9 @@ export async function runPipeline(input: GenerateInput): Promise<GenerateResult>
     priceEur: retailPriceEur(quote.costEur),
     priceSource: quote.source,
     inStock: quote.unavailable.length === 0,
+    size: input.size,
+    costEur: quote.costEur,
+    stats: model.stats,
   };
 }
 

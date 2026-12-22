@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { SIZES, type SizeId } from "@/lib/generate";
-import { jobStore, JOB_ID, type Job } from "@/lib/jobs";
+import { getJob, jobStore, JOB_ID, type Job } from "@/lib/jobs";
 import type { GenerateInput } from "@/lib/pipeline";
 import { isTester, takeQuota } from "@/lib/quota";
 
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
   const jobId = new URL(request.url).searchParams.get("job") ?? "";
   if (!JOB_ID.test(jobId)) return NextResponse.json({ error: "bad_request" }, { status: 400 });
-  const job = (await jobStore().get(jobId, { type: "json" })) as Job | null;
+  const job = await getJob(jobId);
   if (!job) return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (job.status === "done") return NextResponse.json({ status: "done", result: job.result });
   if (job.status === "error") return NextResponse.json({ status: "error", error: job.error });

@@ -48,20 +48,6 @@ function normalisePriced(data: unknown): PricedItem[] {
     .filter((i) => i.itemId && Number.isFinite(i.unitPriceUsd));
 }
 
-function normaliseUnknown(data: unknown): string[] {
-  const d = data as Record<string, unknown>;
-  const list = (d.unknown ?? d.unknown_items ?? d.not_found ?? d.missing ?? []) as unknown[];
-  return list.map((i) =>
-    typeof i === "string" ? i : String((i as Record<string, unknown>).item_id ?? ""),
-  );
-}
-
-function normaliseTotal(data: unknown): number | null {
-  const d = data as Record<string, unknown>;
-  const t = asNumber(d.total ?? d.total_usd ?? d.subtotal);
-  return Number.isFinite(t) ? t : null;
-}
-
 type CheckLine = { item_id: string; required?: number; available?: number; status?: string };
 type CheckTotals = { currency?: string; parts?: number; shipping?: number; net?: number; vat?: number; total?: number; gross?: number };
 
@@ -76,31 +62,50 @@ export type KitQuote = {
 
 const USD_TO_EUR = 0.92;
 
-/**
- * Stock and real EUR cost for a kit: POST /orders/check. Charges and reserves
- * nothing. Stock is refreshed daily by BuyMeBricks and not held for us.
- */
-export async function checkKit(lines: PartLine[], country = "FR"): Promise<KitQuote> {
-  const estimateEur = lines.reduce((sum, l) => sum + l.quantity * l.part.unitPriceUsd, 0) * USD_TO_EUR * 1.2 + 8;
-  if (!TOKEN) return { costEur: estimateEur, unavailable: [], canOrder: false, source: "estimate" };
+export type CheckResult = {
+  /** EUR totals from BuyMeBricks, or null without a token / when not shippable. */
+  totals: { parts: number; shipping: number; vat: number; total: number } | null;
+  unavailable: string[];
+  canOrder: boolean;
+  shippable: boolean;
+};
 
+/**
+ * Stock and real EUR cost for some items: POST /orders/check. Charges and
+ * reserves nothing. Stock is refreshed daily by BuyMeBricks and not held for us.
+ */
+export async function checkItems(items: { itemId: string; quantity: number }[], country = "FR"): Promise<CheckResult> {
+  if (!TOKEN) return { totals: null, unavailable: [], canOrder: false, shippable: true };
   const data = (await bmb("/orders/check", {
     method: "POST",
     body: JSON.stringify({
       country,
       sets: 1,
-      items: lines.map((l) => ({ item_id: l.itemId, quantity: l.quantity })),
+      items: items.map((l) => ({ item_id: l.itemId, quantity: l.quantity })),
     }),
-  })) as { can_order?: boolean; lines?: CheckLine[]; totals?: CheckTotals | null };
-
-  const unavailable = (data.lines ?? []).filter((l) => l.status !== "available").map((l) => l.item_id);
+  })) as { can_order?: boolean; shippable?: boolean; lines?: CheckLine[]; totals?: CheckTotals | null };
   const t = data.totals;
-  const cost = t ? (t.total ?? t.gross ?? (t.net ?? 0) + (t.vat ?? 0)) : null;
+  const total = t ? (t.total ?? t.gross ?? (t.net ?? 0) + (t.vat ?? 0)) : NaN;
   return {
-    costEur: typeof cost === "number" && Number.isFinite(cost) ? cost : estimateEur,
-    unavailable,
+    totals:
+      t && Number.isFinite(total)
+        ? { parts: t.parts ?? 0, shipping: t.shipping ?? 0, vat: t.vat ?? 0, total }
+        : null,
+    unavailable: (data.lines ?? []).filter((l) => l.status !== "available").map((l) => l.item_id),
     canOrder: Boolean(data.can_order),
-    source: t ? "api" : "estimate",
+    shippable: data.shippable !== false,
+  };
+}
+
+/** checkItems for a freshly built parts list, with an estimate when offline. */
+export async function checkKit(lines: PartLine[], country = "FR"): Promise<KitQuote> {
+  const estimateEur = lines.reduce((sum, l) => sum + l.quantity * l.part.unitPriceUsd, 0) * USD_TO_EUR * 1.2 + 8;
+  const check = await checkItems(lines, country);
+  return {
+    costEur: check.totals?.total ?? estimateEur,
+    unavailable: check.unavailable,
+    canOrder: check.canOrder,
+    source: check.totals ? "api" : "estimate",
   };
 }
 
@@ -192,4 +197,56 @@ export async function lookupDesigns(designs: string[]) {
     prod.colours += 1;
   }
   return { designs: out, notFound: data.not_found ?? [] };
+}
+
+export type SupplierShipping = {
+  name: string;
+  phone: string;
+  email: string;
+  line1: string;
+  line2?: string;
+  postalCode: string;
+  city: string;
+  state?: string;
+  country: string;
+};
+
+/**
+ * Real order: POST /orders. Charges the prepaid balance at once and cannot be
+ * undone (cancel only by email while "received"). Off unless the Netlify env
+ * var BUYMEBRICKS_ORDERS_ENABLED is "true", which Gwen sets herself.
+ * `reference` makes retries safe: the same reference returns the first order.
+ * `maxTotalEur` caps what BuyMeBricks may charge (409 price_above_maximum).
+ *
+ * Field names follow the partner docs as summarised in our notes; check them
+ * against https://buymebricks.com/api-docs before turning orders on.
+ */
+export async function placeSupplierOrder(args: {
+  reference: string;
+  items: { itemId: string; quantity: number }[];
+  shipping: SupplierShipping;
+  maxTotalEur: number;
+}) {
+  if (process.env.BUYMEBRICKS_ORDERS_ENABLED !== "true") throw new Error("orders_disabled");
+  const s = args.shipping;
+  return (await bmb("/orders", {
+    method: "POST",
+    body: JSON.stringify({
+      reference: args.reference,
+      max_total: Number(args.maxTotalEur.toFixed(2)),
+      sets: 1,
+      items: args.items.map((l) => ({ item_id: l.itemId, quantity: l.quantity })),
+      shipping: {
+        name: s.name,
+        phone: s.phone,
+        email: s.email,
+        address_line1: s.line1,
+        address_line2: s.line2 || undefined,
+        postal_code: s.postalCode,
+        city: s.city,
+        state: s.state || undefined,
+        country: s.country,
+      },
+    }),
+  })) as { reference?: string; status?: string; duplicate?: boolean; totals?: CheckTotals };
 }
