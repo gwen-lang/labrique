@@ -10,7 +10,9 @@
     "faq": "Questions",
     "example": "Voir un modèle",
     "cta": "Rejoindre la liste",
-    "menu": "Menu"
+    "menu": "Menu",
+    "account": "Mon compte",
+    "login": "Se connecter"
   },
   "hero": {
     "badge": "Bientôt · liste d'attente ouverte",
@@ -416,7 +418,7 @@
     "photo": "Ajouter une photo",
     "removePhoto": "Retirer la photo",
     "generate": "Construire mon modèle",
-    "generating": "Construction en cours… (jusqu'à une minute)",
+    "generating": "Construction en cours… (plusieurs minutes)",
     "rotate": "Glissez pour tourner",
     "pieces": "pièces",
     "price": "Prix du kit",
@@ -436,7 +438,10 @@
       "limit_daily": "Le générateur a atteint sa limite du jour pendant la bêta. Revenez demain, ou rejoignez la liste pour être prévenu."
     },
     "references": "références",
-    "instructions": "Voir la notice de montage"
+    "instructions": "Voir la notice de montage",
+    "saved": "Enregistré dans votre compte",
+    "saveCta": "Créez un compte pour garder ce modèle",
+    "leave": "Vous pouvez quitter cette page : le modèle vous attendra dans votre compte."
   },
   "instructions": {
     "title": "Notice de montage",
@@ -509,5 +514,83 @@
       "cancelled": "Cette commande a été annulée.",
       "needs_attention": "Nous vérifions votre commande et revenons vers vous par e-mail."
     }
+  },
+  "login": {
+    "title": "Votre compte",
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "intro": "Retrouvez vos modèles, leurs notices et vos commandes, sur tous vos appareils.",
+    "name": "Prénom ou nom",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "passwordHint": "8 caractères minimum.",
+    "submitIn": "Se connecter",
+    "submitUp": "Créer mon compte",
+    "busy": "Un instant…",
+    "google": "Continuer avec Google",
+    "or": "ou",
+    "forgot": "Mot de passe oublié ?",
+    "forgotTitle": "Réinitialiser le mot de passe",
+    "forgotIntro": "Indiquez votre e-mail : nous vous envoyons un lien pour choisir un nouveau mot de passe.",
+    "sendLink": "Envoyer le lien",
+    "back": "Retour à la connexion",
+    "resetTitle": "Choisissez un nouveau mot de passe",
+    "save": "Enregistrer",
+    "checkEmail": "Vérifiez votre boîte mail : cliquez sur le lien de confirmation pour activer votre compte. L'e-mail vient de Netlify, notre hébergeur.",
+    "recoverySent": "Si un compte existe pour cette adresse, un lien vient de partir. Pensez à regarder dans les indésirables.",
+    "privacy": "Nous gardons votre e-mail, vos modèles et vos commandes pour faire fonctionner votre compte. Vous pouvez le supprimer à tout moment.",
+    "errors": {
+      "credentials": "E-mail ou mot de passe incorrect, ou compte pas encore confirmé.",
+      "exists": "Un compte existe déjà avec cet e-mail. Connectez-vous.",
+      "short": "Le mot de passe doit contenir au moins 8 caractères.",
+      "rate": "Trop de demandes. Attendez quelques minutes, puis réessayez.",
+      "link": "Ce lien n'est plus valable. Demandez-en un nouveau.",
+      "closed": "La création de compte n'est pas ouverte pour le moment.",
+      "unavailable": "Les comptes ne sont pas encore disponibles. Réessayez plus tard.",
+      "failed": "Quelque chose n'a pas marché. Réessayez."
+    },
+    "preview": {
+      "hint": "Aperçu du site : le lien de l'e-mail ouvre le site en ligne. Ne cliquez pas dessus, copiez-le et collez-le ici.",
+      "label": "Lien reçu par e-mail",
+      "submit": "Valider le lien"
+    }
+  },
+  "account": {
+    "title": "Mon compte",
+    "hello": "Bonjour",
+    "creations": "Mes modèles",
+    "orders": "Mes commandes",
+    "settings": "Réglages",
+    "new": "Nouveau modèle",
+    "empty": "Aucun modèle pour l'instant. Votre première idée n'attend que vous.",
+    "emptyOrders": "Aucune commande pour l'instant.",
+    "pieces": "pièces",
+    "open": "Voir en 3D",
+    "instructions": "Notice",
+    "buy": "Acheter",
+    "rename": "Renommer",
+    "delete": "Supprimer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "deleteAsk": "Supprimer ce modèle ? C'est définitif.",
+    "deleteYes": "Oui, supprimer",
+    "running": "Construction en cours…",
+    "runningHint": "Cela prend plusieurs minutes. Vous pouvez fermer cette page.",
+    "error": "La construction a échoué",
+    "photo": "D'après une photo",
+    "follow": "Voir la commande",
+    "name": "Nom",
+    "email": "E-mail",
+    "saveName": "Enregistrer le nom",
+    "changePassword": "Changer le mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "saved": "Enregistré.",
+    "signOut": "Se déconnecter",
+    "close": "Supprimer mon compte",
+    "closeIntro": "Vos modèles et vos informations de compte sont effacés définitivement. Les commandes passées sont conservées pour notre comptabilité.",
+    "closeAsk": "Supprimer définitivement votre compte et vos modèles ?",
+    "closeYes": "Oui, supprimer mon compte",
+    "failed": "Quelque chose n'a pas marché. Réessayez."
   }
 }

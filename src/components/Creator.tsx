@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Bricks3D from "./Bricks3D";
 import type { PlacedBrick } from "@/lib/bricks";
+import { ensureSession, rememberCreation } from "./session";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
 type Result = {
@@ -27,18 +28,23 @@ export default function Creator({
   sizes,
   sizeLabel,
   lang,
+  saved,
 }: {
   t: Dictionary["create"];
   sizes: Size[];
   sizeLabel: string;
   lang: string;
+  /** A finished model to open, from /create?job=<id>. */
+  saved?: { jobId: string; result: Result };
 }) {
   const [prompt, setPrompt] = useState("");
   const [image, setImage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ErrorKey | null>(null);
-  const [result, setResult] = useState<Result | null>(null);
-  const [jobId, setJobId] = useState<string | null>(null);
+  const [result, setResult] = useState<Result | null>(saved?.result ?? null);
+  const [jobId, setJobId] = useState<string | null>(saved?.jobId ?? null);
+  // Known once a generation starts; decides between "saved" and "create an account".
+  const [member, setMember] = useState<boolean | null>(null);
   const [size, setSize] = useState(sizes[1]?.id ?? "M");
 
   function onFile(file: File | undefined) {
@@ -55,6 +61,8 @@ export default function Creator({
     setBusy(true);
     setError(null);
     try {
+      const signedIn = await ensureSession().catch(() => false);
+      setMember(signedIn);
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: {
@@ -69,6 +77,7 @@ export default function Creator({
         setError((data.error as ErrorKey) in t.errors ? data.error : "failed");
         return;
       }
+      if (!signedIn) rememberCreation(data.jobId);
       // Generation runs in the background (big kits take several minutes);
       // the background function stops at 15 minutes.
       const deadline = Date.now() + 16 * 60 * 1000;
@@ -153,8 +162,9 @@ export default function Creator({
 
       <div className="min-h-80 rounded-[22px] bg-paper-raised p-6 ring-1 ring-line" aria-live="polite">
         {busy && !result && (
-          <div className="flex h-full min-h-72 items-center justify-center">
+          <div className="flex h-full min-h-72 flex-col items-center justify-center gap-6">
             <span className="h-10 w-10 animate-spin rounded-lg border-4 border-outremer/20 border-t-outremer" />
+            {member && <p className="max-w-xs text-center text-sm text-muted">{t.leave}</p>}
           </div>
         )}
         {result && (
@@ -163,6 +173,15 @@ export default function Creator({
               <h2 className="font-display text-3xl leading-tight">{result.title}</h2>
               <span className="shrink-0 pt-2 font-mono text-xs text-muted">↻ {t.rotate}</span>
             </div>
+            {member !== null && !busy && (
+              <p className="mt-2 text-sm">
+                {member ? (
+                  <a href={`/${lang}/account`} className="font-medium text-outremer hover:underline">✓ {t.saved}</a>
+                ) : (
+                  <a href={`/${lang}/login?new=1&next=${encodeURIComponent(`/${lang}/account`)}`} className="font-medium text-outremer hover:underline">{t.saveCta} →</a>
+                )}
+              </p>
+            )}
             <Bricks3D bricks={result.bricks} colours={result.colours} label={result.title} className="my-4 h-[380px] w-full cursor-grab active:cursor-grabbing md:h-[460px]" />
             <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-5">
               <div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { ensureSession, rememberOrder } from "./session";
 import { COUNTRIES, NEEDS_STATE } from "@/lib/orders-shared";
 
 type Summary = { title: string; partCount: number; priceEur: number };
@@ -40,6 +41,7 @@ export default function Checkout({
     setError(null);
     setBadFields([]);
     try {
+      const signedIn = await ensureSession().catch(() => false);
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -52,6 +54,7 @@ export default function Checkout({
         setError((t.errors as Record<string, string>)[data.error] ?? t.errors.failed);
         return;
       }
+      if (!signedIn) rememberOrder(data.orderId, data.token);
       setQuote(data);
     } catch {
       setError(t.errors.failed);

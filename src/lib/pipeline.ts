@@ -29,6 +29,13 @@ export type GenerateResult = {
   stats?: GenerationStats;
 };
 
+/** The result without our own costs, for pages and responses a customer can read. */
+export function publicResult(result: GenerateResult): Omit<GenerateResult, "costEur" | "stats"> {
+  const { costEur: _cost, stats: _stats, ...rest } = result;
+  void _cost; void _stats;
+  return rest;
+}
+
 export type GenerateError = "refused" | "busy" | "failed";
 
 export async function runPipeline(input: GenerateInput): Promise<GenerateResult> {

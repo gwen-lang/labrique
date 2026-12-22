@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
+import { currentUser } from "@/lib/auth";
+import { saveCreation } from "@/lib/creations";
 import { SIZES, type SizeId } from "@/lib/generate";
 import { getJob, jobStore, JOB_ID, type Job } from "@/lib/jobs";
-import type { GenerateInput } from "@/lib/pipeline";
+import { publicResult, type GenerateInput } from "@/lib/pipeline";
 import { isTester, takeQuota } from "@/lib/quota";
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
@@ -33,8 +35,11 @@ export async function POST(request: Request) {
   if (!prompt && !image) return NextResponse.json({ error: "empty" }, { status: 400 });
 
   // Checked last so a malformed request does not use up the visitor's quota.
+  // Signed-in customers have their own allowance, whatever network they are on.
+  const user = await currentUser();
+  const tester = isTester(request.headers.get("x-test-key"));
   const over = await Promise.race([
-    takeQuota(ip, isTester(request.headers.get("x-test-key"))),
+    takeQuota(user ? `user:${user.id}` : ip, tester),
     new Promise<"daily">((resolve) => setTimeout(() => resolve("daily"), 8000)),
   ]);
   if (over) return NextResponse.json({ error: over === "visitor" ? "limit_visitor" : "limit_daily" }, { status: 429 });
@@ -42,6 +47,21 @@ export async function POST(request: Request) {
   const jobId = crypto.randomUUID();
   const job: Job = { status: "pending", createdAt: Date.now(), input: { prompt, image, lang, size } };
   await jobStore().setJSON(jobId, job);
+  try {
+    await saveCreation({
+      id: jobId,
+      createdAt: job.createdAt,
+      lang,
+      status: "running",
+      userId: user?.id,
+      tester: tester || undefined,
+      size,
+      prompt,
+      hasPhoto: Boolean(image),
+    });
+  } catch (e) {
+    console.error("could not save the creation record", e);
+  }
 
   const res = await fetch(new URL("/.netlify/functions/generate-background", request.url), {
     method: "POST",
@@ -60,7 +80,7 @@ export async function GET(request: Request) {
   if (!JOB_ID.test(jobId)) return NextResponse.json({ error: "bad_request" }, { status: 400 });
   const job = await getJob(jobId);
   if (!job) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  if (job.status === "done") return NextResponse.json({ status: "done", result: job.result });
+  if (job.status === "done") return NextResponse.json({ status: "done", result: publicResult(job.result) });
   if (job.status === "error") return NextResponse.json({ status: "error", error: job.error });
   const stale = Date.now() - job.createdAt > 10 * 60 * 1000;
   return NextResponse.json(stale ? { status: "error", error: "failed" } : { status: job.status });

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/app/[lang]/dictionaries";
+import AccountLink from "./AccountLink";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 
@@ -23,6 +24,7 @@ export function SiteHeader({ t, lang, home = true, path = "" }: { t: Dictionary;
           <Link href={`/${other}${path}`} hrefLang={other} lang={other} className="label rounded-full px-2.5 py-1.5 text-muted ring-1 ring-line hover:text-ink hover:ring-ink/30">
             {other}
           </Link>
+          <AccountLink lang={lang} labels={t.nav} className="hidden text-[15px] font-medium hover:text-outremer sm:inline-block" />
           <a href={h("#waitlist")} className="hidden rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-outremer sm:inline-block">
             {t.nav.cta}
           </a>
@@ -33,6 +35,7 @@ export function SiteHeader({ t, lang, home = true, path = "" }: { t: Dictionary;
               <a href={h("#pricing")} className="rounded-[10px] px-3 py-2.5 hover:bg-paper-sunk">{t.nav.pricing}</a>
               <Link href={`/${lang}/exemple`} className="rounded-[10px] px-3 py-2.5 hover:bg-paper-sunk">{t.nav.example}</Link>
               <a href={h("#faq")} className="rounded-[10px] px-3 py-2.5 hover:bg-paper-sunk">{t.nav.faq}</a>
+              <AccountLink lang={lang} labels={t.nav} className="rounded-[10px] px-3 py-2.5 font-medium hover:bg-paper-sunk" />
               <a href={h("#waitlist")} className="mt-1 rounded-full bg-outremer px-4 py-2.5 text-center font-semibold text-white">{t.nav.cta}</a>
             </div>
           </MobileMenu>
