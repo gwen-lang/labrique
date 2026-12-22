@@ -37,6 +37,10 @@ export async function takeQuota(ip: string, tester = false): Promise<null | "vis
   const key = tester ? `${day0}-test` : day0;
   const visitor = createHash("sha256").update(`${day0}:${ip}`).digest("hex").slice(0, 16);
 
+  // Reading a key that does not exist yet hangs on Netlify (seen 2026-12-22),
+  // so create today's counter first; this is a no-op when it already exists.
+  await store().setJSON(key, { total: 0, visitors: {} } satisfies Day, { onlyIfNew: true });
+
   for (let attempt = 0; attempt < 5; attempt++) {
     const current = await store().getWithMetadata(key, { type: "json" });
     const day: Day = (current?.data as Day | undefined) ?? { total: 0, visitors: {} };
