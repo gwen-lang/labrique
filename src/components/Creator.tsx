@@ -15,6 +15,8 @@ type Result = {
   priceSource: "api" | "estimate";
 };
 
+const testKey = () => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("test"));
+
 type ErrorKey = keyof Dictionary["create"]["errors"];
 
 type Size = Dictionary["composer"]["sizes"][number];
@@ -54,7 +56,11 @@ export default function Creator({
     try {
       const res = await fetch("/api/generate", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          // Owner's private test link: /create?test=<key> has its own daily allowance.
+          ...(testKey() ? { "x-test-key": testKey()! } : {}),
+        },
         body: JSON.stringify({ prompt, image, lang, size }),
       });
       const data = await res.json();

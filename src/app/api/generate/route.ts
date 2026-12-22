@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { SIZES, type SizeId } from "@/lib/generate";
 import { jobStore, JOB_ID, type Job } from "@/lib/jobs";
 import type { GenerateInput } from "@/lib/pipeline";
-import { takeQuota } from "@/lib/quota";
+import { isTester, takeQuota } from "@/lib/quota";
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 type ImageType = (typeof IMAGE_TYPES)[number];
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
 
   // Checked last so a malformed request does not use up the visitor's quota.
   const over = await Promise.race([
-    takeQuota(ip),
+    takeQuota(ip, isTester(request.headers.get("x-test-key"))),
     new Promise<"daily">((resolve) => setTimeout(() => resolve("daily"), 8000)),
   ]);
   if (over) return NextResponse.json({ error: over === "visitor" ? "limit_visitor" : "limit_daily" }, { status: 429 });

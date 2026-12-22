@@ -178,3 +178,18 @@ const MARGIN = 1.5;
 export function retailPriceEur(costEur: number) {
   return Math.ceil(BASE_FEE_EUR + costEur * MARGIN) - 0.01;
 }
+
+/** Which BuyMeBricks products and colours exist for some LEGO-compatible design numbers. */
+export async function lookupDesigns(designs: string[]) {
+  const data = (await bmb(`/prices?design_id=${designs.join(",")}`)) as {
+    prices?: { item_id: string; product_id: string | number; design_id: string | number; name: string; color?: { gobricks?: string } }[];
+    not_found?: unknown[];
+  };
+  const out: Record<string, { products: Record<string, { name: string; colours: number }> }> = {};
+  for (const p of data.prices ?? []) {
+    const d = (out[String(p.design_id)] ??= { products: {} });
+    const prod = (d.products[String(p.product_id)] ??= { name: p.name, colours: 0 });
+    prod.colours += 1;
+  }
+  return { designs: out, notFound: data.not_found ?? [] };
+}
