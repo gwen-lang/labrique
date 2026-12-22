@@ -435,6 +435,20 @@
       "limit_visitor": "You've reached today's model limit. Come back tomorrow!",
       "limit_daily": "The generator has hit its daily limit during the beta. Come back tomorrow, or join the list to hear first."
     },
-    "references": "references"
+    "references": "references",
+    "instructions": "See the building instructions"
+  },
+  "instructions": {
+    "title": "Building instructions",
+    "pieces": "parts",
+    "steps": "steps",
+    "step": "Step",
+    "add": "Add",
+    "previous": "Previous",
+    "next": "Next",
+    "done": "Well done, your model is finished!",
+    "hint": "Drag the model to turn it. Use the ← → keys to change steps.",
+    "notFound": "This model can't be found or isn't ready yet.",
+    "open": "See the building instructions"
   }
 }

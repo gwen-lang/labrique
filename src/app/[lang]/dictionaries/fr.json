@@ -435,6 +435,20 @@
       "limit_visitor": "Vous avez atteint la limite de modèles pour aujourd'hui. Revenez demain !",
       "limit_daily": "Le générateur a atteint sa limite du jour pendant la bêta. Revenez demain, ou rejoignez la liste pour être prévenu."
     },
-    "references": "références"
+    "references": "références",
+    "instructions": "Voir la notice de montage"
+  },
+  "instructions": {
+    "title": "Notice de montage",
+    "pieces": "pièces",
+    "steps": "étapes",
+    "step": "Étape",
+    "add": "Ajoutez",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "done": "Bravo, votre modèle est terminé !",
+    "hint": "Faites glisser le modèle pour le tourner. Flèches ← → du clavier pour changer d'étape.",
+    "notFound": "Ce modèle est introuvable ou n'est pas encore prêt.",
+    "open": "Voir la notice de montage"
   }
 }

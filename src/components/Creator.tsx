@@ -37,6 +37,7 @@ export default function Creator({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ErrorKey | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  const [jobId, setJobId] = useState<string | null>(null);
   const [size, setSize] = useState(sizes[1]?.id ?? "M");
 
   function onFile(file: File | undefined) {
@@ -75,6 +76,7 @@ export default function Creator({
         const job = await poll.json();
         if (job.status === "done") {
           setResult(job.result);
+          setJobId(data.jobId);
           return;
         }
         if (job.status === "error" || !poll.ok) {
@@ -170,6 +172,14 @@ export default function Creator({
                 {t.buy}
               </button>
             </div>
+            {jobId && (
+              <a
+                href={`/${lang}/create/instructions?job=${jobId}`}
+                className="mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-outremer ring-1 ring-outremer/40 hover:ring-outremer"
+              >
+                📘 {t.instructions}
+              </a>
+            )}
             <details className="mt-5" open>
               <summary className="cursor-pointer text-sm font-medium">
                 {t.partsTitle} · {result.parts.length} {t.references}

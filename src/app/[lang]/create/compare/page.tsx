@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Bricks3D from "@/components/Bricks3D";
-import { jobStore, JOB_ID, type Job } from "@/lib/jobs";
+import { getJob, JOB_ID } from "@/lib/jobs";
 import { getDictionary, hasLocale } from "../../dictionaries";
 
 // Side-by-side view of finished generations: /fr/create/compare?jobs=id,id,...
@@ -26,7 +26,7 @@ export default async function ComparePage({ params, searchParams }: PageProps<"/
 async function Jobs({ searchParams, pieces }: { searchParams: Promise<Record<string, string | string[] | undefined>>; pieces: string }) {
   const raw = (await searchParams).jobs;
   const ids = (typeof raw === "string" ? raw.split(",") : []).filter((id) => JOB_ID.test(id)).slice(0, 6);
-  const jobs = await Promise.all(ids.map(async (id) => (await jobStore().get(id, { type: "json" })) as Job | null));
+  const jobs = await Promise.all(ids.map(async (id) => await getJob(id)));
   const labels = (typeof (await searchParams).labels === "string" ? ((await searchParams).labels as string).split(",") : []);
   return (
     <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
