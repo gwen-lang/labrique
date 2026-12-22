@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Instructions from "@/components/Instructions";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getJob, JOB_ID } from "@/lib/jobs";
+import { publicResult } from "@/lib/pipeline";
 import { getDictionary, hasLocale } from "../../dictionaries";
 
 // Step-by-step building instructions for a finished model: /fr/create/instructions?job=<id>
@@ -43,5 +44,5 @@ async function Loaded({
   if (typeof job !== "string" || !JOB_ID.test(job)) return <p>{t.notFound}</p>;
   const data = await getJob(job);
   if (data?.status !== "done") return <p>{t.notFound}</p>;
-  return <Instructions t={t} result={data.result} />;
+  return <Instructions t={t} result={publicResult(data.result)} />;
 }

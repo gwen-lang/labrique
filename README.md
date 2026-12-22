@@ -12,7 +12,6 @@ npm install
 npm run dev
 ```
 
-Next phase: AI generator, 3D viewer, credits (Stripe), accounts (Supabase), kit fulfilment through the BuyMeBricks partner API.
 
 ## Generator prototype (`/fr/create`, `/en/create`)
 
@@ -26,3 +25,15 @@ Environment variables (set in Netlify, never committed):
 - `BUYMEBRICKS_API_TOKEN`: partner token; without it prices are estimates and every catalogue part counts as available.
 
 `src/lib/catalog.ts` holds SAMPLE part ids; replace them with real BuyMeBricks ids from the partner portal.
+
+## Accounts (`/fr/login`, `/fr/account`)
+
+- Sign-in is Netlify Identity (`@netlify/identity`). It must be enabled in Netlify under Identity, with email confirmation left on. Links in its emails open the live site's home page; `AccountLink` sends them on to the sign-in page.
+- `src/lib/auth.ts` answers "who is signed in" and "is this the admin" on the server. It reads the account from Identity on each request, so a role change or a deleted account counts at once.
+- Creations: `src/lib/creations.ts` keeps one small record per model in Netlify Blobs (`creations`, by month), next to the large job in `generate-jobs`. `user-index` lists each customer's creations and orders. Pictures are drawn on the server (`src/lib/thumb.ts`) and kept in `thumbs`.
+- Models and orders made before signing in are remembered in the browser and moved to the account at sign-in.
+- Previews and the live site share the same Blobs and Identity accounts.
+
+## Admin dashboard (`/fr/admin`)
+
+Orders, creations, customers, Claude tokens and cost. Only for Identity users with the role `admin`, which is set in Netlify: Identity > Users > the user > Roles. Every admin page and API route checks it before reading data.

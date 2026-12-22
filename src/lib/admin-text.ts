@@ -1,0 +1,61 @@
+// Words of the admin dashboard. Kept apart from the site's dictionaries, which
+// are sent to customers' pages.
+
+const fr = {
+  title: "Tableau de bord",
+  nav: { overview: "Vue d'ensemble", orders: "Commandes", creations: "Créations", users: "Clients", costs: "Tokens et coûts IA" },
+  denied: "Cette page est réservée à l'administration.",
+  deniedHint: "Vous êtes connecté avec {email}. Pour ouvrir l'accès : Netlify > Identity > Users > ce compte > Edit settings > Roles, ajoutez « admin ».",
+  period: "Période", days: { 7: "7 jours", 30: "30 jours", 90: "90 jours", 365: "12 mois" } as Record<number, string>,
+  revenue: "Ventes", paidOrders: "commandes payées", margin: "Marge sur les kits", marginHint: "Prix de vente moins coût BuyMeBricks, avant frais Stripe, taxes et IA",
+  creations: "Créations", failed: "échouées", newUsers: "Nouveaux clients", totalUsers: "au total", tokens: "Tokens", aiCost: "Coût IA", perCreation: "par création",
+  waiting: "À traiter", waitingNone: "Rien à traiter.", waitingHint: "Commandes payées pas encore transmises, ou avec un problème.",
+  recentOrders: "Dernières commandes", recentCreations: "Dernières créations", all: "Tout voir", none: "Rien sur cette période.",
+  asTable: "Voir en tableau", date: "Date",
+  search: "Rechercher", searchOrders: "Nom, e-mail, modèle ou numéro", searchCreations: "Titre, demande ou e-mail", searchUsers: "Nom ou e-mail", allStatuses: "Tous les statuts", filter: "Filtrer",
+  exportCsv: "Exporter en CSV", order: "Commande", model: "Modèle", customer: "Client", status: "Statut", price: "Prix", cost: "Coût fournisseur", size: "Taille", parts: "pièces", test: "test",
+  guest: "Sans compte", testLink: "Lien de test", prompt: "Demande", photo: "photo jointe", duration: "Durée", deleted: "retirée par le client",
+  statuses: { awaiting_payment: "En attente de paiement", paid: "Payée", submitted: "Transmise au fournisseur", processing: "En préparation", shipped: "Expédiée", cancelled: "Annulée", needs_attention: "À vérifier" },
+  creationStatuses: { running: "En cours", done: "Terminée", error: "Échouée" },
+  errors: { refused: "refusée par l'IA", busy: "IA saturée", failed: "erreur" },
+  delivery: "Livraison", history: "Historique", notes: "Notes privées", addNote: "Ajouter une note", save: "Enregistrer", saving: "Enregistrement…", saved: "Enregistré.", saveFailed: "L'enregistrement a échoué. Réessayez.",
+  changeStatus: "Changer le statut", changeStatusHint: "Le client voit le nouveau statut. Cela ne rembourse pas et ne prévient pas BuyMeBricks.",
+  customerPage: "Page vue par le client", instructions: "Notice", view3d: "Voir en 3D", tracking: "Suivi", back: "Retour", items: "Références", itemList: "Liste des pièces", quantity: "Quantité",
+  signedUp: "Inscription", orders: "Commandes", spent: "Dépensé", unconfirmed: "e-mail non confirmé", usersFailed: "La liste des comptes n'a pas pu être lue dans Netlify Identity.",
+  input: "Tokens d'entrée", output: "Tokens de sortie", bySize: "Par taille", byCustomer: "Par client", average: "Moyenne", failedCost: "Dépensé sur des échecs", noData: "coût inconnu", today: "Limites du jour", siteToday: "Site public", testToday: "Lien de test", perVisitor: "par visiteur et par jour",
+  costNote: "Coût calculé au tarif Claude Opus 5.5 : 4 $ par million de tokens d'entrée, 20 $ par million de tokens de sortie. Votre facture Anthropic fait foi.",
+  backfill: "Importer les anciennes créations", backfillHint: "Ajoute les modèles créés avant ce tableau de bord. Leur demande d'origine n'a pas été conservée.", backfilling: "Import… encore {left}", backfilled: "{added} créations ajoutées.",
+  byHand: "changé à la main", partCount: "Pièces",
+  notFound: "Introuvable.",
+};
+
+const en: typeof fr = {
+  title: "Dashboard",
+  nav: { overview: "Overview", orders: "Orders", creations: "Creations", users: "Customers", costs: "Tokens and AI cost" },
+  denied: "This page is for the site's admin.",
+  deniedHint: "You're signed in as {email}. To open access: Netlify > Identity > Users > this account > Edit settings > Roles, add \"admin\".",
+  period: "Period", days: { 7: "7 days", 30: "30 days", 90: "90 days", 365: "12 months" },
+  revenue: "Sales", paidOrders: "paid orders", margin: "Margin on kits", marginHint: "Sale price minus BuyMeBricks cost, before Stripe fees, taxes and AI",
+  creations: "Creations", failed: "failed", newUsers: "New customers", totalUsers: "in total", tokens: "Tokens", aiCost: "AI cost", perCreation: "per creation",
+  waiting: "To handle", waitingNone: "Nothing to handle.", waitingHint: "Paid orders not sent to the supplier yet, or with a problem.",
+  recentOrders: "Latest orders", recentCreations: "Latest creations", all: "See all", none: "Nothing in this period.",
+  asTable: "View as a table", date: "Date",
+  search: "Search", searchOrders: "Name, email, model or number", searchCreations: "Title, request or email", searchUsers: "Name or email", allStatuses: "All statuses", filter: "Filter",
+  exportCsv: "Export as CSV", order: "Order", model: "Model", customer: "Customer", status: "Status", price: "Price", cost: "Supplier cost", size: "Size", parts: "parts", test: "test",
+  guest: "No account", testLink: "Test link", prompt: "Request", photo: "photo attached", duration: "Time", deleted: "removed by the customer",
+  statuses: { awaiting_payment: "Awaiting payment", paid: "Paid", submitted: "Sent to supplier", processing: "In preparation", shipped: "Shipped", cancelled: "Cancelled", needs_attention: "Needs checking" },
+  creationStatuses: { running: "Running", done: "Done", error: "Failed" },
+  errors: { refused: "refused by the AI", busy: "AI overloaded", failed: "error" },
+  delivery: "Delivery", history: "History", notes: "Private notes", addNote: "Add a note", save: "Save", saving: "Saving…", saved: "Saved.", saveFailed: "Couldn't save. Try again.",
+  changeStatus: "Change status", changeStatusHint: "The customer sees the new status. This doesn't refund them or tell BuyMeBricks.",
+  customerPage: "Page the customer sees", instructions: "Instructions", view3d: "View in 3D", tracking: "Tracking", back: "Back", items: "References", itemList: "Parts list", quantity: "Quantity",
+  signedUp: "Signed up", orders: "Orders", spent: "Spent", unconfirmed: "email not confirmed", usersFailed: "The account list couldn't be read from Netlify Identity.",
+  input: "Input tokens", output: "Output tokens", bySize: "By size", byCustomer: "By customer", average: "Average", failedCost: "Spent on failures", noData: "cost unknown", today: "Today's limits", siteToday: "Public site", testToday: "Test link", perVisitor: "per visitor per day",
+  costNote: "Cost worked out at Claude Opus 5.5 prices: $4 per million input tokens, $20 per million output tokens. Your Anthropic bill is the reference.",
+  backfill: "Import older creations", backfillHint: "Adds the models made before this dashboard. Their original request wasn't kept.", backfilling: "Importing… {left} left", backfilled: "{added} creations added.",
+  byHand: "changed by hand", partCount: "Parts",
+  notFound: "Not found.",
+};
+
+export type AdminText = typeof fr;
+export const adminText = (lang: string): AdminText => (lang === "en" ? en : fr);

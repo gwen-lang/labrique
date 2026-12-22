@@ -7,6 +7,8 @@ import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { z } from "zod";
 import { checkItems, placeSupplierOrder, retailPriceEur, type SupplierShipping } from "./buymebricks";
+import { indexOrder, updateCreation, userOrderIds } from "./creations";
+import { listKeys, mapLimit, readMany } from "./blob-json";
 import type { GenerateResult } from "./pipeline";
 import { COUNTRIES, NEEDS_STATE } from "./orders-shared";
 
@@ -26,14 +28,8 @@ export const shippingSchema = z
   })
   .refine((s) => !NEEDS_STATE.has(s.country) || Boolean(s.state), { path: ["state"] });
 
-export type OrderStatus =
-  | "awaiting_payment"
-  | "paid"
-  | "submitted"
-  | "processing"
-  | "shipped"
-  | "cancelled"
-  | "needs_attention";
+export const ORDER_STATUSES = ["awaiting_payment", "paid", "submitted", "processing", "shipped", "cancelled", "needs_attention"] as const;
+export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export type Tracking = { carrier?: string; number?: string; url?: string };
 
@@ -42,6 +38,8 @@ export type Order = {
   /** Secret in the customer's order link. */
   token: string;
   jobId: string;
+  /** The customer's account, when they were signed in or claimed it later. */
+  userId?: string;
   lang: "fr" | "en";
   createdAt: number;
   title: string;
@@ -58,10 +56,14 @@ export type Order = {
     source: "api" | "estimate";
   };
   status: OrderStatus;
+  /** Stripe Checkout: the session that may pay this order, and the amount it must charge. */
+  payment?: { sessionId: string; amountCents: number; paidAt?: number; paymentIntent?: string };
   tracking?: Tracking;
   /** Supplier webhook event ids already applied (dedupe). */
   events: string[];
   history: { at: number; status: OrderStatus; note?: string }[];
+  /** Private notes from the admin dashboard. */
+  adminNotes?: { at: number; text: string }[];
 };
 
 export const ORDER_ID = /^[0-9a-f-]{36}$/;
@@ -74,7 +76,7 @@ export async function getOrder(id: string): Promise<Order | null> {
   return Promise.race([store().get(id, { type: "json" }) as Promise<Order | null>, timeout]);
 }
 
-const saveOrder = (order: Order) => store().setJSON(order.id, order);
+export const saveOrder = (order: Order) => store().setJSON(order.id, order);
 
 export function tokenMatches(order: Order, token: string | null | undefined) {
   if (!token) return false;
@@ -83,11 +85,17 @@ export function tokenMatches(order: Order, token: string | null | undefined) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+/** Paid with a Stripe test card: not real money. */
+export const isTestOrder = (order: Order) => order.payment?.sessionId.startsWith("cs_test_") ?? false;
+
 /** What the customer may see of their order. */
 export function publicOrder(order: Order) {
-  const { token: _token, events: _events, items: _items, ...rest } = order;
-  void _token; void _events; void _items;
-  return rest;
+  const { id, jobId, lang, createdAt, title, partCount, shipping, quote, status, tracking, history } = order;
+  return {
+    id, jobId, lang, createdAt, title, partCount, shipping, status, tracking,
+    quote: { checkedAt: quote.checkedAt, priceEur: quote.priceEur, source: quote.source },
+    history: history.map((h) => ({ at: h.at, status: h.status })),
+  };
 }
 
 /** Quotes older than this are checked again before payment. */
@@ -116,6 +124,8 @@ async function priceFor(result: GenerateResult, country: string) {
 export async function createOrder(args: {
   jobId: string;
   lang: "fr" | "en";
+  jobCreatedAt: number;
+  userId?: string;
   result: GenerateResult;
   shipping: SupplierShipping;
 }): Promise<{ order: Order } | { error: QuoteError }> {
@@ -126,6 +136,7 @@ export async function createOrder(args: {
     id: randomUUID(),
     token: randomBytes(16).toString("hex"),
     jobId: args.jobId,
+    userId: args.userId,
     lang: args.lang,
     createdAt: now,
     title: args.result.title,
@@ -138,7 +149,53 @@ export async function createOrder(args: {
     history: [{ at: now, status: "awaiting_payment" }],
   };
   await saveOrder(order);
+  try {
+    // The model must stay while an order needs it, and show in the account.
+    await updateCreation(order.jobId, args.jobCreatedAt, (c) => ({ ...c, orderIds: [...(c.orderIds ?? []), order.id] }));
+    if (order.userId) await indexOrder(order.userId, order);
+  } catch (e) {
+    console.error("could not link the order", order.id, e);
+  }
   return { order };
+}
+
+export async function listOrders(): Promise<Order[]> {
+  const orders = await readMany<Order>(store(), await listKeys(store()));
+  return orders.sort((a, b) => b.createdAt - a.createdAt);
+}
+
+export async function userOrders(userId: string): Promise<Order[]> {
+  const orders = await mapLimit(await userOrderIds(userId), 25, getOrder);
+  return orders
+    .filter((o): o is Order => o !== null && o.userId === userId)
+    .sort((a, b) => b.createdAt - a.createdAt);
+}
+
+/** Attach an order made before signing in. The order link's secret proves it is theirs. */
+export async function claimOrder(id: string, token: string, userId: string) {
+  const order = await getOrder(id);
+  if (!order || !tokenMatches(order, token) || (order.userId && order.userId !== userId)) return false;
+  if (!order.userId) await saveOrder({ ...order, userId });
+  await indexOrder(userId, order);
+  return true;
+}
+
+/** Unlink orders from a deleted account. The orders stay, for the accounts. */
+export async function detachOrders(userId: string) {
+  for (const order of await userOrders(userId)) await saveOrder({ ...order, userId: undefined });
+}
+
+/** History note for a status set from the dashboard. */
+export const BY_HAND = "changed by hand";
+
+/** Change an order by hand from the dashboard. Touches our record only: no refund, no supplier call. */
+export async function adminUpdateOrder(id: string, change: { status?: OrderStatus; note?: string }) {
+  const order = await getOrder(id);
+  if (!order) return null;
+  if (change.status && change.status !== order.status) setStatus(order, change.status, BY_HAND);
+  if (change.note) order.adminNotes = [...(order.adminNotes ?? []), { at: Date.now(), text: change.note }];
+  await saveOrder(order);
+  return order;
 }
 
 function setStatus(order: Order, status: OrderStatus, note?: string) {

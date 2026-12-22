@@ -27,6 +27,17 @@ type Day = { total: number; visitors: Record<string, number> };
 // read only costs a retry.
 const store = () => getStore("generate-quota");
 
+/** Generations used today against the limits, for the dashboard. */
+export async function quotaToday() {
+  const day = new Date().toISOString().slice(0, 10);
+  const used = async (key: string) => {
+    await store().setJSON(key, { total: 0, visitors: {} } satisfies Day, { onlyIfNew: true });
+    return ((await store().get(key, { type: "json" })) as Day | null)?.total ?? 0;
+  };
+  const [site, test] = await Promise.all([used(day), used(`${day}-test`)]);
+  return { site, siteLimit: DAILY_LIMIT, perVisitor: PER_VISITOR_LIMIT, test, testLimit: TEST_DAILY_LIMIT };
+}
+
 /**
  * Reserve one generation for this visitor today. Returns null when allowed,
  * or which limit was hit.

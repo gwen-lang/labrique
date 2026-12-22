@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { currentUser } from "@/lib/auth";
 import { getJob, JOB_ID } from "@/lib/jobs";
 import { createOrder, shippingSchema } from "@/lib/orders";
 
@@ -23,7 +24,14 @@ export async function POST(request: Request) {
   const job = await getJob(jobId);
   if (job?.status !== "done") return NextResponse.json({ error: "not_found" }, { status: 404 });
   try {
-    const out = await createOrder({ jobId, lang, result: job.result, shipping });
+    const out = await createOrder({
+      jobId,
+      jobCreatedAt: job.createdAt,
+      userId: (await currentUser())?.id,
+      lang,
+      result: job.result,
+      shipping,
+    });
     if ("error" in out) return NextResponse.json({ error: out.error }, { status: 409 });
     const { order } = out;
     return NextResponse.json({
