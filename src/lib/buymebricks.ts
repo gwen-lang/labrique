@@ -1,4 +1,3 @@
-import "server-only";
 import { buildCatalog, shapes, type Availability, type Part } from "./catalog";
 import type { PartLine } from "./bricks";
 
@@ -63,30 +62,46 @@ function normaliseTotal(data: unknown): number | null {
   return Number.isFinite(t) ? t : null;
 }
 
-type PriceResult = {
-  totalUsd: number;
-  /** Item ids the API did not price, i.e. not available right now. */
+type CheckLine = { item_id: string; required?: number; available?: number; status?: string };
+type CheckTotals = { currency?: string; parts?: number; shipping?: number; net?: number; vat?: number; total?: number; gross?: number };
+
+export type KitQuote = {
+  /** What BuyMeBricks would charge us, in EUR (parts + shipping + VAT). */
+  costEur: number;
+  /** Item ids short on stock or unknown right now. */
   unavailable: string[];
+  canOrder: boolean;
   source: "api" | "estimate";
 };
 
-/** Ask BuyMeBricks to price a parts list. Falls back to catalogue estimates. */
-export async function priceParts(lines: PartLine[]): Promise<PriceResult> {
-  const estimate = lines.reduce((sum, l) => sum + l.quantity * l.part.unitPriceUsd, 0);
-  if (!TOKEN) return { totalUsd: estimate, unavailable: [], source: "estimate" };
+const USD_TO_EUR = 0.92;
 
-  const data = await bmb("/prices", {
+/**
+ * Stock and real EUR cost for a kit: POST /orders/check. Charges and reserves
+ * nothing. Stock is refreshed daily by BuyMeBricks and not held for us.
+ */
+export async function checkKit(lines: PartLine[], country = "FR"): Promise<KitQuote> {
+  const estimateEur = lines.reduce((sum, l) => sum + l.quantity * l.part.unitPriceUsd, 0) * USD_TO_EUR * 1.2 + 8;
+  if (!TOKEN) return { costEur: estimateEur, unavailable: [], canOrder: false, source: "estimate" };
+
+  const data = (await bmb("/orders/check", {
     method: "POST",
     body: JSON.stringify({
+      country,
       sets: 1,
       items: lines.map((l) => ({ item_id: l.itemId, quantity: l.quantity })),
     }),
-  });
-  const priced = new Map(normalisePriced(data).map((p) => [p.itemId, p.unitPriceUsd]));
-  const total =
-    normaliseTotal(data) ??
-    lines.reduce((sum, l) => sum + l.quantity * (priced.get(l.itemId) ?? l.part.unitPriceUsd), 0);
-  return { totalUsd: total, unavailable: normaliseUnknown(data), source: "api" };
+  })) as { can_order?: boolean; lines?: CheckLine[]; totals?: CheckTotals | null };
+
+  const unavailable = (data.lines ?? []).filter((l) => l.status !== "available").map((l) => l.item_id);
+  const t = data.totals;
+  const cost = t ? (t.total ?? t.gross ?? (t.net ?? 0) + (t.vat ?? 0)) : null;
+  return {
+    costEur: typeof cost === "number" && Number.isFinite(cost) ? cost : estimateEur,
+    unavailable,
+    canOrder: Boolean(data.can_order),
+    source: t ? "api" : "estimate",
+  };
 }
 
 // Availability changes slowly; refresh at most every 30 minutes per instance.
@@ -102,11 +117,10 @@ export async function loadAvailability(): Promise<{ catalog: Part[]; available: 
   if (!TOKEN) return { catalog, available: new Set(catalog.map((p) => p.itemId)) };
   if (cached && Date.now() - cached.at < TTL_MS) return cached;
 
-  const results = await Promise.all(
-    shapes.map((s) => bmb(`/prices?design_id=${encodeURIComponent(s.design)}`).catch(() => null)),
-  );
+  // One request covers every design (limit: 50 designs, 5000 entries).
+  const designs = shapes.map((s) => s.design).join(",");
   const live = new Map<string, number>();
-  for (const r of results) if (r) for (const p of normalisePriced(r)) live.set(p.itemId, p.unitPriceUsd);
+  for (const p of normalisePriced(await bmb(`/prices?design_id=${designs}`))) live.set(p.itemId, p.unitPriceUsd);
 
   if (live.size === 0) {
     // Nothing matched: likely a response-shape or part-id mismatch. Don't block
@@ -136,14 +150,31 @@ export async function connectionStatus() {
     available: catalog.filter((p) => p.shape.design === shape.design && available.has(p.itemId)).length,
     of: catalog.filter((p) => p.shape.design === shape.design).length,
   }));
-  return { live: true as const, availableParts: available.size, catalogParts: catalog.length, perDesign };
+  // Free stock/cost check for a tiny sample kit (charges and reserves nothing).
+  const sample = catalog.filter((p) => p.shape.design === "3005" && available.has(p.itemId)).slice(0, 2);
+  const check = (await bmb("/orders/check", {
+    method: "POST",
+    body: JSON.stringify({ country: "FR", sets: 1, items: sample.map((p) => ({ item_id: p.itemId, quantity: 10 })) }),
+  })) as { can_order?: boolean; shippable?: boolean; totals?: Record<string, unknown> | null; lines?: { status?: string }[] };
+  return {
+    live: true as const,
+    availableParts: available.size,
+    catalogParts: catalog.length,
+    perDesign,
+    sampleCheck: {
+      canOrder: check.can_order,
+      shippable: check.shippable,
+      lineStatuses: check.lines?.map((l) => l.status),
+      totalsKeys: check.totals ? Object.keys(check.totals) : null,
+    },
+  };
 }
 
-// Retail pricing for the customer, in EUR. Tune before launch.
-const USD_TO_EUR = 0.92;
+// Retail pricing for the customer, in EUR, from our BuyMeBricks cost
+// (parts + shipping + VAT). Tune before launch.
 const BASE_FEE_EUR = 5;
-const PARTS_MARKUP = 1.6;
+const MARGIN = 1.5;
 
-export function retailPriceEur(partsUsd: number) {
-  return Math.ceil((BASE_FEE_EUR + partsUsd * USD_TO_EUR * PARTS_MARKUP) * 100) / 100;
+export function retailPriceEur(costEur: number) {
+  return Math.ceil(BASE_FEE_EUR + costEur * MARGIN) - 0.01;
 }

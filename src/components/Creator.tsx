@@ -60,10 +60,25 @@ export default function Creator({
       const data = await res.json();
       if (!res.ok) {
         setError((data.error as ErrorKey) in t.errors ? data.error : "failed");
-      } else {
-        setResult(data);
-        setRotation(0);
+        return;
       }
+      // Generation runs in the background; poll for up to five minutes.
+      const deadline = Date.now() + 5 * 60 * 1000;
+      while (Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, 3000));
+        const poll = await fetch(`/api/generate?job=${data.jobId}`);
+        const job = await poll.json();
+        if (job.status === "done") {
+          setResult(job.result);
+          setRotation(0);
+          return;
+        }
+        if (job.status === "error" || !poll.ok) {
+          setError((job.error as ErrorKey) in t.errors ? job.error : "failed");
+          return;
+        }
+      }
+      setError("failed");
     } catch {
       setError("failed");
     } finally {

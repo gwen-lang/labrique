@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server";
-import Anthropic from "@anthropic-ai/sdk";
-import { placeBricks, partsList } from "@/lib/bricks";
-import { colours as allColours, usableColours } from "@/lib/catalog";
-import { loadAvailability, priceParts, retailPriceEur } from "@/lib/buymebricks";
-import { generateModel, SIZES, type SizeId } from "@/lib/generate";
-
-export const maxDuration = 300;
+import { SIZES, type SizeId } from "@/lib/generate";
+import { jobStore, JOB_ID, type Job } from "@/lib/jobs";
+import type { GenerateInput } from "@/lib/pipeline";
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 type ImageType = (typeof IMAGE_TYPES)[number];
@@ -23,9 +19,11 @@ function limited(ip: string) {
   return recent.length > LIMIT;
 }
 
+/** Start a generation job. The work runs in the generate-background function. */
 export async function POST(request: Request) {
   const ip = request.headers.get("x-nf-client-connection-ip") ?? request.headers.get("x-forwarded-for") ?? "unknown";
   if (limited(ip)) return NextResponse.json({ error: "busy" }, { status: 429 });
+
   let body: { prompt?: string; image?: string; lang?: string; size?: string };
   try {
     body = await request.json();
@@ -36,7 +34,7 @@ export async function POST(request: Request) {
   const lang = body.lang === "en" ? "en" : "fr";
   const size: SizeId = body.size && body.size in SIZES ? (body.size as SizeId) : "M";
 
-  let image: { mediaType: ImageType; data: string } | undefined;
+  let image: GenerateInput["image"];
   if (body.image) {
     const match = /^data:(image\/[a-z]+);base64,(.+)$/.exec(body.image);
     if (!match || !IMAGE_TYPES.includes(match[1] as ImageType))
@@ -45,37 +43,31 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "image_too_large" }, { status: 413 });
     image = { mediaType: match[1] as ImageType, data: match[2] };
   }
-  if (!prompt && !image)
-    return NextResponse.json({ error: "empty" }, { status: 400 });
+  if (!prompt && !image) return NextResponse.json({ error: "empty" }, { status: 400 });
 
-  try {
-    const { catalog, available } = await loadAvailability();
-    const colours = usableColours(available);
-    const model = await generateModel({ prompt, image, colours, lang, size });
-    const bricks = placeBricks(model, catalog, available);
-    const lines = partsList(bricks, catalog);
-    const price = await priceParts(lines);
+  const jobId = crypto.randomUUID();
+  const job: Job = { status: "pending", createdAt: Date.now(), input: { prompt, image, lang, size } };
+  await jobStore().setJSON(jobId, job);
 
-    return NextResponse.json({
-      title: model.title,
-      bricks,
-      colours: Object.fromEntries(allColours.map((c) => [c.id, c.hex])),
-      parts: lines.map((l) => ({
-        itemId: l.itemId,
-        quantity: l.quantity,
-        colour: l.part.colour.name,
-        size: `${l.part.shape.w}x${l.part.shape.l}`,
-      })),
-      partCount: bricks.length,
-      priceEur: retailPriceEur(price.totalUsd),
-      priceSource: price.source,
-    });
-  } catch (error) {
-    if (error instanceof Anthropic.RateLimitError)
-      return NextResponse.json({ error: "busy" }, { status: 429 });
-    if (error instanceof Error && error.message === "refused")
-      return NextResponse.json({ error: "refused" }, { status: 422 });
-    console.error("generate failed", error);
+  const res = await fetch(new URL("/.netlify/functions/generate-background", request.url), {
+    method: "POST",
+    body: JSON.stringify({ jobId }),
+  });
+  if (!res.ok && res.status !== 202) {
+    console.error("could not start background generation", res.status);
     return NextResponse.json({ error: "failed" }, { status: 500 });
   }
+  return NextResponse.json({ jobId }, { status: 202 });
+}
+
+/** Poll a job: { status } while running, then { status: "done", result } or { status: "error", error }. */
+export async function GET(request: Request) {
+  const jobId = new URL(request.url).searchParams.get("job") ?? "";
+  if (!JOB_ID.test(jobId)) return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  const job = (await jobStore().get(jobId, { type: "json" })) as Job | null;
+  if (!job) return NextResponse.json({ error: "not_found" }, { status: 404 });
+  if (job.status === "done") return NextResponse.json({ status: "done", result: job.result });
+  if (job.status === "error") return NextResponse.json({ status: "error", error: job.error });
+  const stale = Date.now() - job.createdAt > 10 * 60 * 1000;
+  return NextResponse.json(stale ? { status: "error", error: "failed" } : { status: job.status });
 }
