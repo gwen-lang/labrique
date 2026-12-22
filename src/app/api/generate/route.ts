@@ -11,7 +11,21 @@ const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 type ImageType = (typeof IMAGE_TYPES)[number];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
+// Basic per-instance rate limit while the generator is an unlisted prototype.
+const hits = new Map<string, number[]>();
+const LIMIT = 6;
+const WINDOW_MS = 60 * 60 * 1000;
+function limited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > LIMIT;
+}
+
 export async function POST(request: Request) {
+  const ip = request.headers.get("x-nf-client-connection-ip") ?? request.headers.get("x-forwarded-for") ?? "unknown";
+  if (limited(ip)) return NextResponse.json({ error: "busy" }, { status: 429 });
   let body: { prompt?: string; image?: string; lang?: string; size?: string };
   try {
     body = await request.json();

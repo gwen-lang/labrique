@@ -126,6 +126,37 @@ export async function loadAvailability(): Promise<{ catalog: Part[]; available: 
   return cached;
 }
 
+/** Diagnostics for the partner connection: counts and response shape only, no prices. */
+export async function connectionStatus() {
+  if (!TOKEN) return { live: false as const };
+  const probe = shapes[0].design;
+  let probeKeys: string[] = [];
+  let probeItemKeys: string[] = [];
+  let probeError: string | null = null;
+  try {
+    const raw = await bmb(`/prices?design_id=${encodeURIComponent(probe)}`);
+    probeKeys = Array.isArray(raw) ? ["<array>"] : Object.keys(raw as object);
+    const first = normalisePriced(raw).length
+      ? null
+      : (Array.isArray(raw) ? raw[0] : Object.values(raw as object).find(Array.isArray)?.[0]);
+    probeItemKeys = first && typeof first === "object" ? Object.keys(first) : [];
+  } catch (e) {
+    probeError = e instanceof Error ? e.message : "unknown";
+  }
+  cached = null;
+  const { catalog, available } = await loadAvailability();
+  return {
+    live: true as const,
+    probeDesign: probe,
+    probeError,
+    probeKeys,
+    probeItemKeys,
+    catalogParts: catalog.length,
+    availableParts: catalog.filter((p) => available.has(p.itemId)).length,
+    matchedLivePrices: catalog.filter((p) => available.has(p.itemId)).length < catalog.length || probeItemKeys.length === 0,
+  };
+}
+
 // Retail pricing for the customer, in EUR. Tune before launch.
 const USD_TO_EUR = 0.92;
 const BASE_FEE_EUR = 5;
