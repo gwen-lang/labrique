@@ -13,6 +13,7 @@ type Result = {
   partCount: number;
   priceEur: number;
   priceSource: "api" | "estimate";
+  inStock?: boolean;
 };
 
 const testKey = () => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("test"));
@@ -168,9 +169,15 @@ export default function Creator({
                 <p className="font-mono text-3xl font-medium">{price}</p>
                 <p className="text-xs text-muted">{t.estimate}</p>
               </div>
-              <button type="button" disabled title={t.buySoon} className="rounded-full bg-ink px-6 py-3 font-semibold text-paper opacity-60">
-                {t.buy}
-              </button>
+              {jobId && result.inStock !== false ? (
+                <a href={`/${lang}/create/order?job=${jobId}`} className="rounded-full bg-ink px-6 py-3 font-semibold text-paper hover:bg-outremer">
+                  {t.buy} →
+                </a>
+              ) : (
+                <button type="button" disabled title={t.buySoon} className="rounded-full bg-ink px-6 py-3 font-semibold text-paper opacity-60">
+                  {t.buy}
+                </button>
+              )}
             </div>
             {jobId && (
               <a

@@ -450,5 +450,63 @@
     "hint": "Drag the model to turn it. Use the ← → keys to change steps.",
     "notFound": "This model can't be found or isn't ready yet.",
     "open": "See the building instructions"
+  },
+  "checkout": {
+    "title": "Order",
+    "heading": "Where should we send your kit?",
+    "delivery": "Delivery address",
+    "optional": "optional",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "line1": "Address",
+      "line2": "Address line 2",
+      "postalCode": "Postcode",
+      "city": "City",
+      "state": "State / province",
+      "country": "Country"
+    },
+    "phoneHint": "The carrier may call you about the delivery.",
+    "check": "Check stock and price",
+    "checking": "Checking…",
+    "summary": "Your kit",
+    "pieces": "parts",
+    "indicativePrice": "Indicative price",
+    "finalPrice": "Final price, delivery included",
+    "included": "VAT and delivery included",
+    "inStock": "Every part is in stock for this address.",
+    "pay": "Pay",
+    "paySoon": "Payment coming soon",
+    "orderLink": "See this order's tracking",
+    "notFound": "This model can't be found or isn't ready yet.",
+    "errors": {
+      "invalid": "Check the fields in red.",
+      "not_found": "This model can't be found.",
+      "not_shippable": "We don't deliver this kit to this address yet.",
+      "parts_unavailable": "Some parts just went out of stock. Create the model again so it uses parts in stock.",
+      "failed": "The check failed. Try again in a moment."
+    }
+  },
+  "order": {
+    "title": "Your order",
+    "number": "No.",
+    "pieces": "parts",
+    "tracking": "Parcel tracking",
+    "follow": "Track the parcel",
+    "deliverTo": "Delivering to",
+    "total": "Total paid",
+    "instructions": "Building instructions",
+    "keepLink": "Keep this link: it's how you follow your order.",
+    "notFound": "Order not found. Check the link you received.",
+    "status": {
+      "awaiting_payment": "Awaiting payment",
+      "paid": "Paid",
+      "submitted": "Paid",
+      "processing": "Being prepared",
+      "shipped": "Shipped",
+      "cancelled": "This order was cancelled.",
+      "needs_attention": "We're checking your order and will email you."
+    }
   }
 }
