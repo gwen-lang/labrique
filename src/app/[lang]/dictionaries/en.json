@@ -485,9 +485,14 @@
       "not_found": "This model can't be found.",
       "not_shippable": "We don't deliver this kit to this address yet.",
       "parts_unavailable": "Some parts just went out of stock. Create the model again so it uses parts in stock.",
-      "failed": "The check failed. Try again in a moment."
+      "failed": "The check failed. Try again in a moment.",
+      "payments_off": "Payment isn't open yet.",
+      "not_payable": "This order is already paid or can no longer be paid."
     },
-    "recreate": "Create it again"
+    "recreate": "Create it again",
+    "redirecting": "Opening payment…",
+    "secure": "Secure payment by Stripe. Your card details never touch our site.",
+    "priceChanged": "Part prices changed since your quote. Here's the new price: click again to pay."
   },
   "order": {
     "title": "Your order",
@@ -508,6 +513,7 @@
       "shipped": "Shipped",
       "cancelled": "This order was cancelled.",
       "needs_attention": "We're checking your order and will email you."
-    }
+    },
+    "thanks": "Payment received, thank you! We're preparing your kit and will email you at each step."
   }
 }

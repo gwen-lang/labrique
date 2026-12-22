@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Checkout from "@/components/Checkout";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getJob, JOB_ID } from "@/lib/jobs";
+import { paymentsEnabled } from "@/lib/payments";
 import { getDictionary, hasLocale } from "../../dictionaries";
 
 // Checkout for a finished model: /fr/create/order?job=<id>
@@ -48,5 +49,5 @@ async function Loaded({
   const data = await getJob(job);
   if (data?.status !== "done") return <p>{t.notFound}</p>;
   const { title, partCount, priceEur } = data.result;
-  return <Checkout t={t} lang={lang} jobId={job} summary={{ title, partCount, priceEur }} />;
+  return <Checkout t={t} lang={lang} jobId={job} summary={{ title, partCount, priceEur }} paymentsEnabled={paymentsEnabled()} />;
 }
