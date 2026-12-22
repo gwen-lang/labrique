@@ -10,7 +10,8 @@ export default function Instructions({ t, result }: { t: Dictionary["instruction
   const ordered = useMemo(() => buildOrder(result.bricks), [result.bricks]);
   const steps = useMemo(() => buildSteps(ordered), [ordered]);
   const [index, setIndex] = useState(0);
-  const step = steps[index];
+  // A model always has parts, but never crash on an empty one.
+  const step = useMemo(() => steps[index] ?? { from: 0, to: 0, z: 0 }, [steps, index]);
 
   const go = useCallback((delta: number) => setIndex((i) => Math.min(steps.length - 1, Math.max(0, i + delta))), [steps.length]);
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function Instructions({ t, result }: { t: Dictionary["instruction
     return [...counts.entries()].map(([itemId, quantity]) => ({ itemId, quantity, part: byId.get(itemId) }));
   }, [ordered, step, byId]);
 
-  const last = index === steps.length - 1;
+  const last = index >= steps.length - 1;
 
   return (
     <div>
