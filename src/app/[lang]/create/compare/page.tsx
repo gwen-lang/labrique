@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import IsoBricks from "@/components/IsoBricks";
+import Bricks3D from "@/components/Bricks3D";
 import { jobStore, JOB_ID, type Job } from "@/lib/jobs";
 import { getDictionary, hasLocale } from "../../dictionaries";
 
@@ -36,7 +36,7 @@ async function Jobs({ searchParams, pieces }: { searchParams: Promise<Record<str
             <p className="label text-outremer">{labels[i] ?? ""}</p>
             <h2 className="mt-1 font-display text-2xl leading-tight">{job.result.title}</h2>
             <div className="flex flex-1 items-end">
-              <IsoBricks bricks={job.result.bricks} colours={job.result.colours} label={job.result.title} className="my-4 w-full" />
+              <Bricks3D bricks={job.result.bricks} colours={job.result.colours} label={job.result.title} className="my-4 h-[340px] w-full cursor-grab" />
             </div>
             <p className="font-mono text-sm">
               {job.result.partCount} {pieces} · {job.result.parts.length} réf. · {job.result.priceEur.toFixed(2).replace(".", ",")} €

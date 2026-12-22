@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import IsoBricks from "./IsoBricks";
+import Bricks3D from "./Bricks3D";
 import type { PlacedBrick } from "@/lib/bricks";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
@@ -37,7 +37,6 @@ export default function Creator({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ErrorKey | null>(null);
   const [result, setResult] = useState<Result | null>(null);
-  const [rotation, setRotation] = useState(0);
   const [size, setSize] = useState(sizes[1]?.id ?? "M");
 
   function onFile(file: File | undefined) {
@@ -76,7 +75,6 @@ export default function Creator({
         const job = await poll.json();
         if (job.status === "done") {
           setResult(job.result);
-          setRotation(0);
           return;
         }
         if (job.status === "error" || !poll.ok) {
@@ -159,15 +157,9 @@ export default function Creator({
           <div className={busy ? "opacity-50" : ""}>
             <div className="flex items-start justify-between gap-4">
               <h2 className="font-display text-3xl leading-tight">{result.title}</h2>
-              <button
-                type="button"
-                onClick={() => setRotation((r) => r + 1)}
-                className="rounded-full px-3 py-1 font-mono text-xs ring-1 ring-line hover:ring-outremer"
-              >
-                ↻ {t.rotate}
-              </button>
+              <span className="shrink-0 pt-2 font-mono text-xs text-muted">↻ {t.rotate}</span>
             </div>
-            <IsoBricks bricks={result.bricks} colours={result.colours} rotation={rotation} label={result.title} className="mx-auto my-6 max-h-[420px] w-full" />
+            <Bricks3D bricks={result.bricks} colours={result.colours} label={result.title} className="my-4 h-[380px] w-full cursor-grab active:cursor-grabbing md:h-[460px]" />
             <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-5">
               <div>
                 <p className="text-sm text-muted">{t.price} · {result.partCount} {t.pieces}</p>
