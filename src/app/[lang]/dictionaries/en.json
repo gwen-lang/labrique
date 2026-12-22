@@ -434,6 +434,7 @@
       "failed": "The build failed. Please try again.",
       "limit_visitor": "You've reached today's model limit. Come back tomorrow!",
       "limit_daily": "The generator has hit its daily limit during the beta. Come back tomorrow, or join the list to hear first."
-    }
+    },
+    "references": "references"
   }
 }

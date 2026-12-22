@@ -3,7 +3,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { placeBricks, partsList, type PlacedBrick } from "./bricks";
-import { colours as allColours, usableColours } from "./catalog";
+import { colours as allColours, shapeLabel, usableColours } from "./catalog";
 import { checkKit, loadAvailability, retailPriceEur } from "./buymebricks";
 import { generateModel, type SizeId } from "./generate";
 
@@ -18,7 +18,7 @@ export type GenerateResult = {
   title: string;
   bricks: PlacedBrick[];
   colours: Record<string, string>;
-  parts: { itemId: string; quantity: number; colour: string; size: string }[];
+  parts: { itemId: string; quantity: number; colour: string; hex: string; name: string }[];
   partCount: number;
   priceEur: number;
   priceSource: "api" | "estimate";
@@ -50,7 +50,8 @@ export async function runPipeline(input: GenerateInput): Promise<GenerateResult>
       itemId: l.itemId,
       quantity: l.quantity,
       colour: l.part.colour.name,
-      size: `${l.part.shape.w}x${l.part.shape.l}`,
+      hex: l.part.colour.hex,
+      name: shapeLabel(l.part.shape, input.lang),
     })),
     partCount: bricks.length,
     priceEur: retailPriceEur(quote.costEur),

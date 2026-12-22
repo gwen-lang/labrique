@@ -9,7 +9,7 @@ type Result = {
   title: string;
   bricks: PlacedBrick[];
   colours: Record<string, string>;
-  parts: { itemId: string; quantity: number; colour: string; size: string }[];
+  parts: { itemId: string; quantity: number; colour: string; hex: string; name: string }[];
   partCount: number;
   priceEur: number;
   priceSource: "api" | "estimate";
@@ -178,11 +178,17 @@ export default function Creator({
                 {t.buy}
               </button>
             </div>
-            <details className="mt-5">
-              <summary className="cursor-pointer text-sm font-medium">{t.partsTitle}</summary>
-              <ul className="mt-3 grid gap-1 text-sm text-muted sm:grid-cols-2">
+            <details className="mt-5" open>
+              <summary className="cursor-pointer text-sm font-medium">
+                {t.partsTitle} · {result.parts.length} {t.references}
+              </summary>
+              <ul className="mt-3 grid max-h-72 gap-x-6 gap-y-1.5 overflow-y-auto pr-2 text-sm sm:grid-cols-2">
                 {result.parts.map((p) => (
-                  <li key={p.itemId}>{p.quantity} × {p.size} {p.colour} <span className="text-xs opacity-60">({p.itemId})</span></li>
+                  <li key={p.itemId} className="flex items-center gap-2" title={p.itemId}>
+                    <span className="h-3.5 w-3.5 shrink-0 rounded-[3px] ring-1 ring-black/15" style={{ background: p.hex }} />
+                    <span className="w-9 shrink-0 text-right font-mono">{p.quantity}×</span>
+                    <span className="truncate">{p.name} <span className="text-muted">· {p.colour}</span></span>
+                  </li>
                 ))}
               </ul>
             </details>

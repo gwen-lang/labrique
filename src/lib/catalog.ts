@@ -13,7 +13,18 @@ export type Colour = {
   hex: string;
 };
 
-export type BrickShape = { design: string; productId: string; w: number; l: number };
+export type ShapeKind = "brick" | "plate" | "slope" | "round";
+
+export type BrickShape = {
+  design: string;
+  productId: string;
+  kind: ShapeKind;
+  /** Footprint in studs. A slope's l runs from its high back to its low front. */
+  w: number;
+  l: number;
+  /** Height in plates (a brick is 3 plates tall). */
+  h: number;
+};
 
 export type Part = {
   itemId: string;
@@ -59,16 +70,39 @@ export const colours: Colour[] = [
   { id: "43", gobricks: "152", name: "clear light blue", hex: "#aee9ef" },
 ];
 
-// Largest first: the optimiser tries shapes in this order.
+// Within each kind, largest first: the optimiser tries shapes in this order.
+// Product ids checked against GET /prices?design_id= on 2026-12-22.
 export const shapes: BrickShape[] = [
-  { design: "3001", productId: "542", w: 2, l: 4 },
-  { design: "3002", productId: "541", w: 2, l: 3 },
-  { design: "3003", productId: "540", w: 2, l: 2 },
-  { design: "3010", productId: "534", w: 1, l: 4 },
-  { design: "3622", productId: "533", w: 1, l: 3 },
-  { design: "3004", productId: "532", w: 1, l: 2 },
-  { design: "3005", productId: "531", w: 1, l: 1 },
+  { design: "3001", productId: "542", kind: "brick", w: 2, l: 4, h: 3 },
+  { design: "3002", productId: "541", kind: "brick", w: 2, l: 3, h: 3 },
+  { design: "3003", productId: "540", kind: "brick", w: 2, l: 2, h: 3 },
+  { design: "3010", productId: "534", kind: "brick", w: 1, l: 4, h: 3 },
+  { design: "3622", productId: "533", kind: "brick", w: 1, l: 3, h: 3 },
+  { design: "3004", productId: "532", kind: "brick", w: 1, l: 2, h: 3 },
+  { design: "3005", productId: "531", kind: "brick", w: 1, l: 1, h: 3 },
+  { design: "3035", productId: "521", kind: "plate", w: 4, l: 8, h: 1 },
+  { design: "3034", productId: "513", kind: "plate", w: 2, l: 8, h: 1 },
+  { design: "3020", productId: "511", kind: "plate", w: 2, l: 4, h: 1 },
+  { design: "3021", productId: "510", kind: "plate", w: 2, l: 3, h: 1 },
+  { design: "3022", productId: "509", kind: "plate", w: 2, l: 2, h: 1 },
+  { design: "3710", productId: "504", kind: "plate", w: 1, l: 4, h: 1 },
+  { design: "3623", productId: "503", kind: "plate", w: 1, l: 3, h: 1 },
+  { design: "3023", productId: "502", kind: "plate", w: 1, l: 2, h: 1 },
+  { design: "3024", productId: "501", kind: "plate", w: 1, l: 1, h: 1 },
+  { design: "3039", productId: "589", kind: "slope", w: 2, l: 2, h: 3 },
+  { design: "3040", productId: "588", kind: "slope", w: 1, l: 2, h: 3 },
+  { design: "3062", productId: "605", kind: "round", w: 1, l: 1, h: 3 },
 ];
+
+/** Name of a shape for the parts list. */
+export function shapeLabel(shape: BrickShape, lang: "fr" | "en") {
+  const size = `${shape.w}x${shape.l}`;
+  const names = {
+    fr: { brick: `Brique ${size}`, plate: `Plaque ${size}`, slope: `Pente 45° ${size}`, round: "Brique ronde 1x1" },
+    en: { brick: `Brick ${size}`, plate: `Plate ${size}`, slope: `Slope 45° ${size}`, round: "Round brick 1x1" },
+  };
+  return names[lang][shape.kind];
+}
 
 const estimateByStuds = (studs: number) => Number((0.02 + studs * 0.012).toFixed(3));
 

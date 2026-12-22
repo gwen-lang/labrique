@@ -434,6 +434,7 @@
       "failed": "La construction a échoué. Réessayez.",
       "limit_visitor": "Vous avez atteint la limite de modèles pour aujourd'hui. Revenez demain !",
       "limit_daily": "Le générateur a atteint sa limite du jour pendant la bêta. Revenez demain, ou rejoignez la liste pour être prévenu."
-    }
+    },
+    "references": "références"
   }
 }
