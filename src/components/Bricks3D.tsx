@@ -80,14 +80,14 @@ export default function Bricks3D({
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 1000);
     const radius = Math.max(size.x, size.z, size.y * 1.4);
     const target = new THREE.Vector3(0, size.y * 0.38, 0);
-    camera.position.set(radius * 1.55, radius * 1.25, radius * 1.85);
+    camera.position.set(radius * 1.05, radius * 0.85, radius * 1.25);
     camera.lookAt(target);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(target);
     controls.enableDamping = true;
     controls.enablePan = false;
-    controls.minDistance = radius * 0.8;
+    controls.minDistance = radius * 0.6;
     controls.maxDistance = radius * 5;
     controls.maxPolarAngle = Math.PI * 0.49;
     controls.autoRotate = true;
