@@ -408,5 +408,30 @@
     ],
     "cta": "Rejoindre la liste d'attente",
     "ctaText": "Les tarifs définitifs sont publiés à l'ouverture. Les inscrits sont prévenus en premier."
+  },
+  "create": {
+    "title": "Créez votre modèle",
+    "subtitle": "Décrivez une idée ou ajoutez une photo. On la construit uniquement avec des pièces en stock.",
+    "placeholder": "Ex. : notre maison de vacances, avec un toit rouge et un jardin",
+    "photo": "Ajouter une photo",
+    "removePhoto": "Retirer la photo",
+    "generate": "Construire mon modèle",
+    "generating": "Construction en cours… (jusqu'à une minute)",
+    "rotate": "Tourner",
+    "pieces": "pièces",
+    "price": "Prix du kit",
+    "estimate": "Prix estimé, livraison incluse",
+    "buy": "Acheter ce kit",
+    "buySoon": "Paiement bientôt disponible",
+    "partsTitle": "Liste des pièces",
+    "prototype": "Prototype",
+    "errors": {
+      "empty": "Écrivez une idée ou ajoutez une photo.",
+      "image_too_large": "Photo trop lourde (5 Mo max).",
+      "bad_image": "Format de photo non pris en charge (JPEG, PNG ou WebP).",
+      "busy": "Beaucoup de demandes en ce moment, réessayez dans un instant.",
+      "refused": "Nous ne pouvons pas construire ce modèle. Essayez une autre idée.",
+      "failed": "La construction a échoué. Réessayez."
+    }
   }
 }

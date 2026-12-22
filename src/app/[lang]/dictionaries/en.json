@@ -408,5 +408,30 @@
     ],
     "cta": "Join the waitlist",
     "ctaText": "Final prices are published at launch. Waitlist members hear first."
+  },
+  "create": {
+    "title": "Create your model",
+    "subtitle": "Describe an idea or add a photo. We build it using only parts that are in stock.",
+    "placeholder": "E.g. our holiday cottage, with a red roof and a garden",
+    "photo": "Add a photo",
+    "removePhoto": "Remove photo",
+    "generate": "Build my model",
+    "generating": "Building… (up to a minute)",
+    "rotate": "Rotate",
+    "pieces": "pieces",
+    "price": "Kit price",
+    "estimate": "Estimated price, shipping included",
+    "buy": "Buy this kit",
+    "buySoon": "Checkout coming soon",
+    "partsTitle": "Parts list",
+    "prototype": "Prototype",
+    "errors": {
+      "empty": "Write an idea or add a photo.",
+      "image_too_large": "Photo too large (5 MB max).",
+      "bad_image": "Unsupported photo format (JPEG, PNG or WebP).",
+      "busy": "Lots of requests right now, please try again shortly.",
+      "refused": "We can't build this one. Try another idea.",
+      "failed": "The build failed. Please try again."
+    }
   }
 }
