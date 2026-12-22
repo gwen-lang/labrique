@@ -1,68 +1,440 @@
 {
   "meta": {
-    "title": "La Brique — Votre idée, en briques",
-    "description": "Décrivez une idée ou envoyez une photo : La Brique crée un modèle en briques unique, avec plan de montage, et vous livre le kit chez vous."
+    "title": "Brique Brique · Pièce unique, en briques",
+    "description": "Une phrase ou une photo suffit : Brique Brique conçoit un modèle en briques unique au monde, avec sa liste de pièces et sa notice, puis vous livre le kit."
   },
-  "nav": { "how": "Comment ça marche", "ideas": "Idées", "pricing": "Tarifs", "faq": "FAQ", "cta": "Rejoindre la liste" },
+  "nav": {
+    "ideas": "Idées cadeaux",
+    "how": "Comment ça marche",
+    "pricing": "Tarifs",
+    "faq": "Questions",
+    "example": "Voir un modèle",
+    "cta": "Rejoindre la liste",
+    "menu": "Menu"
+  },
   "hero": {
-    "badge": "Bientôt disponible",
-    "title1": "Votre idée,",
+    "badge": "Bientôt · liste d'attente ouverte",
+    "title1": "Ce qui compte pour vous,",
     "title2": "en briques.",
-    "subtitle": "Une phrase ou une photo suffit. La Brique dessine un modèle unique, vous le faites pivoter en 3D, puis on vous livre le kit avec son plan de montage.",
-    "promptLabel": "Essayez d'imaginer…",
-    "prompts": ["Notre maison de vacances en Bretagne", "Mon chat roux endormi sur le canapé", "La 2CV bleue de mon grand-père", "Un phare au coucher du soleil"],
-    "cta": "Être prévenu du lancement",
-    "note": "Premier modèle offert aux inscrits."
+    "subtitle": "Leur maison, leur chien, le bateau de grand-père. Décrivez-le en une phrase ou ajoutez une photo : Brique Brique dessine un modèle unique au monde, avec chaque pièce et chaque étape de montage, puis vous livre le kit.",
+    "fromPhoto": "D'après une photo",
+    "fromSentence": "D'après une phrase",
+    "parts": "pièces",
+    "seeExample": "Voir un vrai modèle, ses pièces et sa notice",
+    "note": "Premier modèle offert à toute la liste d'attente."
   },
-  "how": {
-    "title": "De l'idée au kit, en trois étapes",
-    "steps": [
-      { "title": "Décrivez ou photographiez", "text": "Tapez une phrase, ou envoyez une photo de votre maison, de votre animal, d'un souvenir de voyage." },
-      { "title": "Ajustez en 3D", "text": "Faites tourner le modèle, démontez-le couche par couche, et demandez des retouches en quelques mots." },
-      { "title": "Recevez votre kit", "text": "Toutes les pièces et le plan de montage, livrés chez vous ou chez la personne à qui vous l'offrez." }
+  "composer": {
+    "tabText": "Décrire",
+    "tabPhoto": "Ajouter une photo",
+    "placeholder": "Décrivez votre idée : notre maison de vacances, volets bleus, vélo devant la porte",
+    "photoCta": "Choisir une photo",
+    "photoHint": "Maison, animal, objet, dessin d'enfant. Elle reste sur votre appareil jusqu'au lancement.",
+    "photoChange": "Changer",
+    "photoNote": "Ajoutez un mot sur la photo (facultatif)",
+    "sizeLabel": "Taille",
+    "sizes": [
+      {
+        "id": "S",
+        "parts": "≈ 100 pièces",
+        "size": "≈ 8 cm"
+      },
+      {
+        "id": "M",
+        "parts": "≈ 250 pièces",
+        "size": "≈ 12 cm"
+      },
+      {
+        "id": "L",
+        "parts": "≈ 500 pièces",
+        "size": "≈ 16 cm"
+      },
+      {
+        "id": "XL",
+        "parts": "≈ 1 000 pièces",
+        "size": "≈ 22 cm"
+      }
+    ],
+    "submit": "Réserver mon modèle",
+    "surprise": "Surprenez-moi",
+    "hint": "Fonctionne avec une phrase, une photo ou un dessin. Pendant la liste d'attente, on garde votre idée et on la construit en premier au lancement.",
+    "surprises": [
+      "Un phare breton au coucher du soleil",
+      "Notre premier appartement, balcon plein de plantes",
+      "Un chat roux endormi sur une pile de livres",
+      "La 2CV jaune de mamie",
+      "Un petit café parisien avec une terrasse",
+      "Un voilier dans une bouteille",
+      "La cabane dans l'arbre de notre enfance"
     ]
+  },
+  "marquee": [
+    "la maison de votre enfance",
+    "votre chien en ciré jaune",
+    "le voilier de grand-père",
+    "le café où vous vous êtes rencontrés",
+    "un phare au bout du monde",
+    "la 2CV de mamie",
+    "une boulangerie tenue par des chats",
+    "votre premier appartement"
+  ],
+  "offer": {
+    "kicker": "Offre fondateurs",
+    "title": "Votre premier modèle est offert.",
+    "text": "Inscrivez-vous avant l'ouverture : on vous écrit en premier, votre idée passe en tête de file, et la conception de votre premier modèle ne vous coûte rien.",
+    "cta": "Rejoindre la liste",
+    "fine": "Offre réservée aux inscrits de la liste d'attente. Le kit physique reste facturé à part."
+  },
+  "value": {
+    "kicker": "Un vrai modèle, pas une image",
+    "title1": "Chaque pièce placée.",
+    "title2": "Chaque pièce vérifiée.",
+    "text": "Brique Brique ne dessine pas une jolie image : elle assemble un modèle qui tient debout, uniquement avec des pièces disponibles en stock. Vous recevez la maquette 3D, la liste exacte des pièces et une notice pas à pas.",
+    "cta": "Créer mon modèle",
+    "secondary": "Voir un modèle réel",
+    "checks": [
+      "Premier modèle offert",
+      "Liste de pièces exacte",
+      "Notice pas à pas",
+      "Uniquement des pièces en stock"
+    ],
+    "card": {
+      "kicker": "Pièce unique",
+      "ref": "N° 0001",
+      "title": "La maison au jardin",
+      "prompt": "notre maison, volets bleus, jardin fleuri et barrière blanche",
+      "parts": "pièces",
+      "size": "dimensions",
+      "colors": "couleurs"
+    }
   },
   "ideas": {
-    "title": "Des cadeaux qui ne ressemblent à aucun autre",
+    "kicker": "Idées cadeaux",
+    "title": "Pour les gens que vous aimez.",
     "items": [
-      { "title": "Maisons", "text": "La maison de famille, le premier appartement, la ferme des grands-parents." },
-      { "title": "Animaux", "text": "Votre chien, votre chat, votre lapin, figés pour toujours." },
-      { "title": "Voyages", "text": "Un monument, une plage, la ville d'une lune de miel." },
-      { "title": "Objets fétiches", "text": "Une voiture, un vélo, une guitare, un trophée." }
+      {
+        "for": "Pour les attachés à leur maison",
+        "title1": "Leur maison,",
+        "title2": "en briques.",
+        "text": "Les volets, le toit d'ardoise, la barrière blanche, les fleurs devant la fenêtre. Le genre de détail qu'on reconnaît depuis le trottoir.",
+        "prompt": "notre maison, volets bleus, jardin fleuri et barrière blanche",
+        "model": "house"
+      },
+      {
+        "for": "Pour les fous d'animaux",
+        "title1": "Leur compagnon,",
+        "title2": "en briques.",
+        "text": "Les oreilles, le foulard, le regard à l'heure de la gamelle. Assez petit pour vivre sur un bureau.",
+        "prompt": "mon chien Caramel, assis, avec son foulard bleu et sa balle",
+        "model": "dog"
+      },
+      {
+        "for": "Pour votre moitié",
+        "title1": "Votre voyage,",
+        "title2": "en briques.",
+        "text": "La tour Eiffel de votre voyage de noces, le phare de vos premières vacances, la ville où tout a commencé.",
+        "prompt": "la tour Eiffel de notre voyage de noces, au printemps",
+        "model": "eiffel"
+      }
+    ],
+    "cta": "Partir de cette idée"
+  },
+  "how": {
+    "kicker": "Comment ça marche",
+    "title": "Quatre étapes. Aucun talent de designer requis.",
+    "steps": [
+      {
+        "title": "Décrivez",
+        "text": "Une phrase, une photo ou un dessin. Une première esquisse en briques apparaît en quelques secondes."
+      },
+      {
+        "title": "Créez votre compte",
+        "text": "Gratuit, en une minute. Votre premier modèle est offert."
+      },
+      {
+        "title": "On le construit",
+        "text": "Chaque brique est placée et chaque assemblage vérifié, avec des pièces réellement en stock."
+      },
+      {
+        "title": "Explorez, ajustez, commandez",
+        "text": "Faites tourner la maquette 3D, demandez des retouches en une phrase, puis commandez le kit en un clic."
+      }
     ]
+  },
+  "plan": {
+    "kicker": "Du plan aux briques",
+    "title": "D'abord le plan. Puis le vrai modèle.",
+    "left": {
+      "label": "01 · Le plan",
+      "text": "On dessine votre idée à plat, brique par brique, pour valider l'allure générale."
+    },
+    "right": {
+      "label": "02 · Le modèle",
+      "text": "Puis on la construit en volume, avec des pièces qui s'emboîtent vraiment. Chacune figure dans votre liste."
+    },
+    "caption": "Modèle d'exemple conçu à partir de la phrase « la tour Eiffel au printemps, avec le Champ-de-Mars ». Briques compatibles."
   },
   "pricing": {
-    "title": "Des tarifs simples",
-    "subtitle": "Tarifs définitifs annoncés au lancement.",
+    "kicker": "Tarifs",
+    "title": "Des prix simples. Annoncés avant de payer.",
+    "subtitle": "Grille définitive publiée à l'ouverture. Voici comment elle fonctionne.",
     "plans": [
-      { "name": "Découverte", "price": "Offert", "text": "Votre premier modèle 3D, avec la liste des pièces et le plan de montage." },
-      { "name": "Crédits", "price": "À la carte", "text": "Créez et retouchez autant de modèles que vous voulez. Les crédits n'expirent jamais." },
-      { "name": "Kit physique", "price": "Selon le nombre de pièces", "text": "Prix affiché avant de payer, livraison incluse, dans plus de 60 pays." }
-    ]
+      {
+        "name": "Premier modèle",
+        "price": "Offert",
+        "unit": "pour la liste d'attente",
+        "text": "La maquette 3D, la vue photo, la liste des pièces et la notice de montage.",
+        "features": [
+          "Maquette 3D interactive",
+          "Liste de pièces exacte",
+          "Notice pas à pas"
+        ]
+      },
+      {
+        "name": "Retouches et nouveaux modèles",
+        "price": "Crédits",
+        "unit": "vous payez ce que vous utilisez",
+        "text": "Une retouche coûte une fraction de crédit, un nouveau modèle quelques crédits. Packs de 5, 10 ou 25.",
+        "features": [
+          "Les crédits n'expirent jamais",
+          "Une conception ratée n'est pas facturée",
+          "Retouches par phrase, photo ou en 3D"
+        ]
+      },
+      {
+        "name": "Le kit en vraies briques",
+        "price": "À la pièce",
+        "unit": "facultatif",
+        "text": "Un forfait par kit plus un prix par pièce, livraison incluse. Le total s'affiche avant le paiement.",
+        "features": [
+          "Livré dans plus de 60 pays",
+          "En 2 à 4 semaines",
+          "Pièce manquante renvoyée gratuitement"
+        ]
+      }
+    ],
+    "guide": "Qu'est-ce qui fait le prix d'un modèle sur mesure ? Lire le guide des prix"
   },
   "faq": {
-    "title": "Questions fréquentes",
+    "kicker": "Questions",
+    "title": "Vos questions, nos réponses.",
     "items": [
-      { "q": "Quelles briques utilisez-vous ?", "a": "Des briques compatibles avec les grandes marques du marché, de qualité premium. La Brique est une marque indépendante, non affiliée au groupe LEGO." },
-      { "q": "Combien de pièces peut compter un modèle ?", "a": "De quelques dizaines à environ 1 000 pièces, selon le niveau de détail que vous choisissez." },
-      { "q": "Quels sont les délais de livraison ?", "a": "Comptez 2 à 4 semaines entre la commande et la réception du kit." },
-      { "q": "Et s'il manque une pièce ?", "a": "On vous la renvoie gratuitement." }
+      {
+        "q": "Qu'est-ce que Brique Brique ?",
+        "a": "Un atelier en ligne qui transforme une phrase ou une photo en modèle de briques sur mesure : une maquette 3D, la liste exacte des pièces, une notice pas à pas, et le kit livré chez vous si vous le souhaitez."
+      },
+      {
+        "q": "Comment créer mon modèle ?",
+        "a": "Décrivez votre idée en une phrase, ou ajoutez une photo, puis créez un compte gratuit. Nous construisons le modèle pour vous."
+      },
+      {
+        "q": "Combien de temps prend la conception ?",
+        "a": "En général quelques minutes. Vous pouvez fermer la page : votre modèle vous attend dans votre espace."
+      },
+      {
+        "q": "Qu'est-ce que je reçois ?",
+        "a": "Une maquette 3D que vous pouvez faire tourner et démonter couche par couche, la liste exacte des pièces et une notice de montage étape par étape."
+      },
+      {
+        "q": "C'est gratuit ?",
+        "a": "La conception de votre premier modèle est offerte aux inscrits de la liste d'attente. Les modèles suivants et les retouches utilisent des crédits."
+      },
+      {
+        "q": "Puis-je modifier mon modèle ?",
+        "a": "Oui. Dites ce qu'il faut changer, ajoutez une photo ou sélectionnez des pièces dans la vue 3D. Seules ces pièces changent, le reste du modèle ne bouge pas."
+      },
+      {
+        "q": "Les crédits expirent-ils ?",
+        "a": "Non. Et une conception ou une retouche qui n'aboutit pas ne vous coûte rien."
+      },
+      {
+        "q": "Puis-je commander les vraies briques ?",
+        "a": "Oui, depuis n'importe quel modèle terminé. Nous livrons dans plus de 60 pays, dont la France, la Belgique, la Suisse, le Canada, le Royaume-Uni et les États-Unis."
+      },
+      {
+        "q": "Combien coûte un kit ?",
+        "a": "Un forfait par kit plus un prix par pièce, livraison incluse. Le prix exact s'affiche avant le paiement et dépend du pays de livraison. Hors Union européenne, des droits d'importation peuvent s'ajouter."
+      },
+      {
+        "q": "Quel est le délai de livraison ?",
+        "a": "Comptez 2 à 4 semaines entre la commande et la livraison."
+      },
+      {
+        "q": "Et s'il manque une pièce ?",
+        "a": "Écrivez-nous : nous vous la renvoyons gratuitement."
+      },
+      {
+        "q": "Que puis-je construire ?",
+        "a": "Tout ce que vous pouvez décrire : une maison, un animal, un véhicule, un lieu, un souvenir de voyage. Les lettres et logos sont construits en briques, jamais imprimés. Évitez les personnages et marques protégés dont vous n'avez pas les droits."
+      },
+      {
+        "q": "Faut-il savoir dessiner ou construire ?",
+        "a": "Non. Vous écrivez une phrase, nous plaçons chaque brique. La notice vous guide ensuite pas à pas."
+      },
+      {
+        "q": "Quelles briques utilisez-vous ?",
+        "a": "Des briques de qualité, compatibles avec les grandes marques. Brique Brique est une marque indépendante, non affiliée au groupe LEGO."
+      }
     ]
   },
+  "final": {
+    "kicker": "Premier modèle offert",
+    "title": "Pour qui allez-vous construire ?",
+    "subtitle": "Laissez votre e-mail et votre idée : on vous prévient à l'ouverture, et on construit la vôtre en premier."
+  },
   "waitlist": {
-    "title": "Soyez parmi les premiers",
+    "title": "Rejoindre la liste",
     "subtitle": "Inscrivez-vous pour être prévenu du lancement et recevoir votre premier modèle offert.",
     "email": "Votre e-mail",
-    "idea": "Que construiriez-vous ? (facultatif)",
+    "idea": "Votre idée de modèle (facultatif)",
     "submit": "Je m'inscris",
     "sending": "Envoi…",
-    "success": "Merci ! Vous êtes sur la liste. On vous écrit dès le lancement.",
-    "error": "Oups, l'inscription n'a pas fonctionné. Réessayez dans un instant.",
-    "privacy": "Pas de spam. Désinscription en un clic."
+    "success": "Merci, vous êtes sur la liste. On vous écrit dès l'ouverture, et votre idée passe en premier.",
+    "error": "Oups, ça n'a pas marché. Réessayez dans un instant.",
+    "privacy": "Pas de spam. Désinscription en un clic.",
+    "ideaSaved": "Idée gardée de côté"
   },
   "footer": {
-    "tagline": "Votre idée, en briques.",
-    "legal": "La Brique est une marque indépendante, non affiliée au groupe LEGO. LEGO® est une marque déposée du groupe LEGO.",
+    "tagline": "Pièce unique.",
+    "pitch": "Des modèles en briques conçus pour une seule personne : la vôtre.",
+    "product": "Produit",
+    "guides": "Guides",
+    "company": "Brique Brique",
+    "links": {
+      "how": "Comment ça marche",
+      "ideas": "Idées cadeaux",
+      "pricing": "Tarifs",
+      "example": "Un modèle réel",
+      "priceGuide": "Guide des prix",
+      "faq": "Questions",
+      "waitlist": "Liste d'attente",
+      "contact": "Contact"
+    },
+    "soon": "Mentions légales, CGV et confidentialité publiées à l'ouverture.",
+    "legal": "Brique Brique est une marque indépendante, non affiliée au groupe LEGO. LEGO® est une marque déposée du groupe LEGO.",
     "switch": "English"
+  },
+  "example": {
+    "metaTitle": "Un vrai modèle Brique Brique : ce qu'on reçoit avec une phrase",
+    "metaDescription": "Exemple réel : la phrase, la maquette 3D, la liste des pièces et la notice de montage d'un modèle Brique Brique.",
+    "kicker": "Modèle d'exemple · N° 0002",
+    "title1": "Une phrase en entrée.",
+    "title2": "Un vrai modèle en sortie.",
+    "prompt": "mon chien Caramel, assis, avec son foulard bleu et sa balle",
+    "promptLabel": "La phrase",
+    "specs": {
+      "parts": "Pièces",
+      "colors": "Couleurs",
+      "size": "Dimensions",
+      "steps": "Étapes de montage"
+    },
+    "stepsTitle": "La notice",
+    "stepsText": "Le modèle se monte couche par couche, en 8 étapes. Chaque étape montre ce que vous venez d'ajouter.",
+    "step": "Étape",
+    "partsTitle": "La liste des pièces",
+    "partsText": "Chaque pièce, sa couleur et sa quantité. C'est exactement ce que contient le kit.",
+    "partName": "Brique",
+    "qty": "Qté",
+    "color": "Couleur",
+    "colorNames": {
+      "craie": "Blanc craie",
+      "blanc": "Blanc",
+      "brique": "Rouge brique",
+      "outremer": "Bleu outremer",
+      "tenon": "Jaune",
+      "herbe": "Vert herbe",
+      "herbefonce": "Vert foncé",
+      "feuille": "Vert feuille",
+      "ciel": "Bleu ciel",
+      "ardoise": "Gris ardoise",
+      "caramel": "Caramel",
+      "brun": "Brun",
+      "bronze": "Bronze",
+      "bronzeclair": "Bronze clair",
+      "sable": "Sable",
+      "rose": "Rose",
+      "noir": "Noir",
+      "gris": "Gris",
+      "grisclair": "Gris clair",
+      "terre": "Terre"
+    },
+    "makeYours": "Faire le vôtre",
+    "makeYoursText": "Votre premier modèle est offert aux inscrits de la liste d'attente.",
+    "note": "Rendus calculés à partir du modèle réel : chaque brique visible figure dans la liste des pièces.",
+    "partTypes": {
+      "brick": "Brique",
+      "plate": "Plaque",
+      "tile": "Tuile lisse",
+      "baseplate": "Plaque de base"
+    }
+  },
+  "guide": {
+    "metaTitle": "Combien coûte un modèle en briques sur mesure ?",
+    "metaDescription": "Ce qui fait le prix d'un modèle en briques sur mesure : nombre de pièces, couleurs, pièces rares, livraison. Et comment Brique Brique fixe ses prix.",
+    "kicker": "Guide des prix",
+    "title": "Combien coûte un modèle en briques sur mesure ?",
+    "intro": "Un modèle sur mesure n'a pas l'économie d'une boîte produite à cent mille exemplaires. Voici ce qui entre dans le prix, et comment le garder sous contrôle.",
+    "sections": [
+      {
+        "h": "Pourquoi le sur-mesure coûte plus cher qu'une boîte",
+        "p": [
+          "Une boîte du commerce amortit sa conception et son emballage sur des centaines de milliers d'exemplaires. Votre modèle, lui, n'existe qu'une fois : il faut le concevoir, prélever chaque pièce à l'unité et l'emballer pour vous seul.",
+          "Brique Brique automatise la conception, ce qui supprime la partie la plus chère d'un modèle sur mesure : les heures d'un designer."
+        ]
+      },
+      {
+        "h": "Ce qui fait le prix",
+        "list": [
+          "Le nombre de pièces : c'est le premier facteur, de loin.",
+          "Les couleurs : certaines teintes sont plus rares et plus chères à l'unité.",
+          "Les pièces spéciales : arrondis, pentes et plaques fines coûtent plus que la brique standard.",
+          "La livraison : elle dépend du pays et du poids du kit."
+        ]
+      },
+      {
+        "h": "Comment Brique Brique fixe ses prix",
+        "p": [
+          "La conception se paie en crédits : une retouche coûte une fraction de crédit, un nouveau modèle quelques crédits. Votre premier modèle est offert aux inscrits de la liste d'attente.",
+          "Le kit physique, facultatif, se paie à part : un forfait par kit plus un prix par pièce, livraison incluse. Le total exact s'affiche toujours avant le paiement."
+        ]
+      },
+      {
+        "h": "Garder le prix sous contrôle",
+        "list": [
+          "Choisissez la taille avant de lancer la conception : ≈ 100, 250, 500 ou 1 000 pièces.",
+          "Demandez moins de couleurs : « en deux tons » suffit souvent.",
+          "Regroupez plusieurs kits dans une seule commande pour partager les frais d'envoi."
+        ]
+      }
+    ],
+    "cta": "Rejoindre la liste d'attente",
+    "ctaText": "Les tarifs définitifs sont publiés à l'ouverture. Les inscrits sont prévenus en premier."
+  },
+  "create": {
+    "title": "Créez votre modèle",
+    "subtitle": "Décrivez une idée ou ajoutez une photo. On la construit uniquement avec des pièces en stock.",
+    "placeholder": "Ex. : notre maison de vacances, avec un toit rouge et un jardin",
+    "photo": "Ajouter une photo",
+    "removePhoto": "Retirer la photo",
+    "generate": "Construire mon modèle",
+    "generating": "Construction en cours… (jusqu'à une minute)",
+    "rotate": "Glissez pour tourner",
+    "pieces": "pièces",
+    "price": "Prix du kit",
+    "estimate": "Prix estimé, livraison incluse",
+    "buy": "Acheter ce kit",
+    "buySoon": "Paiement bientôt disponible",
+    "partsTitle": "Liste des pièces",
+    "prototype": "Prototype",
+    "errors": {
+      "empty": "Écrivez une idée ou ajoutez une photo.",
+      "image_too_large": "Photo trop lourde (5 Mo max).",
+      "bad_image": "Format de photo non pris en charge (JPEG, PNG ou WebP).",
+      "busy": "Beaucoup de demandes en ce moment, réessayez dans un instant.",
+      "refused": "Nous ne pouvons pas construire ce modèle. Essayez une autre idée.",
+      "failed": "La construction a échoué. Réessayez.",
+      "limit_visitor": "Vous avez atteint la limite de modèles pour aujourd'hui. Revenez demain !",
+      "limit_daily": "Le générateur a atteint sa limite du jour pendant la bêta. Revenez demain, ou rejoignez la liste pour être prévenu."
+    },
+    "references": "références"
   }
 }

@@ -1,68 +1,440 @@
 {
   "meta": {
-    "title": "La Brique — Your idea, in bricks",
-    "description": "Describe an idea or upload a photo: La Brique designs a one-of-a-kind brick model with building instructions, and ships the kit to your door."
+    "title": "Brique Brique · One of a kind, in bricks",
+    "description": "One sentence or one photo is all it takes: Brique Brique designs a one-of-a-kind brick model with its parts list and building instructions, then ships you the kit."
   },
-  "nav": { "how": "How it works", "ideas": "Ideas", "pricing": "Pricing", "faq": "FAQ", "cta": "Join the waitlist" },
+  "nav": {
+    "ideas": "Gift ideas",
+    "how": "How it works",
+    "pricing": "Pricing",
+    "faq": "Questions",
+    "example": "See a model",
+    "cta": "Join the waitlist",
+    "menu": "Menu"
+  },
   "hero": {
-    "badge": "Coming soon",
-    "title1": "Your idea,",
+    "badge": "Coming soon · waitlist open",
+    "title1": "The things you love,",
     "title2": "in bricks.",
-    "subtitle": "One sentence or one photo is all it takes. La Brique designs a unique model, you spin it in 3D, then we ship you the kit with its building instructions.",
-    "promptLabel": "Try imagining…",
-    "prompts": ["Our holiday cottage by the sea", "My ginger cat asleep on the sofa", "Grandpa's old blue car", "A lighthouse at sunset"],
-    "cta": "Get notified at launch",
-    "note": "First model free for everyone on the list."
+    "subtitle": "Their home, their dog, grandpa's old boat. Describe it in one sentence or add a photo: Brique Brique designs a model that exists nowhere else, with every part and every building step, then ships you the kit.",
+    "fromPhoto": "From a photo",
+    "fromSentence": "From a sentence",
+    "parts": "parts",
+    "seeExample": "See a real model, its parts and its instructions",
+    "note": "First model free for everyone on the waitlist."
   },
-  "how": {
-    "title": "From idea to kit in three steps",
-    "steps": [
-      { "title": "Describe or snap", "text": "Type a sentence, or upload a photo of your home, your pet, a travel memory." },
-      { "title": "Tweak it in 3D", "text": "Spin the model, take it apart layer by layer, and ask for changes in plain words." },
-      { "title": "Get your kit", "text": "Every piece plus the instructions, delivered to you or to whoever you're gifting it to." }
+  "composer": {
+    "tabText": "Describe",
+    "tabPhoto": "Add a photo",
+    "placeholder": "Describe your idea: our holiday cottage, blue shutters, a bike by the door",
+    "photoCta": "Choose a photo",
+    "photoHint": "A home, a pet, an object, a child's drawing. It stays on your device until launch.",
+    "photoChange": "Change",
+    "photoNote": "Add a word about the photo (optional)",
+    "sizeLabel": "Size",
+    "sizes": [
+      {
+        "id": "S",
+        "parts": "≈ 100 parts",
+        "size": "≈ 3 in"
+      },
+      {
+        "id": "M",
+        "parts": "≈ 250 parts",
+        "size": "≈ 5 in"
+      },
+      {
+        "id": "L",
+        "parts": "≈ 500 parts",
+        "size": "≈ 6 in"
+      },
+      {
+        "id": "XL",
+        "parts": "≈ 1,000 parts",
+        "size": "≈ 9 in"
+      }
+    ],
+    "submit": "Reserve my model",
+    "surprise": "Surprise me",
+    "hint": "Works from a sentence, a photo or a drawing. While we're on the waitlist, we keep your idea and build it first at launch.",
+    "surprises": [
+      "A lighthouse on a rocky coast at sunset",
+      "Our first flat, a balcony full of plants",
+      "A ginger cat asleep on a stack of books",
+      "Grandma's yellow vintage car",
+      "A tiny Parisian café with a terrace",
+      "A sailing ship in a bottle",
+      "The treehouse we grew up in"
     ]
+  },
+  "marquee": [
+    "your childhood home",
+    "your dog in a yellow raincoat",
+    "grandpa's sailboat",
+    "the café where you met",
+    "a lighthouse at the end of the world",
+    "grandma's vintage car",
+    "a bakery run by cats",
+    "your very first flat"
+  ],
+  "offer": {
+    "kicker": "Founders' offer",
+    "title": "Your first model is on us.",
+    "text": "Sign up before launch: you hear from us first, your idea jumps the queue, and designing your first model costs you nothing.",
+    "cta": "Join the waitlist",
+    "fine": "For waitlist members only. The physical kit is charged separately."
+  },
+  "value": {
+    "kicker": "A real model, not a picture",
+    "title1": "Every part placed.",
+    "title2": "Every part checked.",
+    "text": "Brique Brique doesn't just draw a pretty picture: it assembles a model that actually stands, using only parts that are in stock. You get the 3D model, the exact parts list and step-by-step instructions.",
+    "cta": "Create my model",
+    "secondary": "See a real model",
+    "checks": [
+      "First model free",
+      "Exact parts list",
+      "Step-by-step instructions",
+      "In-stock parts only"
+    ],
+    "card": {
+      "kicker": "One of a kind",
+      "ref": "No. 0001",
+      "title": "The garden house",
+      "prompt": "our house, blue shutters, a flower garden and a white fence",
+      "parts": "parts",
+      "size": "size",
+      "colors": "colours"
+    }
   },
   "ideas": {
-    "title": "Gifts that look like nothing else",
+    "kicker": "Gift ideas",
+    "title": "For the people you love.",
     "items": [
-      { "title": "Homes", "text": "The family house, a first flat, the grandparents' farm." },
-      { "title": "Pets", "text": "Your dog, cat or rabbit, captured forever." },
-      { "title": "Travels", "text": "A landmark, a beach, the city of a honeymoon." },
-      { "title": "Favourite things", "text": "A car, a bike, a guitar, a trophy." }
+      {
+        "for": "For the homebody",
+        "title1": "Their home,",
+        "title2": "in bricks.",
+        "text": "The shutters, the slate roof, the white fence, the flowers under the window. The kind of detail you'd recognise from the pavement.",
+        "prompt": "our house, blue shutters, a flower garden and a white fence",
+        "model": "house"
+      },
+      {
+        "for": "For the pet lover",
+        "title1": "Their companion,",
+        "title2": "in bricks.",
+        "text": "The ears, the scarf, that look at dinner time. Small enough to live on a desk.",
+        "prompt": "my dog Caramel, sitting, with his blue scarf and his ball",
+        "model": "dog"
+      },
+      {
+        "for": "For your other half",
+        "title1": "Your trip,",
+        "title2": "in bricks.",
+        "text": "The Eiffel Tower from your honeymoon, the lighthouse from your first holiday, the city where it all began.",
+        "prompt": "the Eiffel Tower from our honeymoon, in spring",
+        "model": "eiffel"
+      }
+    ],
+    "cta": "Start from this idea"
+  },
+  "how": {
+    "kicker": "How it works",
+    "title": "Four steps. No design skills needed.",
+    "steps": [
+      {
+        "title": "Describe",
+        "text": "A sentence, a photo or a drawing. A first sketch in bricks appears in seconds."
+      },
+      {
+        "title": "Create your account",
+        "text": "Free, in a minute. Your first model is on us."
+      },
+      {
+        "title": "We build it",
+        "text": "Every brick placed and every connection checked, using parts that are really in stock."
+      },
+      {
+        "title": "Explore, tweak, order",
+        "text": "Spin the 3D model, ask for changes in a sentence, then order the kit in one click."
+      }
     ]
+  },
+  "plan": {
+    "kicker": "From plan to brick",
+    "title": "First the plan. Then the real model.",
+    "left": {
+      "label": "01 · The plan",
+      "text": "We draw your idea flat, brick by brick, to get the overall look right."
+    },
+    "right": {
+      "label": "02 · The model",
+      "text": "Then we build it in 3D with parts that really connect. Every one is in your parts list."
+    },
+    "caption": "Sample model designed from the sentence “the Eiffel Tower in spring, with the Champ-de-Mars”. Compatible bricks."
   },
   "pricing": {
-    "title": "Simple pricing",
-    "subtitle": "Final prices announced at launch.",
+    "kicker": "Pricing",
+    "title": "Simple prices. Shown before you pay.",
+    "subtitle": "Final price list published at launch. Here's how it works.",
     "plans": [
-      { "name": "Starter", "price": "Free", "text": "Your first 3D model, with its parts list and building instructions." },
-      { "name": "Credits", "price": "Pay as you go", "text": "Create and tweak as many models as you like. Credits never expire." },
-      { "name": "Physical kit", "price": "Based on part count", "text": "Price shown before you pay, shipping included, to 60+ countries." }
-    ]
+      {
+        "name": "First model",
+        "price": "Free",
+        "unit": "for the waitlist",
+        "text": "The 3D model, the photo view, the parts list and the building instructions.",
+        "features": [
+          "Interactive 3D model",
+          "Exact parts list",
+          "Step-by-step instructions"
+        ]
+      },
+      {
+        "name": "Changes and new models",
+        "price": "Credits",
+        "unit": "pay for what you use",
+        "text": "A change costs a fraction of a credit, a new model a few credits. Packs of 5, 10 or 25.",
+        "features": [
+          "Credits never expire",
+          "A failed design is never charged",
+          "Change it by sentence, photo or in 3D"
+        ]
+      },
+      {
+        "name": "The kit, in real bricks",
+        "price": "Per part",
+        "unit": "optional",
+        "text": "A flat fee per kit plus a price per part, shipping included. The total is shown before you pay.",
+        "features": [
+          "Ships to 60+ countries",
+          "Arrives in 2 to 4 weeks",
+          "Missing part replaced for free"
+        ]
+      }
+    ],
+    "guide": "What drives the price of a custom brick model? Read the pricing guide"
   },
   "faq": {
-    "title": "Questions",
+    "kicker": "Questions",
+    "title": "Questions, answered.",
     "items": [
-      { "q": "What bricks do you use?", "a": "Premium bricks compatible with the major brands. La Brique is an independent brand, not affiliated with the LEGO Group." },
-      { "q": "How many pieces can a model have?", "a": "From a few dozen up to around 1,000 pieces, depending on the level of detail you pick." },
-      { "q": "How long does delivery take?", "a": "Allow 2 to 4 weeks from order to delivery." },
-      { "q": "What if a piece is missing?", "a": "We'll send it to you for free." }
+      {
+        "q": "What is Brique Brique?",
+        "a": "An online studio that turns a sentence or a photo into a custom brick model: a 3D model, the exact parts list, step-by-step instructions, and the kit delivered to your door if you want it."
+      },
+      {
+        "q": "How do I make my model?",
+        "a": "Describe your idea in one sentence, or add a photo, then create a free account. We build the model for you."
+      },
+      {
+        "q": "How long does the design take?",
+        "a": "Usually a few minutes. You can close the page: your model waits for you in your space."
+      },
+      {
+        "q": "What do I get?",
+        "a": "A 3D model you can spin and take apart layer by layer, the exact parts list and step-by-step building instructions."
+      },
+      {
+        "q": "Is it free?",
+        "a": "Designing your first model is free for waitlist members. Further models and changes use credits."
+      },
+      {
+        "q": "Can I change my model?",
+        "a": "Yes. Say what to change, add a photo or pick parts in the 3D view. Only those parts change; the rest of your model stays as it is."
+      },
+      {
+        "q": "Do credits expire?",
+        "a": "No. And a design or change that doesn't finish costs you nothing."
+      },
+      {
+        "q": "Can I order the real bricks?",
+        "a": "Yes, from any finished model. We ship to more than 60 countries, including France, the UK, the US, Canada and most of Europe."
+      },
+      {
+        "q": "What does a kit cost?",
+        "a": "A flat fee per kit plus a price per part, shipping included. The exact price is shown before you pay and depends on where it ships. Import duties may apply outside the EU."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Allow 2 to 4 weeks from order to delivery."
+      },
+      {
+        "q": "What if a part is missing?",
+        "a": "Write to us and we'll send it for free."
+      },
+      {
+        "q": "What can I build?",
+        "a": "Anything you can describe: a home, a pet, a vehicle, a place, a travel memory. Letters and logos are built from bricks, never printed. Please avoid protected characters and brands you don't have the rights to."
+      },
+      {
+        "q": "Do I need design or building skills?",
+        "a": "No. You write one sentence and we place every brick. The instructions then guide you step by step."
+      },
+      {
+        "q": "Which bricks do you use?",
+        "a": "Quality bricks compatible with the major brands. Brique Brique is an independent brand, not affiliated with the LEGO Group."
+      }
     ]
   },
+  "final": {
+    "kicker": "First model free",
+    "title": "Who are you building for?",
+    "subtitle": "Leave your email and your idea: we'll let you know at launch and build yours first."
+  },
   "waitlist": {
-    "title": "Be one of the first",
+    "title": "Join the waitlist",
     "subtitle": "Sign up to hear when we launch and get your first model free.",
     "email": "Your email",
-    "idea": "What would you build? (optional)",
+    "idea": "Your model idea (optional)",
     "submit": "Sign me up",
     "sending": "Sending…",
-    "success": "Thanks! You're on the list. We'll email you at launch.",
+    "success": "Thanks, you're on the list. We'll email you at launch, and your idea goes first.",
     "error": "Oops, that didn't work. Please try again in a moment.",
-    "privacy": "No spam. Unsubscribe in one click."
+    "privacy": "No spam. Unsubscribe in one click.",
+    "ideaSaved": "Idea saved"
   },
   "footer": {
-    "tagline": "Your idea, in bricks.",
-    "legal": "La Brique is an independent brand, not affiliated with the LEGO Group. LEGO® is a trademark of the LEGO Group.",
+    "tagline": "One of a kind.",
+    "pitch": "Brick models designed for one person only: yours.",
+    "product": "Product",
+    "guides": "Guides",
+    "company": "Brique Brique",
+    "links": {
+      "how": "How it works",
+      "ideas": "Gift ideas",
+      "pricing": "Pricing",
+      "example": "A real model",
+      "priceGuide": "Pricing guide",
+      "faq": "Questions",
+      "waitlist": "Waitlist",
+      "contact": "Contact"
+    },
+    "soon": "Legal notice, terms and privacy policy published at launch.",
+    "legal": "Brique Brique is an independent brand, not affiliated with the LEGO Group. LEGO® is a trademark of the LEGO Group.",
     "switch": "Français"
+  },
+  "example": {
+    "metaTitle": "A real Brique Brique model: what one sentence gets you",
+    "metaDescription": "A real example: the sentence, the 3D model, the parts list and the building instructions of a Brique Brique model.",
+    "kicker": "Sample model · No. 0002",
+    "title1": "One sentence in.",
+    "title2": "A real model out.",
+    "prompt": "my dog Caramel, sitting, with his blue scarf and his ball",
+    "promptLabel": "The sentence",
+    "specs": {
+      "parts": "Parts",
+      "colors": "Colours",
+      "size": "Size",
+      "steps": "Building steps"
+    },
+    "stepsTitle": "The instructions",
+    "stepsText": "The model goes together layer by layer, in 8 steps. Each step shows what you've just added.",
+    "step": "Step",
+    "partsTitle": "The parts list",
+    "partsText": "Every part, its colour and its quantity. Exactly what's in the kit.",
+    "partName": "Brick",
+    "qty": "Qty",
+    "color": "Colour",
+    "colorNames": {
+      "craie": "Chalk white",
+      "blanc": "White",
+      "brique": "Brick red",
+      "outremer": "Ultramarine",
+      "tenon": "Yellow",
+      "herbe": "Grass green",
+      "herbefonce": "Dark green",
+      "feuille": "Leaf green",
+      "ciel": "Sky blue",
+      "ardoise": "Slate grey",
+      "caramel": "Caramel",
+      "brun": "Brown",
+      "bronze": "Bronze",
+      "bronzeclair": "Light bronze",
+      "sable": "Sand",
+      "rose": "Pink",
+      "noir": "Black",
+      "gris": "Grey",
+      "grisclair": "Light grey",
+      "terre": "Earth"
+    },
+    "makeYours": "Make yours",
+    "makeYoursText": "Your first model is free for waitlist members.",
+    "note": "Renders computed from the real model: every visible brick is in the parts list.",
+    "partTypes": {
+      "brick": "Brick",
+      "plate": "Plate",
+      "tile": "Smooth tile",
+      "baseplate": "Baseplate"
+    }
+  },
+  "guide": {
+    "metaTitle": "How much does a custom brick model cost?",
+    "metaDescription": "What drives the price of a custom brick model: part count, colours, rare parts, shipping. And how Brique Brique sets its prices.",
+    "kicker": "Pricing guide",
+    "title": "How much does a custom brick model cost?",
+    "intro": "A custom model doesn't get the economics of a box made a hundred thousand times. Here's what goes into the price, and how to keep it in check.",
+    "sections": [
+      {
+        "h": "Why custom costs more than a boxed set",
+        "p": [
+          "A boxed set spreads its design and packaging over hundreds of thousands of copies. Your model exists only once: it has to be designed, each part picked one by one, and packed just for you.",
+          "Brique Brique automates the design, which removes the most expensive part of a custom model: a designer's hours."
+        ]
+      },
+      {
+        "h": "What drives the price",
+        "list": [
+          "Part count: by far the biggest factor.",
+          "Colours: some shades are rarer and cost more per part.",
+          "Special parts: curves, slopes and thin plates cost more than a standard brick.",
+          "Shipping: depends on the country and the kit's weight."
+        ]
+      },
+      {
+        "h": "How Brique Brique sets its prices",
+        "p": [
+          "Design is paid in credits: a change costs a fraction of a credit, a new model a few credits. Your first model is free for waitlist members.",
+          "The physical kit is optional and paid separately: a flat fee per kit plus a price per part, shipping included. The exact total is always shown before you pay."
+        ]
+      },
+      {
+        "h": "Keeping the price in check",
+        "list": [
+          "Pick the size before the design starts: ≈ 100, 250, 500 or 1,000 parts.",
+          "Ask for fewer colours: “in two tones” is often enough.",
+          "Group several kits in one order to share shipping."
+        ]
+      }
+    ],
+    "cta": "Join the waitlist",
+    "ctaText": "Final prices are published at launch. Waitlist members hear first."
+  },
+  "create": {
+    "title": "Create your model",
+    "subtitle": "Describe an idea or add a photo. We build it using only parts that are in stock.",
+    "placeholder": "E.g. our holiday cottage, with a red roof and a garden",
+    "photo": "Add a photo",
+    "removePhoto": "Remove photo",
+    "generate": "Build my model",
+    "generating": "Building… (up to a minute)",
+    "rotate": "Drag to turn",
+    "pieces": "pieces",
+    "price": "Kit price",
+    "estimate": "Estimated price, shipping included",
+    "buy": "Buy this kit",
+    "buySoon": "Checkout coming soon",
+    "partsTitle": "Parts list",
+    "prototype": "Prototype",
+    "errors": {
+      "empty": "Write an idea or add a photo.",
+      "image_too_large": "Photo too large (5 MB max).",
+      "bad_image": "Unsupported photo format (JPEG, PNG or WebP).",
+      "busy": "Lots of requests right now, please try again shortly.",
+      "refused": "We can't build this one. Try another idea.",
+      "failed": "The build failed. Please try again.",
+      "limit_visitor": "You've reached today's model limit. Come back tomorrow!",
+      "limit_daily": "The generator has hit its daily limit during the beta. Come back tomorrow, or join the list to hear first."
+    },
+    "references": "references"
   }
 }

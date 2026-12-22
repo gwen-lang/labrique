@@ -1,17 +1,44 @@
 @import "tailwindcss";
 
+/*
+ * Brique Brique — design tokens (see the brandbook).
+ * Concept: "Le plan devient brique" — an architect's drawing table:
+ * tracing paper, night-ink lines, one ultramarine signature, a yellow stud.
+ */
 @theme inline {
-  --color-cream: #f7f1e8;
-  --color-sand: #ede3d3;
-  --color-ink: #1f1a17;
-  --color-muted: #6b5f57;
-  --color-brique: #b5452f;
-  --color-brique-dark: #8f3220;
-  --color-ochre: #d9a441;
-  --color-sage: #7f9c7a;
-  --color-slate: #3e5a73;
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-fraunces);
+  /* Surfaces */
+  --color-paper: #f3f2ee;
+  --color-paper-raised: #ffffff;
+  --color-paper-sunk: #e8e7e1;
+  --color-line: #d6d5cd;
+
+  /* Ink */
+  --color-ink: #0f1430;
+  --color-ink-soft: #2a3050;
+  --color-muted: #4b5169;
+
+  /* Signature */
+  --color-outremer: #2b37e8;
+  --color-outremer-deep: #1c25a8;
+  --color-outremer-tint: #dfe1fd;
+  --color-tenon: #ffc83d;
+  --color-tenon-tint: #fff1c7;
+
+  /* Model palette (illustrations and swatches only) */
+  --color-brique: #d2553a;
+  --color-sauge: #7fae8f;
+  --color-ciel: #8cc4e8;
+  --color-craie: #f7f4ea;
+
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument);
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
 }
 
 html {
@@ -19,18 +46,91 @@ html {
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-tenon);
   color: var(--color-ink);
 }
+
+:focus-visible {
+  outline: 2px solid var(--color-outremer);
+  outline-offset: 3px;
+}
+
+/* Signature pattern: the baseplate — a stud grid at 24px. */
+.plate {
+  background-image: radial-gradient(
+    circle at center,
+    rgb(15 20 48 / 0.13) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+}
+.plate-light {
+  background-image: radial-gradient(
+    circle at center,
+    rgb(255 255 255 / 0.16) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+}
+
+/* Technical label: mono, uppercase, tracked. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* "Cote": a dimension line with end ticks, like an architect's drawing. */
+.cote {
+  position: relative;
+  height: 1px;
+  background: currentColor;
+}
+.cote::before,
+.cote::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: currentColor;
+}
+.cote::before { left: 0; }
+.cote::after { right: 0; }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
 .brick-in {
   opacity: 0;
-  animation: rise 0.5s ease-out forwards;
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 48s linear infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.stamp-spin {
+  animation: spin-slow 28s linear infinite;
+  transform-origin: center;
 }
 
 @keyframes fade-swap {
@@ -38,7 +138,6 @@ body {
   10%, 90% { opacity: 1; transform: translateY(0); }
   100% { opacity: 0; transform: translateY(-6px); }
 }
-
 .prompt-swap {
   animation: fade-swap 3.2s ease-in-out infinite;
 }
@@ -46,4 +145,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .brick-in, .prompt-swap { animation: none; opacity: 1; }
+  .marquee, .stamp-spin { animation: none; }
 }
