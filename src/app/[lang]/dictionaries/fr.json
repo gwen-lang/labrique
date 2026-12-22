@@ -176,7 +176,7 @@
   "pricing": {
     "kicker": "Tarifs",
     "title": "Des prix simples. Annoncés avant de payer.",
-    "subtitle": "Grille définitive publiée à l'ouverture. Voici comment elle fonctionne.",
+    "subtitle": "Le prix exact de votre kit s'affiche avant de payer, livraison et TVA incluses.",
     "plans": [
       {
         "name": "Premier modèle",
@@ -202,11 +202,11 @@
       },
       {
         "name": "Le kit en vraies briques",
-        "price": "À la pièce",
-        "unit": "facultatif",
-        "text": "Un forfait par kit plus un prix par pièce, livraison incluse. Le total s'affiche avant le paiement.",
+        "price": "Dès ≈ 60 €",
+        "unit": "facultatif, livraison incluse",
+        "text": "Le prix dépend du nombre de pièces. Exemple, une maison de vacances : S ≈ 63 €, M ≈ 123 €, L ≈ 298 €, XL ≈ 599 €.",
         "features": [
-          "Livré dans plus de 60 pays",
+          "Livré en Europe, au Royaume-Uni, aux États-Unis et au Canada",
           "En 2 à 4 semaines",
           "Pièce manquante renvoyée gratuitement"
         ]
@@ -248,11 +248,11 @@
       },
       {
         "q": "Puis-je commander les vraies briques ?",
-        "a": "Oui, depuis n'importe quel modèle terminé. Nous livrons dans plus de 60 pays, dont la France, la Belgique, la Suisse, le Canada, le Royaume-Uni et les États-Unis."
+        "a": "Oui, depuis n'importe quel modèle terminé. Nous livrons dans 22 pays, dont la France, la Belgique, la Suisse, le Canada, le Royaume-Uni et les États-Unis."
       },
       {
         "q": "Combien coûte un kit ?",
-        "a": "Un forfait par kit plus un prix par pièce, livraison incluse. Le prix exact s'affiche avant le paiement et dépend du pays de livraison. Hors Union européenne, des droits d'importation peuvent s'ajouter."
+        "a": "Le prix dépend surtout du nombre de pièces, livraison et TVA incluses : environ 63 € pour une taille S, 123 € pour une M, 298 € pour une L et 599 € pour une XL (exemple d'une maison de vacances livrée en France). Le prix exact s'affiche avant le paiement et dépend du pays de livraison. Hors Union européenne, des droits d'importation peuvent s'ajouter."
       },
       {
         "q": "Quel est le délai de livraison ?",
@@ -394,7 +394,7 @@
         "h": "Comment Brique Brique fixe ses prix",
         "p": [
           "La conception se paie en crédits : une retouche coûte une fraction de crédit, un nouveau modèle quelques crédits. Votre premier modèle est offert aux inscrits de la liste d'attente.",
-          "Le kit physique, facultatif, se paie à part : un forfait par kit plus un prix par pièce, livraison incluse. Le total exact s'affiche toujours avant le paiement."
+          "Le kit physique, facultatif, se paie à part. Son prix dépend surtout du nombre de pièces, livraison et TVA incluses. Ordre de grandeur pour une maison de vacances livrée en France : S (≈ 500 pièces) environ 63 €, M (≈ 1 000) environ 123 €, L (≈ 2 500) environ 298 €, XL (≈ 5 000) environ 599 €. Le total exact s'affiche toujours avant le paiement."
         ]
       },
       {
@@ -407,7 +407,7 @@
       }
     ],
     "cta": "Rejoindre la liste d'attente",
-    "ctaText": "Les tarifs définitifs sont publiés à l'ouverture. Les inscrits sont prévenus en premier."
+    "ctaText": "Le prix exact de chaque kit s'affiche avant le paiement. Les inscrits sont prévenus en premier de l'ouverture."
   },
   "create": {
     "title": "Créez votre modèle",
