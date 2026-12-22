@@ -176,7 +176,7 @@
   "pricing": {
     "kicker": "Pricing",
     "title": "Simple prices. Shown before you pay.",
-    "subtitle": "Final price list published at launch. Here's how it works.",
+    "subtitle": "Your kit's exact price is shown before you pay, delivery and VAT included.",
     "plans": [
       {
         "name": "First model",
@@ -202,11 +202,11 @@
       },
       {
         "name": "The kit, in real bricks",
-        "price": "Per part",
-        "unit": "optional",
-        "text": "A flat fee per kit plus a price per part, shipping included. The total is shown before you pay.",
+        "price": "From ≈ €60",
+        "unit": "optional, delivery included",
+        "text": "The price depends on the part count. For example, a holiday house: S ≈ €63, M ≈ €123, L ≈ €298, XL ≈ €599.",
         "features": [
-          "Ships to 60+ countries",
+          "Ships across Europe, the UK, the US and Canada",
           "Arrives in 2 to 4 weeks",
           "Missing part replaced for free"
         ]
@@ -248,11 +248,11 @@
       },
       {
         "q": "Can I order the real bricks?",
-        "a": "Yes, from any finished model. We ship to more than 60 countries, including France, the UK, the US, Canada and most of Europe."
+        "a": "Yes, from any finished model. We ship to 22 countries, including France, the UK, the US, Canada and most of Western Europe."
       },
       {
         "q": "What does a kit cost?",
-        "a": "A flat fee per kit plus a price per part, shipping included. The exact price is shown before you pay and depends on where it ships. Import duties may apply outside the EU."
+        "a": "The price depends mostly on the part count, delivery and VAT included: about €63 for size S, €123 for M, €298 for L and €599 for XL (a holiday house delivered to France). The exact price is shown before you pay and depends on the delivery country. Outside the EU, import duties may apply."
       },
       {
         "q": "How long does delivery take?",
@@ -394,7 +394,7 @@
         "h": "How Brique Brique sets its prices",
         "p": [
           "Design is paid in credits: a change costs a fraction of a credit, a new model a few credits. Your first model is free for waitlist members.",
-          "The physical kit is optional and paid separately: a flat fee per kit plus a price per part, shipping included. The exact total is always shown before you pay."
+          "The physical kit is optional and paid separately. Its price depends mostly on the part count, delivery and VAT included. As a guide, for a holiday house delivered to France: S (≈ 500 parts) about €63, M (≈ 1,000) about €123, L (≈ 2,500) about €298, XL (≈ 5,000) about €599. The exact total is always shown before you pay."
         ]
       },
       {
@@ -407,7 +407,7 @@
       }
     ],
     "cta": "Join the waitlist",
-    "ctaText": "Final prices are published at launch. Waitlist members hear first."
+    "ctaText": "Each kit's exact price is shown before you pay. Waitlist members hear first when we open."
   },
   "create": {
     "title": "Create your model",
