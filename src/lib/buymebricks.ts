@@ -135,12 +135,14 @@ export async function connectionStatus() {
       : v && typeof v === "object"
         ? { type: "object", size: Object.keys(v).length, sampleKeys: Object.keys(v).slice(0, 3), firstValueKeys: (() => { const f = Object.values(v)[0]; return f && typeof f === "object" ? Object.keys(f) : typeof f; })() }
         : { type: typeof v, value: typeof v === "string" || typeof v === "boolean" ? v : undefined };
-  const candidates = ["3001", "GDS-3001", "531", "GDS-531"];
+  const candidates = shapes.map((s) => s.design);
   const probes = await Promise.all(
     candidates.map(async (design) => {
       try {
         const raw = (await bmb(`/prices?design_id=${encodeURIComponent(design)}`)) as Record<string, unknown>;
-        return { design, success: raw.success, tier: raw.tier, currency: raw.currency, prices: describe(raw.prices), not_found: describe(raw.not_found) };
+        const list = Array.isArray(raw.prices) ? (raw.prices as Record<string, unknown>[]) : [];
+        const samples = list.slice(0, 3).map((item) => Object.fromEntries(Object.entries(item).filter(([k]) => k !== "unit_price")));
+        return { design, success: raw.success, tier: raw.tier, currency: raw.currency, prices: describe(raw.prices), samples, colours: list.map((i) => i.color).slice(0, 80), not_found: describe(raw.not_found) };
       } catch (e) {
         return { design, error: e instanceof Error ? e.message : "unknown" };
       }
