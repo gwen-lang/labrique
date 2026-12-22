@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import PayButton from "@/components/PayButton";
 import { getOrder, tokenMatches, type OrderStatus } from "@/lib/orders";
+import { confirmReturn, paymentsEnabled } from "@/lib/payments";
 import { getDictionary, hasLocale } from "../../dictionaries";
 
 // The customer's order and its tracking: /fr/order/<id>?k=<token>
@@ -34,7 +36,7 @@ async function Page({ params, searchParams }: PageProps<"/[lang]/order/[id]">) {
     <>
       <SiteHeader t={t} lang={lang} home={false} path="/create" />
       <main className="mx-auto max-w-3xl px-5 pb-24 pt-14 md:px-8">
-        <Loaded params={params} searchParams={searchParams} t={t.order} lang={lang} />
+        <Loaded params={params} searchParams={searchParams} t={t.order} tc={t.checkout} lang={lang} />
       </main>
       <SiteFooter t={t} lang={lang} home={false} path="/create" />
     </>
@@ -45,17 +47,28 @@ async function Loaded({
   params,
   searchParams,
   t,
+  tc,
   lang,
 }: {
   params: Promise<{ id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
   t: Awaited<ReturnType<typeof getDictionary>>["order"];
+  tc: Awaited<ReturnType<typeof getDictionary>>["checkout"];
   lang: "fr" | "en";
 }) {
   const { id } = await params;
-  const k = (await searchParams).k;
-  const order = await getOrder(id);
+  const { k, session_id: sessionId } = await searchParams;
+  let order = await getOrder(id);
   if (!order || !tokenMatches(order, typeof k === "string" ? k : null)) return <p>{t.notFound}</p>;
+  // Back from Stripe: confirm with Stripe itself, then read the order again.
+  if (typeof sessionId === "string" && order.status === "awaiting_payment") {
+    try {
+      await confirmReturn(order, sessionId);
+      order = (await getOrder(id)) ?? order;
+    } catch (e) {
+      console.error("payment confirmation failed", e);
+    }
+  }
 
   const money = new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-GB", { style: "currency", currency: "EUR" }).format(order.quote.priceEur);
   const date = (ms: number) => new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", { dateStyle: "medium", timeStyle: "short" }).format(ms);
@@ -84,6 +97,13 @@ async function Loaded({
           ))}
         </ol>
       )}
+
+      {order.status === "awaiting_payment" && (
+        <div className="mt-8 max-w-sm">
+          <PayButton t={tc} lang={lang} orderId={order.id} token={order.token} priceEur={order.quote.priceEur} enabled={paymentsEnabled()} />
+        </div>
+      )}
+      {order.payment?.paidAt && <p className="mt-8 rounded-xl bg-tenon/30 p-4 font-medium">✓ {t.thanks}</p>}
 
       {order.tracking && (order.tracking.url || order.tracking.number) && (
         <div className="mt-8 rounded-[18px] bg-paper-raised p-5 ring-1 ring-line">

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { COUNTRIES, NEEDS_STATE } from "@/lib/orders-shared";
+import PayButton from "./PayButton";
 
 type Summary = { title: string; partCount: number; priceEur: number };
 type Quote = { orderId: string; token: string; priceEur: number };
@@ -14,11 +15,13 @@ export default function Checkout({
   lang,
   jobId,
   summary,
+  paymentsEnabled,
 }: {
   t: Dictionary["checkout"];
   lang: "fr" | "en";
   jobId: string;
   summary: Summary;
+  paymentsEnabled: boolean;
 }) {
   const [country, setCountry] = useState<string>("FR");
   const [busy, setBusy] = useState(false);
@@ -136,10 +139,9 @@ export default function Checkout({
         {quote && (
           <>
             <p className="mt-5 rounded-xl bg-tenon/30 p-3 text-sm">✓ {t.inStock}</p>
-            <button type="button" disabled title={t.paySoon} className="mt-5 w-full rounded-full bg-ink px-6 py-3 font-semibold text-paper opacity-60">
-              {t.pay} · {money(quote.priceEur)}
-            </button>
-            <p className="mt-2 text-center text-xs text-muted">{t.paySoon}</p>
+            <div className="mt-5">
+              <PayButton t={t} lang={lang} orderId={quote.orderId} token={quote.token} priceEur={quote.priceEur} enabled={paymentsEnabled} />
+            </div>
             <a href={`/${lang}/order/${quote.orderId}?k=${quote.token}`} className="mt-4 block text-center text-sm font-medium text-outremer hover:underline">
               {t.orderLink}
             </a>

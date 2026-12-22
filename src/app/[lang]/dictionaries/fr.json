@@ -485,9 +485,14 @@
       "not_found": "Ce modèle est introuvable.",
       "not_shippable": "Nous ne livrons pas encore ce kit à cette adresse.",
       "parts_unavailable": "Certaines pièces viennent de passer en rupture. Recréez le modèle pour qu'il utilise des pièces disponibles.",
-      "failed": "La vérification a échoué. Réessayez dans un instant."
+      "failed": "La vérification a échoué. Réessayez dans un instant.",
+      "payments_off": "Le paiement n'est pas encore ouvert.",
+      "not_payable": "Cette commande est déjà payée ou n'est plus payable."
     },
-    "recreate": "Recréer le modèle"
+    "recreate": "Recréer le modèle",
+    "redirecting": "Ouverture du paiement…",
+    "secure": "Paiement sécurisé par Stripe. Vos données de carte ne passent pas par notre site.",
+    "priceChanged": "Le prix des pièces a changé depuis votre devis. Voici le nouveau prix : cliquez à nouveau pour payer."
   },
   "order": {
     "title": "Votre commande",
@@ -508,6 +513,7 @@
       "shipped": "Expédiée",
       "cancelled": "Cette commande a été annulée.",
       "needs_attention": "Nous vérifions votre commande et revenons vers vous par e-mail."
-    }
+    },
+    "thanks": "Paiement reçu, merci ! Nous préparons votre kit et vous écrivons à chaque étape."
   }
 }

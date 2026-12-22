@@ -58,6 +58,8 @@ export type Order = {
     source: "api" | "estimate";
   };
   status: OrderStatus;
+  /** Stripe Checkout: the session that may pay this order, and the amount it must charge. */
+  payment?: { sessionId: string; amountCents: number; paidAt?: number; paymentIntent?: string };
   tracking?: Tracking;
   /** Supplier webhook event ids already applied (dedupe). */
   events: string[];
@@ -74,7 +76,7 @@ export async function getOrder(id: string): Promise<Order | null> {
   return Promise.race([store().get(id, { type: "json" }) as Promise<Order | null>, timeout]);
 }
 
-const saveOrder = (order: Order) => store().setJSON(order.id, order);
+export const saveOrder = (order: Order) => store().setJSON(order.id, order);
 
 export function tokenMatches(order: Order, token: string | null | undefined) {
   if (!token) return false;
@@ -85,8 +87,8 @@ export function tokenMatches(order: Order, token: string | null | undefined) {
 
 /** What the customer may see of their order. */
 export function publicOrder(order: Order) {
-  const { token: _token, events: _events, items: _items, ...rest } = order;
-  void _token; void _events; void _items;
+  const { token: _token, events: _events, items: _items, payment: _payment, ...rest } = order;
+  void _token; void _events; void _items; void _payment;
   return rest;
 }
 
