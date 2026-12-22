@@ -24,13 +24,14 @@ const ModelSchema = z.object({
 export type GeneratedModel = VoxelModel & { title: string; stats?: GenerationStats };
 
 // Part targets set by Gwen on 2026-12-22: S 500, M 1000, L 2500, XL 5000.
-// Footprint and height in studs/bricks, and how many cells above the base to
-// aim for. Measured: about 3 cells per part after merging, plus the base plates.
+// Footprint in studs, and how many cells above the base to aim for. Measured
+// on the preview (holiday house): big walls merge into 2x4 bricks, so cells
+// per part grows with size, from about 3.5 (S) to 6 (XL).
 export const SIZES = {
-  S: { parts: 500, max: 16, min: 1200, target: "1300 to 1700" },
-  M: { parts: 1000, max: 22, min: 2500, target: "2700 to 3300" },
-  L: { parts: 2500, max: 32, min: 6000, target: "7000 to 8500" },
-  XL: { parts: 5000, max: 44, min: 12000, target: "14000 to 17000" },
+  S: { parts: 500, max: 16, min: 1400, target: "1600 to 2000" },
+  M: { parts: 1000, max: 22, min: 3500, target: "4000 to 5000" },
+  L: { parts: 2500, max: 32, min: 9000, target: "11000 to 13000" },
+  XL: { parts: 5000, max: 44, min: 19000, target: "24000 to 28000" },
 } as const;
 export type SizeId = keyof typeof SIZES;
 
@@ -54,7 +55,7 @@ Palette (entries are {colour, kind}; the same colour may appear with several kin
 Design:
 - Make the subject instantly recognisable: silhouette, proportions and signature colours first, then details.
 - Use colour contrast for details (window frames, doors, eyes, stripes) and clear colours for glass.
-- Hollow interiors save parts, but outer walls stay closed.`;
+- Build like a real brick model: outer walls one stud thick, hollow inside, with windows and an open side or removable roof showing furnished rooms at the larger sizes. Spend cells on visible detail, not on solid filling.`;
 }
 
 export async function generateModel(input: {
