@@ -200,10 +200,36 @@ export default function AuthForm({ t, lang }: { t: Dictionary["login"]; lang: st
       {mode === "in" && (
         <button type="button" onClick={() => show("forgot")} className="mt-4 text-sm font-medium text-outremer hover:underline">{t.forgot}</button>
       )}
+      {mode === "in" && window.location.hostname.startsWith("deploy-preview-") && <PreviewLink t={t.preview} />}
       {mode === "forgot" && (
         <button type="button" onClick={() => show("in")} className="mt-4 text-sm font-medium text-outremer hover:underline">← {t.back}</button>
       )}
       {mode === "up" && <p className="mt-4 text-xs leading-relaxed text-muted">{t.privacy}</p>}
     </div>
+  );
+}
+
+/**
+ * On a deploy preview only: Identity's emails always link to the live site, so
+ * the link is pasted here instead, and its token handled as if it was opened.
+ */
+function PreviewLink({ t }: { t: Dictionary["login"]["preview"] }) {
+  const [bad, setBad] = useState(false);
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const pasted = String(new FormData(e.currentTarget).get("link"));
+    const token = /(?:confirmation|recovery|invite|email_change)_token=[\w.-]+/.exec(pasted)?.[0];
+    if (!token) return setBad(true);
+    window.location.hash = token;
+    window.location.reload();
+  }
+  return (
+    <form onSubmit={onSubmit} className="mt-6 border-t border-line pt-5">
+      <p className="text-sm text-muted">{t.hint}</p>
+      <div className="mt-3 flex gap-2">
+        <input name="link" required aria-label={t.label} aria-invalid={bad} placeholder={t.label} autoComplete="off" className={`min-w-0 flex-1 rounded-xl bg-paper px-4 py-2.5 text-sm outline-none ring-1 focus:ring-2 focus:ring-outremer ${bad ? "ring-red-500" : "ring-line"}`} />
+        <button className="rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper hover:bg-outremer">{t.submit}</button>
+      </div>
+    </form>
   );
 }

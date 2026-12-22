@@ -549,6 +549,11 @@
       "closed": "La création de compte n'est pas ouverte pour le moment.",
       "unavailable": "Les comptes ne sont pas encore disponibles. Réessayez plus tard.",
       "failed": "Quelque chose n'a pas marché. Réessayez."
+    },
+    "preview": {
+      "hint": "Aperçu du site : le lien de l'e-mail ouvre le site en ligne. Ne cliquez pas dessus, copiez-le et collez-le ici.",
+      "label": "Lien reçu par e-mail",
+      "submit": "Valider le lien"
     }
   },
   "account": {

@@ -549,6 +549,11 @@
       "closed": "Sign-ups aren't open right now.",
       "unavailable": "Accounts aren't available yet. Try again later.",
       "failed": "Something went wrong. Try again."
+    },
+    "preview": {
+      "hint": "Site preview: the link in the email opens the live site. Don't click it, copy it and paste it here.",
+      "label": "Link from the email",
+      "submit": "Use this link"
     }
   },
   "account": {
