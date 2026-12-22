@@ -7,7 +7,12 @@ import { getDictionary, hasLocale } from "../../dictionaries";
 
 // The customer's order and its tracking: /fr/order/<id>?k=<token>
 
-export const metadata: Metadata = { title: "Commande · Brique Brique", robots: { index: false } };
+export async function generateMetadata({ params }: PageProps<"/[lang]/order/[id]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const t = await getDictionary(lang);
+  return { title: `${t.order.title} · Brique Brique`, robots: { index: false } };
+}
 
 const STEPS: OrderStatus[] = ["awaiting_payment", "paid", "processing", "shipped"];
 
