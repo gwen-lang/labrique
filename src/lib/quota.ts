@@ -11,7 +11,9 @@ const PER_VISITOR_LIMIT = Number(process.env.GENERATE_PER_VISITOR_LIMIT) || 3;
 
 type Day = { total: number; visitors: Record<string, number> };
 
-const store = () => getStore({ name: "generate-quota", consistency: "strong" });
+// Conditional writes (onlyIfMatch / onlyIfNew) keep the count exact; a stale
+// read only costs a retry.
+const store = () => getStore("generate-quota");
 
 /**
  * Reserve one generation for this visitor today. Returns null when allowed,

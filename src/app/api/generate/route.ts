@@ -33,7 +33,10 @@ export async function POST(request: Request) {
   if (!prompt && !image) return NextResponse.json({ error: "empty" }, { status: 400 });
 
   // Checked last so a malformed request does not use up the visitor's quota.
-  const over = await takeQuota(ip);
+  const over = await Promise.race([
+    takeQuota(ip),
+    new Promise<"daily">((resolve) => setTimeout(() => resolve("daily"), 8000)),
+  ]);
   if (over) return NextResponse.json({ error: over === "visitor" ? "limit_visitor" : "limit_daily" }, { status: 429 });
 
   const jobId = crypto.randomUUID();
